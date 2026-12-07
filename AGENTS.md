@@ -4,7 +4,7 @@
 
 ## Repository
 
-Package: `Ankhorage Image`
+Package: `@ankhorage/image`
 
 Title: Ankhorage Image
 

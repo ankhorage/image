@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "Ankhorage Image",
+      "name": "@ankhorage/image",
       "devDependencies": {
         "@ankhorage/devtools": "^2.14.10",
         "@ankhorage/paradox": "^0.7.0",
