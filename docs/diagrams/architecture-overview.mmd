@@ -1,0 +1,8 @@
+graph TD
+  package_Ankhorage_Image["Ankhorage Image"]
+  entrypoint_src_index_ts["src/index.ts"]
+  package_Ankhorage_Image --> entrypoint_src_index_ts
+  module_src_index_test_ts["src/index.test.ts"]
+  package_Ankhorage_Image -.-> module_src_index_test_ts
+  module_src_index_test_ts --> module_src_index_ts
+  module_src_index_ts["src/index.ts"]

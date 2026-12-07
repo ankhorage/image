@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "title": "Ankhorage Image",
+  "summary": "Unified image analysis and processing library with smart cropping, OCR, object detection, segmentation, and CLI integration.",
+  "purpose": "Provide reusable, intelligent image analysis and processing capabilities through a consistent TypeScript API and the Ankh CLI."
+}
