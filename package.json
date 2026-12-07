@@ -1,12 +1,14 @@
 {
   "type": "module",
+  "sideEffects": false,
   "files": [
     "dist"
   ],
   "exports": {
     ".": {
-      "default": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
   "bugs": {
@@ -39,6 +41,10 @@
     "url": "git+https://github.com/ankhorage/image.git"
   },
   "version": "0.1.0",
+  "engines": {
+    "node": ">=24",
+    "bun": ">=1.4.5"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "docs": "paradox",
