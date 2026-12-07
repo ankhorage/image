@@ -29,7 +29,7 @@
     "ankhorage"
   ],
   "license": "MIT",
-  "name": "Ankhorage Image",
+  "name": "@ankhorage/image",
   "private": false,
   "publishConfig": {
     "access": "public"
