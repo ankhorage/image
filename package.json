@@ -11,6 +11,26 @@
     "./processing": {
       "default": "./dist/processing.js",
       "types": "./dist/processing.d.ts"
+    },
+    "./ocr": {
+      "default": "./dist/ocr.js",
+      "types": "./dist/ocr.d.ts"
+    },
+    "./detection": {
+      "default": "./dist/detection.js",
+      "types": "./dist/detection.d.ts"
+    },
+    "./segmentation": {
+      "default": "./dist/segmentation.js",
+      "types": "./dist/segmentation.d.ts"
+    },
+    "./background": {
+      "default": "./dist/background.js",
+      "types": "./dist/background.d.ts"
+    },
+    "./cli": {
+      "default": "./dist/cli/index.js",
+      "types": "./dist/cli/index.d.ts"
     }
   },
   "bugs": {
@@ -66,5 +86,12 @@
     "@ankhorage/devtools": "^2.16.5",
     "@types/bun": "^1.4.5"
   },
-  "packageManager": "bun@1.4.5"
+  "packageManager": "bun@1.4.5",
+  "dependencies": {
+    "@ankhorage/ankh": "^0.13.5",
+    "@ankhorage/contracts": "^26.7.0",
+    "@huggingface/transformers": "^4.3.2",
+    "sharp": "^0.35.6",
+    "tesseract.js": "^7.0.0"
+  }
 }

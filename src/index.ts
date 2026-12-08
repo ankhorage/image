@@ -1,2 +1,26 @@
-export type { ImageRectangle, SmartCropInput, SmartCropSelection } from './processing.js';
-export { selectSmartCrop } from './processing.js';
+export type {
+  ContentAwareCropExclude,
+  ContentAwareCropFocus,
+  ContentAwareCropInput,
+  ContentAwareCropResult,
+  ConvertInput,
+  CropInput,
+  ImageFit,
+  ImageInfo,
+  ImageRectangle,
+  OptimizeInput,
+  ResizeInput,
+  SmartCropInput,
+  SmartCropSelection,
+  TrimInput,
+} from './processing.js';
+export {
+  convertImageAsync,
+  cropImageAsync,
+  getImageInfoAsync,
+  optimizeImageAsync,
+  resizeImageAsync,
+  selectSmartCrop,
+  smartCropImageAsync,
+  trimImageAsync,
+} from './processing.js';

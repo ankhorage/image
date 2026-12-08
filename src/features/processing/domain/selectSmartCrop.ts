@@ -5,8 +5,11 @@ import type {
 } from '../../../types/processing.js';
 
 /***
- * Select a pixel-aligned crop around a detected subject, preserving intersecting text and
- * minimizing retained external text. Report uncertainty rather than cutting the subject.
+ * Select a pixel-aligned crop around a detected subject, preserving product lettering and
+ * minimizing retained external text. Respects the requested aspect ratio, using an exact
+ * integer solution for rational ratios and an appropriate pixel approximation for irrational
+ * ones such as the golden ratio. Reports uncertainty rather than cutting the subject when
+ * reliable automatic selection is not possible.
  */
 export function selectSmartCrop(input: SmartCropInput): SmartCropSelection {
   const ratio = input.ratio === 'golden' ? (1 + Math.sqrt(5)) / 2 : input.ratio;
@@ -17,16 +20,16 @@ export function selectSmartCrop(input: SmartCropInput): SmartCropSelection {
     return { status: 'uncertain', reason: 'invalid-geometry' };
   }
   const { subject } = input;
-  const protectedBounds = input.textBounds
-    .filter((text) => overlapArea(text, subject) > 0)
-    .reduce(enclose, subject);
+  const { productText, ambiguous } = classifySubjectText(input, subject);
+  if (ambiguous) {
+    return { status: 'uncertain', reason: 'ambiguous-text' };
+  }
   const externalText = input.textBounds.filter((text) => overlapArea(text, subject) === 0);
-  const width = Math.max(protectedBounds.width, Math.round(protectedBounds.height * ratio));
-  const height = Math.max(protectedBounds.height, Math.round(protectedBounds.width / ratio));
+  const protectedBounds = productText.reduce(enclose, subject);
+  const [width, height] = fitCropDimensions(protectedBounds.width, protectedBounds.height, ratio);
   if (width > input.imageWidth || height > input.imageHeight) {
     return { status: 'uncertain', reason: 'aspect-ratio-impossible' };
   }
-
   const candidates = createCandidates(input, protectedBounds, externalText, width, height);
   const best = candidates
     .map((bounds) => ({
@@ -54,6 +57,50 @@ export function selectSmartCrop(input: SmartCropInput): SmartCropSelection {
     : { status: 'uncertain', reason: 'aspect-ratio-impossible' };
 }
 
+/*** Classify text intersecting the subject as product text, flagging ambiguity when a classification list is provided. */
+function classifySubjectText(
+  input: SmartCropInput,
+  subject: ImageRectangle,
+): { productText: readonly ImageRectangle[]; ambiguous: boolean } {
+  const pts = input.productTextBounds;
+  const productText = pts
+    ? input.textBounds.filter(
+        (text) => overlapArea(text, subject) > 0 && pts.some((pt) => overlapArea(pt, text) > 0),
+      )
+    : input.textBounds.filter((text) => overlapArea(text, subject) > 0);
+  const ambiguous =
+    pts !== undefined &&
+    input.textBounds.some(
+      (text) => overlapArea(text, subject) > 0 && !pts.some((pt) => overlapArea(pt, text) > 0),
+    );
+  return { productText, ambiguous };
+}
+
+/***
+ * Find minimum-area integer pixel dimensions containing the protected bounds at the requested
+ * aspect ratio. Scans candidate heights to find the exact solution for rational ratios and
+ * the closest pixel approximation for irrational ones such as the golden ratio.
+ */
+function fitCropDimensions(minWidth: number, minHeight: number, ratio: number): [number, number] {
+  let bestW = Math.max(minWidth, Math.round(minHeight * ratio));
+  let bestH = minHeight;
+  let bestError = Math.abs(bestW / bestH - ratio);
+  // Search up to twice the minimum height to find exact rational solutions.
+  const searchLimit = Math.max(minHeight, Math.ceil(minWidth / ratio)) + minHeight;
+  for (let h = minHeight + 1; h <= searchLimit; h++) {
+    const w = Math.round(h * ratio);
+    if (w < minWidth) continue;
+    const error = Math.abs(w / h - ratio);
+    if (error < bestError) {
+      bestError = error;
+      bestW = w;
+      bestH = h;
+      if (error < 1e-10) break;
+    }
+  }
+  return [bestW, bestH];
+}
+
 /*** Validate pixel geometry against the source image and requested ratio. */
 function isValidInput(input: SmartCropInput, ratio: number, subject: ImageRectangle): boolean {
   return (
@@ -63,7 +110,7 @@ function isValidInput(input: SmartCropInput, ratio: number, subject: ImageRectan
     input.imageHeight > 0 &&
     Number.isFinite(ratio) &&
     ratio > 0 &&
-    [subject, ...input.textBounds].every(
+    [subject, ...input.textBounds, ...(input.productTextBounds ?? [])].every(
       (bounds) =>
         [bounds.x, bounds.y, bounds.width, bounds.height].every(Number.isSafeInteger) &&
         bounds.x >= 0 &&
