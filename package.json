@@ -7,6 +7,10 @@
     ".": {
       "default": "./dist/index.js",
       "types": "./dist/index.d.ts"
+    },
+    "./processing": {
+      "default": "./dist/processing.js",
+      "types": "./dist/processing.d.ts"
     }
   },
   "bugs": {
