@@ -38,30 +38,36 @@ test('preserves the entire text observation when it intersects the subject', () 
 });
 
 test('reports uncertainty when the requested ratio cannot contain the subject', () => {
-  expect(selectSmartCrop({
-    imageWidth: 100,
-    imageHeight: 100,
-    subject,
-    textBounds: [],
-    ratio: 4,
-  })).toEqual({ status: 'uncertain', reason: 'aspect-ratio-impossible' });
+  expect(
+    selectSmartCrop({
+      imageWidth: 100,
+      imageHeight: 100,
+      subject,
+      textBounds: [],
+      ratio: 4,
+    }),
+  ).toEqual({ status: 'uncertain', reason: 'aspect-ratio-impossible' });
 });
 
 test('reports uncertainty when detection provides no subject', () => {
-  expect(selectSmartCrop({
-    imageWidth: 100,
-    imageHeight: 100,
-    textBounds: [],
-    ratio: 1,
-  })).toEqual({ status: 'uncertain', reason: 'missing-subject' });
+  expect(
+    selectSmartCrop({
+      imageWidth: 100,
+      imageHeight: 100,
+      textBounds: [],
+      ratio: 1,
+    }),
+  ).toEqual({ status: 'uncertain', reason: 'missing-subject' });
 });
 
 test('rejects subject bounds outside the source image', () => {
-  expect(selectSmartCrop({
-    imageWidth: 100,
-    imageHeight: 100,
-    subject: { ...subject, x: 90 },
-    textBounds: [],
-    ratio: 1,
-  })).toEqual({ status: 'uncertain', reason: 'invalid-geometry' });
+  expect(
+    selectSmartCrop({
+      imageWidth: 100,
+      imageHeight: 100,
+      subject: { ...subject, x: 90 },
+      textBounds: [],
+      ratio: 1,
+    }),
+  ).toEqual({ status: 'uncertain', reason: 'invalid-geometry' });
 });

@@ -1,4 +1,8 @@
-import type { ImageRectangle, SmartCropInput, SmartCropSelection } from '../../../types/processing.js';
+import type {
+  ImageRectangle,
+  SmartCropInput,
+  SmartCropSelection,
+} from '../../../types/processing.js';
 
 /***
  * Select a pixel-aligned crop around a detected subject, preserving intersecting text and
@@ -12,7 +16,7 @@ export function selectSmartCrop(input: SmartCropInput): SmartCropSelection {
   if (!isValidInput(input, ratio, input.subject)) {
     return { status: 'uncertain', reason: 'invalid-geometry' };
   }
-  const subject = input.subject;
+  const { subject } = input;
   const protectedBounds = input.textBounds
     .filter((text) => overlapArea(text, subject) > 0)
     .reduce(enclose, subject);
@@ -27,40 +31,57 @@ export function selectSmartCrop(input: SmartCropInput): SmartCropSelection {
   const best = candidates
     .map((bounds) => ({
       bounds,
-      retainedExternalTextArea: externalText.reduce((sum, text) => sum + overlapArea(bounds, text), 0),
-      distance: Math.abs(bounds.x + width / 2 - subject.x - subject.width / 2)
-        + Math.abs(bounds.y + height / 2 - subject.y - subject.height / 2),
+      retainedExternalTextArea: externalText.reduce(
+        (sum, text) => sum + overlapArea(bounds, text),
+        0,
+      ),
+      distance:
+        Math.abs(bounds.x + width / 2 - subject.x - subject.width / 2) +
+        Math.abs(bounds.y + height / 2 - subject.y - subject.height / 2),
     }))
-    .sort((left, right) => left.retainedExternalTextArea - right.retainedExternalTextArea
-      || left.distance - right.distance)
+    .sort(
+      (left, right) =>
+        left.retainedExternalTextArea - right.retainedExternalTextArea ||
+        left.distance - right.distance,
+    )
     .at(0);
   return best
-    ? { status: 'selected', bounds: best.bounds, retainedExternalTextArea: best.retainedExternalTextArea }
+    ? {
+        status: 'selected',
+        bounds: best.bounds,
+        retainedExternalTextArea: best.retainedExternalTextArea,
+      }
     : { status: 'uncertain', reason: 'aspect-ratio-impossible' };
 }
 
 /*** Validate pixel geometry against the source image and requested ratio. */
 function isValidInput(input: SmartCropInput, ratio: number, subject: ImageRectangle): boolean {
-  return Number.isSafeInteger(input.imageWidth)
-    && Number.isSafeInteger(input.imageHeight)
-    && input.imageWidth > 0
-    && input.imageHeight > 0
-    && Number.isFinite(ratio)
-    && ratio > 0
-    && [subject, ...input.textBounds].every((bounds) =>
-      [bounds.x, bounds.y, bounds.width, bounds.height].every(Number.isSafeInteger)
-      && bounds.x >= 0
-      && bounds.y >= 0
-      && bounds.width > 0
-      && bounds.height > 0
-      && bounds.x + bounds.width <= input.imageWidth
-      && bounds.y + bounds.height <= input.imageHeight);
+  return (
+    Number.isSafeInteger(input.imageWidth) &&
+    Number.isSafeInteger(input.imageHeight) &&
+    input.imageWidth > 0 &&
+    input.imageHeight > 0 &&
+    Number.isFinite(ratio) &&
+    ratio > 0 &&
+    [subject, ...input.textBounds].every(
+      (bounds) =>
+        [bounds.x, bounds.y, bounds.width, bounds.height].every(Number.isSafeInteger) &&
+        bounds.x >= 0 &&
+        bounds.y >= 0 &&
+        bounds.width > 0 &&
+        bounds.height > 0 &&
+        bounds.x + bounds.width <= input.imageWidth &&
+        bounds.y + bounds.height <= input.imageHeight,
+    )
+  );
 }
 
 /*** Measure the area of text retained by a prospective crop or subject rectangle. */
 function overlapArea(left: ImageRectangle, right: ImageRectangle): number {
-  return Math.max(0, Math.min(left.x + left.width, right.x + right.width) - Math.max(left.x, right.x))
-    * Math.max(0, Math.min(left.y + left.height, right.y + right.height) - Math.max(left.y, right.y));
+  return (
+    Math.max(0, Math.min(left.x + left.width, right.x + right.width) - Math.max(left.x, right.x)) *
+    Math.max(0, Math.min(left.y + left.height, right.y + right.height) - Math.max(left.y, right.y))
+  );
 }
 
 /*** Protect the whole extent of a text observation that intersects the subject. */
@@ -83,10 +104,20 @@ function createCandidates(
   width: number,
   height: number,
 ): readonly ImageRectangle[] {
-  const xs = cropOrigins(bounds.x, bounds.width, width, input.imageWidth,
-    text.flatMap((item) => [item.x, item.x + item.width]));
-  const ys = cropOrigins(bounds.y, bounds.height, height, input.imageHeight,
-    text.flatMap((item) => [item.y, item.y + item.height]));
+  const xs = cropOrigins(
+    bounds.x,
+    bounds.width,
+    width,
+    input.imageWidth,
+    text.flatMap((item) => [item.x, item.x + item.width]),
+  );
+  const ys = cropOrigins(
+    bounds.y,
+    bounds.height,
+    height,
+    input.imageHeight,
+    text.flatMap((item) => [item.y, item.y + item.height]),
+  );
   return xs.flatMap((x) => ys.map((y) => ({ x, y, width, height })));
 }
 
@@ -101,8 +132,11 @@ function cropOrigins(
   const minimum = Math.max(0, start + extent - cropExtent);
   const maximum = Math.min(start, imageExtent - cropExtent);
   const center = Math.round(start + (extent - cropExtent) / 2);
-  return [...new Set(
-    [minimum, maximum, center, ...textEdges, ...textEdges.map((edge) => edge - cropExtent)]
-      .map((origin) => Math.max(minimum, Math.min(maximum, origin))),
-  )];
+  return [
+    ...new Set(
+      [minimum, maximum, center, ...textEdges, ...textEdges.map((edge) => edge - cropExtent)].map(
+        (origin) => Math.max(minimum, Math.min(maximum, origin)),
+      ),
+    ),
+  ];
 }
