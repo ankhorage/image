@@ -3,15 +3,24 @@ import sharp from 'sharp';
 
 import type { SegmentImageInput, SegmentImageResult } from '../../../types/segmentation.js';
 
+// Xenova/segformer-b2-finetuned-ade-512-512: SegFormer-B2 on ADE20K (150 general scene classes),
+// Apache 2.0 License. Replaces Xenova/segformer-b2-clothes which was restricted to clothing.
+const SEGMENTATION_MODEL = 'Xenova/segformer-b2-finetuned-ade-512-512';
+
 let segmenter: Awaited<ReturnType<typeof pipeline>> | undefined;
 
 /***
  * Run semantic image segmentation on a file and return per-segment masks, labels, and bounding
  * boxes. The model is loaded lazily on the first call; output masks are written as PNG buffers.
+ * Uses ADE20K semantic segmentation (150 general categories) rather than clothing-specific classes.
+ *
+ * @title Segmentation model
+ * Model: Xenova/segformer-b2-finetuned-ade-512-512 (SegFormer-B2 on ADE20K), License: Apache 2.0.
  */
 export async function segmentImageAsync(input: SegmentImageInput): Promise<SegmentImageResult> {
-  segmenter ??= await pipeline('image-segmentation', 'Xenova/segformer-b2-clothes');
+  segmenter ??= await pipeline('image-segmentation', SEGMENTATION_MODEL);
   const { width, height } = await sharp(input.input).metadata();
+  if (!width || !height) throw new Error('IMAGE_METADATA_UNAVAILABLE');
   const rawOutput = await (segmenter as (img: string) => Promise<unknown>)(input.input);
   const items = Array.isArray(rawOutput) ? rawOutput : [];
   const segments = await Promise.all(

@@ -8,8 +8,9 @@ import type {
  * Select a pixel-aligned crop around a detected subject, preserving product lettering and
  * minimizing retained external text. Respects the requested aspect ratio, using an exact
  * integer solution for rational ratios and an appropriate pixel approximation for irrational
- * ones such as the golden ratio. Reports uncertainty rather than cutting the subject when
- * reliable automatic selection is not possible.
+ * ones such as the golden ratio. The search is constrained to the available image dimensions so
+ * that a valid compact crop is preferred over reporting uncertainty. Reports uncertainty rather
+ * than cutting the subject when reliable automatic selection is not possible.
  */
 export function selectSmartCrop(input: SmartCropInput): SmartCropSelection {
   const ratio = input.ratio === 'golden' ? (1 + Math.sqrt(5)) / 2 : input.ratio;
@@ -26,12 +27,37 @@ export function selectSmartCrop(input: SmartCropInput): SmartCropSelection {
   }
   const externalText = input.textBounds.filter((text) => overlapArea(text, subject) === 0);
   const protectedBounds = productText.reduce(enclose, subject);
-  const [width, height] = fitCropDimensions(protectedBounds.width, protectedBounds.height, ratio);
-  if (width > input.imageWidth || height > input.imageHeight) {
+  const dimensions = fitCropDimensions(
+    protectedBounds.width,
+    protectedBounds.height,
+    ratio,
+    input.imageWidth,
+    input.imageHeight,
+  );
+  if (!dimensions) {
     return { status: 'uncertain', reason: 'aspect-ratio-impossible' };
   }
+  const [width, height] = dimensions;
   const candidates = createCandidates(input, protectedBounds, externalText, width, height);
-  const best = candidates
+  const best = pickBestCandidate(candidates, externalText, width, height, subject);
+  return best
+    ? {
+        status: 'selected',
+        bounds: best.bounds,
+        retainedExternalTextArea: best.retainedExternalTextArea,
+      }
+    : { status: 'uncertain', reason: 'aspect-ratio-impossible' };
+}
+
+/*** Score and sort candidates by retained external text area then centroid distance; return the best. */
+function pickBestCandidate(
+  candidates: readonly ImageRectangle[],
+  externalText: readonly ImageRectangle[],
+  width: number,
+  height: number,
+  subject: ImageRectangle,
+): { bounds: ImageRectangle; retainedExternalTextArea: number } | undefined {
+  return candidates
     .map((bounds) => ({
       bounds,
       retainedExternalTextArea: externalText.reduce(
@@ -48,13 +74,6 @@ export function selectSmartCrop(input: SmartCropInput): SmartCropSelection {
         left.distance - right.distance,
     )
     .at(0);
-  return best
-    ? {
-        status: 'selected',
-        bounds: best.bounds,
-        retainedExternalTextArea: best.retainedExternalTextArea,
-      }
-    : { status: 'uncertain', reason: 'aspect-ratio-impossible' };
 }
 
 /*** Classify text intersecting the subject as product text, flagging ambiguity when a classification list is provided. */
@@ -78,18 +97,28 @@ function classifySubjectText(
 
 /***
  * Find minimum-area integer pixel dimensions containing the protected bounds at the requested
- * aspect ratio. Scans candidate heights to find the exact solution for rational ratios and
- * the closest pixel approximation for irrational ones such as the golden ratio.
+ * aspect ratio, constrained to the available image size. Scans candidate heights to find the
+ * exact solution for rational ratios and the closest pixel approximation for irrational ones
+ * such as the golden ratio. Returns null when no valid dimensions fit within the image.
  */
-function fitCropDimensions(minWidth: number, minHeight: number, ratio: number): [number, number] {
-  let bestW = Math.max(minWidth, Math.round(minHeight * ratio));
-  let bestH = minHeight;
-  let bestError = Math.abs(bestW / bestH - ratio);
-  // Search up to twice the minimum height to find exact rational solutions.
-  const searchLimit = Math.max(minHeight, Math.ceil(minWidth / ratio)) + minHeight;
-  for (let h = minHeight + 1; h <= searchLimit; h++) {
+function fitCropDimensions(
+  minWidth: number,
+  minHeight: number,
+  ratio: number,
+  maxWidth: number,
+  maxHeight: number,
+): [number, number] | null {
+  let bestW: number | undefined;
+  let bestH: number | undefined;
+  let bestError = Infinity;
+  // Search up to a reasonable upper bound to find exact rational solutions, capped at the image.
+  const searchLimit = Math.min(
+    maxHeight,
+    Math.max(minHeight, Math.ceil(minWidth / ratio)) + minHeight,
+  );
+  for (let h = minHeight; h <= searchLimit; h++) {
     const w = Math.round(h * ratio);
-    if (w < minWidth) continue;
+    if (w < minWidth || w > maxWidth) continue;
     const error = Math.abs(w / h - ratio);
     if (error < bestError) {
       bestError = error;
@@ -98,6 +127,7 @@ function fitCropDimensions(minWidth: number, minHeight: number, ratio: number): 
       if (error < 1e-10) break;
     }
   }
+  if (bestW === undefined || bestH === undefined) return null;
   return [bestW, bestH];
 }
 

@@ -1,6 +1,6 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 
-/*** Declare the canonical image processing capabilities shared by package metadata and Ankh discovery. */
+/*** Declare the canonical Image capabilities shared by package metadata and Ankh discovery. */
 export const CAPABILITIES = [
   {
     id: 'image.info',

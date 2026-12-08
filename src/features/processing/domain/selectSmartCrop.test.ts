@@ -116,3 +116,51 @@ test('preserves product lettering and excludes external text when classification
   });
   expect(result.status).toBe('selected');
 });
+
+test('selects a valid crop when image boundary prevents the initially wider candidate', () => {
+  // The subject is 40x40 in a 60x60 image; ratio=1.5 (3:2).
+  // Minimum exact 3:2 crop fitting 40x40 is 60x40 (60/40=1.5) — exactly at image edge.
+  // The old search without image-boundary constraint could report impossible; new search finds it.
+  const result = selectSmartCrop({
+    imageWidth: 60,
+    imageHeight: 60,
+    subject: { x: 10, y: 10, width: 40, height: 40 },
+    textBounds: [],
+    ratio: 3 / 2,
+  });
+  expect(result.status).toBe('selected');
+  if (result.status === 'selected') {
+    expect(result.bounds.width).toBeLessThanOrEqual(60);
+    expect(result.bounds.height).toBeLessThanOrEqual(60);
+    expect(result.bounds.width / result.bounds.height).toBeCloseTo(1.5, 1);
+  }
+});
+
+test('reports impossible when no valid crop fits both subject and image at the requested ratio', () => {
+  // Subject 50x10 in a 60x60 image; ratio=10 requires width=100 which exceeds imageWidth=60.
+  expect(
+    selectSmartCrop({
+      imageWidth: 60,
+      imageHeight: 60,
+      subject: { x: 5, y: 25, width: 50, height: 10 },
+      textBounds: [],
+      ratio: 10,
+    }),
+  ).toEqual({ status: 'uncertain', reason: 'aspect-ratio-impossible' });
+});
+
+test('classifies product lettering vs external text using productTextBounds', () => {
+  const subject = { x: 30, y: 30, width: 40, height: 40 };
+  const productWord = { x: 35, y: 35, width: 10, height: 10 };
+  const externalWord = { x: 5, y: 5, width: 15, height: 15 };
+  const result = selectSmartCrop({
+    imageWidth: 200,
+    imageHeight: 200,
+    subject,
+    textBounds: [productWord, externalWord],
+    productTextBounds: [productWord],
+    ratio: 1,
+  });
+  // Should succeed: product text is classified, external text does not cause ambiguity.
+  expect(result.status).toBe('selected');
+});
