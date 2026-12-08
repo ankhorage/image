@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant participant_createCandidates as createCandidates
+  participant participant_cropOrigins as cropOrigins
+  participant participant_isValidInput as isValidInput
+  participant participant_selectSmartCrop as selectSmartCrop
+  participant_selectSmartCrop->>participant_isValidInput: isValidInput()
+  participant_isValidInput-->>participant_selectSmartCrop: return
+  participant_selectSmartCrop->>participant_createCandidates: createCandidates()
+  participant_createCandidates->>participant_cropOrigins: cropOrigins()
+  participant_cropOrigins-->>participant_createCandidates: return
+  participant_createCandidates-->>participant_selectSmartCrop: return

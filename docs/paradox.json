@@ -1,6 +1,6 @@
 {
   "packageName": "Ankhorage Image",
-  "packageId": "Ankhorage Image",
+  "packageId": "@ankhorage/image",
   "description": "Unified image analysis and processing library with smart cropping, OCR, object detection, segmentation, and CLI integration.",
   "purpose": "Provide reusable, intelligent image analysis and processing capabilities through a consistent TypeScript API and the Ankh CLI.",
   "productDocumentation": null,
@@ -65,7 +65,7 @@
     }
   ],
   "usage": {
-    "packageName": "Ankhorage Image",
+    "packageName": "@ankhorage/image",
     "command": null
   },
   "usageEntries": [],
@@ -76,6 +76,24 @@
     "src/index.ts"
   ],
   "modules": [
+    {
+      "path": "src/features/processing/domain/selectSmartCrop.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/processing.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/processing/domain/selectSmartCrop.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts"
+      ],
+      "exports": [
+        "selectSmartCrop"
+      ]
+    },
     {
       "path": "src/index.test.ts",
       "isEntrypoint": false,
@@ -88,19 +106,319 @@
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
-      "exports": []
+      "exports": [
+        "ImageRectangle",
+        "selectSmartCrop",
+        "SmartCropInput",
+        "SmartCropSelection"
+      ]
+    },
+    {
+      "path": "src/processing.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ImageRectangle",
+        "selectSmartCrop",
+        "SmartCropInput",
+        "SmartCropSelection"
+      ]
+    },
+    {
+      "path": "src/types/processing.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ImageRectangle",
+        "SmartCropInput",
+        "SmartCropSelection"
+      ]
     }
   ],
-  "exports": [],
+  "exports": [
+    {
+      "name": "ImageRectangle",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 1,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "height",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "width",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "x",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "y",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "selectSmartCrop",
+      "title": null,
+      "description": "Select a pixel-aligned crop around a detected subject, preserving intersecting text and\nminimizing retained external text. Report uncertainty rather than cutting the subject.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/processing/domain/selectSmartCrop.ts",
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/selectSmartCrop.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SmartCropInput",
+        "SmartCropSelection"
+      ],
+      "signatures": [
+        {
+          "label": "(input: SmartCropInput) => SmartCropSelection",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "SmartCropInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "SmartCropSelection",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SmartCropInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ImageRectangle"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "imageHeight",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "imageWidth",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "ratio",
+          "kind": "property",
+          "type": "number | \"golden\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "subject",
+          "kind": "property",
+          "type": "ImageRectangle | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "textBounds",
+          "kind": "property",
+          "type": "readonly ImageRectangle[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SmartCropSelection",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    }
+  ],
   "components": [],
-  "sourceFunctions": [],
-  "sequenceScenarios": [],
+  "sourceFunctions": [
+    {
+      "name": "selectSmartCrop",
+      "description": "Select a pixel-aligned crop around a detected subject, preserving intersecting text and\nminimizing retained external text. Report uncertainty rather than cutting the subject.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/selectSmartCrop.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "isValidInput",
+      "description": "Validate pixel geometry against the source image and requested ratio.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/selectSmartCrop.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "overlapArea",
+      "description": "Measure the area of text retained by a prospective crop or subject rectangle.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/selectSmartCrop.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "enclose",
+      "description": "Protect the whole extent of a text observation that intersects the subject.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/selectSmartCrop.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCandidates",
+      "description": "Enumerate valid crop origins at text-overlap breakpoints and the centered position.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/selectSmartCrop.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "cropOrigins",
+      "description": "Constrain candidate crop origins to the source bounds and required subject extent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/selectSmartCrop.ts",
+        "line": 125,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "selectSmartCrop",
+      "sourcePath": "src/features/processing/domain/selectSmartCrop.ts",
+      "symbolName": "selectSmartCrop",
+      "description": "Select a pixel-aligned crop around a detected subject, preserving intersecting text and\nminimizing retained external text. Report uncertainty rather than cutting the subject.",
+      "isReadme": false
+    }
+  ],
   "graphs": {
     "imports": [
       {
         "fromPath": "src/index.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/processing.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/processing.ts",
+        "toPath": "src/features/processing/domain/selectSmartCrop.ts",
+        "sourcePath": "src/processing.ts"
+      },
+      {
+        "fromPath": "src/processing.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/processing.ts"
+      },
+      {
+        "fromPath": "src/features/processing/domain/selectSmartCrop.test.ts",
+        "toPath": "src/processing.ts",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.test.ts"
+      },
+      {
+        "fromPath": "src/features/processing/domain/selectSmartCrop.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
       }
     ],
     "calls": [
@@ -115,9 +433,67 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/domain/selectSmartCrop.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/domain/selectSmartCrop.test.ts",
+        "toSymbol": "selectSmartCrop",
+        "callExpression": "selectSmartCrop",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/domain/selectSmartCrop.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.test.ts"
+      },
+      {
+        "fromSymbol": "selectSmartCrop",
+        "toSymbol": "isValidInput",
+        "callExpression": "isValidInput",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/domain/selectSmartCrop.ts",
+        "toSymbol": "overlapArea",
+        "callExpression": "overlapArea",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
+      },
+      {
+        "fromSymbol": "selectSmartCrop",
+        "toSymbol": "createCandidates",
+        "callExpression": "createCandidates",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
+      },
+      {
+        "fromSymbol": "createCandidates",
+        "toSymbol": "cropOrigins",
+        "callExpression": "cropOrigins",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
       }
     ],
-    "typeReferences": [],
+    "typeReferences": [
+      {
+        "fromSymbol": "SmartCropInput",
+        "toType": "ImageRectangle",
+        "sourcePath": "src/types/processing.ts"
+      },
+      {
+        "fromSymbol": "selectSmartCrop",
+        "toType": "SmartCropInput",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
+      },
+      {
+        "fromSymbol": "selectSmartCrop",
+        "toType": "SmartCropSelection",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
+      }
+    ],
     "componentComposition": []
   }
 }
