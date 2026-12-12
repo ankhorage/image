@@ -2,6 +2,7 @@ import { pipeline } from '@huggingface/transformers';
 import sharp from 'sharp';
 
 import type { RemoveBackgroundInput, RemoveBackgroundResult } from '../../../types/background.js';
+import { combineAlpha } from '../domain/combineAlpha.js';
 
 // Xenova/isnet-general-use: IS-Net General Use model, MIT License.
 // Replaces briaai/RMBG-1.4 which carries a non-commercial restriction.
@@ -12,8 +13,8 @@ let remover: Awaited<ReturnType<typeof pipeline>> | undefined;
 
 /***
  * Remove the background from an image using IS-Net (general use) and write the result as a PNG
- * with an alpha channel. Preserves transparency correctly even when the source image already
- * contains an alpha channel. The model is loaded lazily on the first call.
+ * with an alpha channel. Combines the generated foreground mask with any existing source alpha channel so
+ * previously transparent pixels remain transparent. The model is loaded lazily on the first call.
  *
  * @title Background removal model
  * Model: Xenova/isnet-general-use (IS-Net General Use), License: MIT.
@@ -41,10 +42,11 @@ export async function removeBackgroundAsync(
     .greyscale()
     .raw()
     .toBuffer();
-  // Remove any existing alpha channel before applying the new foreground mask.
+  // Preserve the source transparency: multiply the original alpha by the foreground mask.
+  const originalAlpha = await sharp(input.input).ensureAlpha().extractChannel(3).raw().toBuffer();
   await sharp(input.input)
     .removeAlpha()
-    .joinChannel(maskAlpha, { raw: { width, height, channels: 1 } })
+    .joinChannel(combineAlpha(originalAlpha, maskAlpha), { raw: { width, height, channels: 1 } })
     .png()
     .toFile(input.output);
   return { output: input.output, width, height };

@@ -5,8 +5,7 @@ import type { RecognizeTextInput } from '../../../types/ocr.js';
 
 /***
  * Run Tesseract OCR on an image file and return the recognized text with per-word bounding boxes
- * and confidence scores. Explicitly sets PSM.AUTO to enable structured block, paragraph, and line
- * output. The worker is created and terminated per call to release resources correctly.
+ * and confidence scores. Explicitly requests structured block output so line and word boxes are populated. The worker is created and terminated per call to release resources correctly.
  */
 export async function recognizeTextAsync(input: RecognizeTextInput): Promise<OcrResult> {
   const worker = await Tesseract.createWorker(input.lang ?? 'eng');
@@ -14,7 +13,8 @@ export async function recognizeTextAsync(input: RecognizeTextInput): Promise<Ocr
     await worker.setParameters({
       tessedit_pageseg_mode: Tesseract.PSM.AUTO,
     });
-    const { data } = await worker.recognize(input.input);
+    // Structured block output (blocks, paragraphs, lines, words) is opt-in; PSM.AUTO alone omits it.
+    const { data } = await worker.recognize(input.input, {}, { blocks: true });
     const lines = data.blocks?.flatMap((block) => block.paragraphs.flatMap((p) => p.lines)) ?? [];
     return {
       text: data.text,

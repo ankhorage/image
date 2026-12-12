@@ -1,17 +1,25 @@
 import sharp from 'sharp';
 
+import type { OcrResult } from '../../../types/ocr.js';
 import type {
   ContentAwareCropInput,
   ContentAwareCropResult,
   ImageRectangle,
 } from '../../../types/processing.js';
+import {
+  boundsIntersect,
+  classifyProductText,
+  selectSubjectMask,
+  type SubjectMask,
+} from '../domain/classifyProductText.js';
 import { selectSmartCrop } from '../domain/selectSmartCrop.js';
 
 /***
  * Combine zero-shot object detection and OCR to select the optimal crop region for the main
  * subject, then apply it. When --exclude external-text is requested, OCR results are classified
- * using the detected subject bounds: words overlapping the subject are treated as product
- * lettering; words outside the subject are treated as external text. Reports the selection
+ * with recognition evidence: words that are confidently recognized and lie on the detected
+ * subject's segmentation mask are product lettering; words outside the subject are external text;
+ * words intersecting the subject without that evidence make the selection uncertain. Reports the selection
  * outcome and retained external text area.
  */
 export async function smartCropImageAsync(
@@ -27,19 +35,12 @@ export async function smartCropImageAsync(
   const ocrResult =
     input.exclude === 'external-text' ? await recognizeTextAsync({ input: input.input }) : null;
 
-  const topObject = detection.objects
-    .slice()
-    .sort((a, b) => b.score - a.score)
-    .at(0);
+  const subjectBounds = [...detection.objects].sort((a, b) => b.score - a.score).at(0)?.bounds;
 
-  const subjectBounds = topObject?.bounds;
-
-  // Classify OCR words as product lettering or external text using the detected subject bounds.
-  // Words overlapping the subject are product text; words outside are external text.
-  // When no subject is detected, productTextBounds is omitted and all intersecting text is
-  // treated as product text (conservative fallback).
   const productTextBounds =
-    ocrResult && subjectBounds ? classifyProductText(ocrResult.words, subjectBounds) : undefined;
+    ocrResult && subjectBounds
+      ? await classifyProductTextAsync(input.input, ocrResult, subjectBounds, detection)
+      : undefined;
 
   const selection = selectSmartCrop({
     imageWidth,
@@ -78,15 +79,34 @@ export async function smartCropImageAsync(
   };
 }
 
-/*** Filter OCR words whose bounds overlap the subject and return their rectangles. */
-function classifyProductText(
-  words: readonly { bounds: ImageRectangle }[],
-  subject: ImageRectangle,
-): readonly ImageRectangle[] {
-  return words.filter((w) => boundsIntersect(w.bounds, subject)).map((w) => w.bounds);
+/*** Decode segmentation masks into single-channel grayscale pixel data. */
+async function decodeMasks(segments: readonly { mask: Buffer }[]): Promise<readonly SubjectMask[]> {
+  return Promise.all(
+    segments.map(async ({ mask }) => {
+      const { data, info } = await sharp(mask)
+        .greyscale()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      return { width: info.width, height: info.height, data: new Uint8Array(data) };
+    }),
+  );
 }
 
-/*** Test whether two rectangles overlap (share at least one pixel). */
-function boundsIntersect(a: ImageRectangle, b: ImageRectangle): boolean {
-  return a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+/***
+ * Classify OCR words that intersect the subject. Product lettering needs recognition evidence: a
+ * word counts only when it is confidently recognized and lies on the subject's segmentation mask.
+ * Intersecting words without that evidence stay unclassified, so the crop selection reports
+ * `ambiguous-text`. Segmentation only runs when a word intersects the subject.
+ */
+async function classifyProductTextAsync(
+  input: string,
+  ocr: OcrResult,
+  subject: ImageRectangle,
+  { imageWidth, imageHeight }: { imageWidth: number; imageHeight: number },
+): Promise<readonly ImageRectangle[]> {
+  if (!ocr.words.some((w) => boundsIntersect(w.bounds, subject))) return [];
+  const { segmentImageAsync } = await import('../../segmentation/application/segmentImageAsync.js');
+  const { segments } = await segmentImageAsync({ input });
+  const mask = selectSubjectMask(await decodeMasks(segments), subject, imageWidth, imageHeight);
+  return classifyProductText(ocr.words, subject, mask, imageWidth, imageHeight);
 }
