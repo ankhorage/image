@@ -127,7 +127,12 @@
                 <small>Overview, CLI, public API, diagrams</small>
               </button>
             </li>
-            
+            <li>
+    <button class="nav-button" type="button" data-target="src/features/processing/domain/selectSmartCrop.ts">
+      src/features/processing/domain/selectSmartCrop.ts
+      <small>6 functions</small>
+    </button>
+  </li>
           </ul>
         </nav>
       </aside>
@@ -137,9 +142,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>0</strong><span class="muted">public exports</span></div>
+        <div><strong>4</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>2</strong><span class="muted">modules</span></div>
+        <div><strong>6</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -152,21 +157,169 @@
     <section class="panel"><h2>Policy</h2><p>No documentation findings.</p></section>
     <section class="panel">
       <h2>Modules</h2>
-      <article class="item" data-search="src/index.test.ts src/index.ts">
+      <article class="item" data-search="src/features/processing/domain/selectSmartCrop.test.ts src/processing.ts">
+    <h3>src/features/processing/domain/selectSmartCrop.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/processing.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/features/processing/domain/selectSmartCrop.ts src/types/processing.ts selectSmartCrop">
+    <h3>src/features/processing/domain/selectSmartCrop.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/processing.ts</code></p>
+    <p><strong>Exports:</strong> <code>selectSmartCrop</code></p>
+  </article><article class="item" data-search="src/index.test.ts src/index.ts">
     <h3>src/index.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/index.ts">
+  </article><article class="item" data-search="src/index.ts ImageRectangle selectSmartCrop SmartCropInput SmartCropSelection">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>ImageRectangle</code>, <code>selectSmartCrop</code>, <code>SmartCropInput</code>, <code>SmartCropSelection</code></p>
+  </article><article class="item" data-search="src/processing.ts ImageRectangle selectSmartCrop SmartCropInput SmartCropSelection">
+    <h3>src/processing.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>ImageRectangle</code>, <code>selectSmartCrop</code>, <code>SmartCropInput</code>, <code>SmartCropSelection</code></p>
+  </article><article class="item" data-search="src/types/processing.ts ImageRectangle SmartCropInput SmartCropSelection">
+    <h3>src/types/processing.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>ImageRectangle</code>, <code>SmartCropInput</code>, <code>SmartCropSelection</code></p>
   </article>
     </section>
     <section class="panel">
       <h2>Public API</h2>
       
+            <section>
+              <h3>src/features/processing/domain/selectSmartCrop.ts</h3>
+              <article class="item" id="symbol-selectsmartcrop" data-search="selectSmartCrop  function src/features/processing/domain/selectSmartCrop.ts Select a pixel-aligned crop around a detected subject, preserving intersecting text and&#10;minimizing retained external text. Report uncertainty rather than cutting the subject. SmartCropInput SmartCropSelection (input: SmartCropInput) =&gt; SmartCropSelection">
+    <h4>selectSmartCrop</h4>
+    
+    <p class="muted">function • <code>src/features/processing/domain/selectSmartCrop.ts:11:1</code></p>
+    <p>Select a pixel-aligned crop around a detected subject, preserving intersecting text and
+minimizing retained external text. Report uncertainty rather than cutting the subject.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">SmartCropInput</li><li class="chip">SmartCropSelection</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(input: SmartCropInput) =&gt; SmartCropSelection</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>input</code></td>
+                        <td><code>SmartCropInput</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>SmartCropSelection</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
+              <h3>src/types/processing.ts</h3>
+              <article class="item" id="symbol-imagerectangle" data-search="ImageRectangle  type src/types/processing.ts ">
+    <h4>ImageRectangle</h4>
+    
+    <p class="muted">type • <code>src/types/processing.ts:1:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>height</code></td>
+            <td>property</td>
+            <td><code>number</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>width</code></td>
+            <td>property</td>
+            <td><code>number</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>x</code></td>
+            <td>property</td>
+            <td><code>number</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>y</code></td>
+            <td>property</td>
+            <td><code>number</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-smartcropinput" data-search="SmartCropInput  type src/types/processing.ts  ImageRectangle">
+    <h4>SmartCropInput</h4>
+    
+    <p class="muted">type • <code>src/types/processing.ts:8:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">ImageRectangle</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>imageHeight</code></td>
+            <td>property</td>
+            <td><code>number</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>imageWidth</code></td>
+            <td>property</td>
+            <td><code>number</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>ratio</code></td>
+            <td>property</td>
+            <td><code>number | &quot;golden&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>subject</code></td>
+            <td>property</td>
+            <td><code>ImageRectangle | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>textBounds</code></td>
+            <td>property</td>
+            <td><code>readonly ImageRectangle[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-smartcropselection" data-search="SmartCropSelection  unknown src/types/processing.ts ">
+    <h4>SmartCropSelection</h4>
+    
+    <p class="muted">unknown • <code>src/types/processing.ts:16:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article>
+            </section>
     </section>
     <section class="panel">
       <h2>Component registry</h2>
@@ -178,39 +331,71 @@
     <h3>Architecture overview</h3>
     <p class="muted"><code>diagrams/architecture-overview.mmd</code></p>
     <div class="mermaid">graph TD
-  package_Ankhorage_Image[&quot;Ankhorage Image&quot;]
+  package__ankhorage_image[&quot;Ankhorage Image&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
-  package_Ankhorage_Image --&gt; entrypoint_src_index_ts
+  package__ankhorage_image --&gt; entrypoint_src_index_ts
+  module_src_features_processing_domain_selectSmartCrop_test_ts[&quot;src/features/processing/domain/selectSmartCrop.test.ts&quot;]
+  package__ankhorage_image -.-&gt; module_src_features_processing_domain_selectSmartCrop_test_ts
+  module_src_features_processing_domain_selectSmartCrop_test_ts --&gt; module_src_processing_ts
+  module_src_features_processing_domain_selectSmartCrop_ts[&quot;src/features/processing/domain/selectSmartCrop.ts&quot;]
+  package__ankhorage_image -.-&gt; module_src_features_processing_domain_selectSmartCrop_ts
+  module_src_features_processing_domain_selectSmartCrop_ts --&gt; module_src_types_processing_ts
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
-  package_Ankhorage_Image -.-&gt; module_src_index_test_ts
+  package__ankhorage_image -.-&gt; module_src_index_test_ts
   module_src_index_test_ts --&gt; module_src_index_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_processing_ts[&quot;src/processing.ts&quot;]
+  package__ankhorage_image -.-&gt; module_src_processing_ts
+  module_src_types_processing_ts[&quot;src/types/processing.ts&quot;]
+  package__ankhorage_image -.-&gt; module_src_types_processing_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph TD
-  package_Ankhorage_Image[&quot;Ankhorage Image&quot;]
+  package__ankhorage_image[&quot;Ankhorage Image&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
-  package_Ankhorage_Image --&gt; entrypoint_src_index_ts
+  package__ankhorage_image --&gt; entrypoint_src_index_ts
+  module_src_features_processing_domain_selectSmartCrop_test_ts[&quot;src/features/processing/domain/selectSmartCrop.test.ts&quot;]
+  package__ankhorage_image -.-&gt; module_src_features_processing_domain_selectSmartCrop_test_ts
+  module_src_features_processing_domain_selectSmartCrop_test_ts --&gt; module_src_processing_ts
+  module_src_features_processing_domain_selectSmartCrop_ts[&quot;src/features/processing/domain/selectSmartCrop.ts&quot;]
+  package__ankhorage_image -.-&gt; module_src_features_processing_domain_selectSmartCrop_ts
+  module_src_features_processing_domain_selectSmartCrop_ts --&gt; module_src_types_processing_ts
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
-  package_Ankhorage_Image -.-&gt; module_src_index_test_ts
+  package__ankhorage_image -.-&gt; module_src_index_test_ts
   module_src_index_test_ts --&gt; module_src_index_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_processing_ts[&quot;src/processing.ts&quot;]
+  package__ankhorage_image -.-&gt; module_src_processing_ts
+  module_src_types_processing_ts[&quot;src/types/processing.ts&quot;]
+  package__ankhorage_image -.-&gt; module_src_types_processing_ts
 </pre>
     </details>
   </article><article class="item" data-search="Module relationships diagrams/module-relationships.mmd">
     <h3>Module relationships</h3>
     <p class="muted"><code>diagrams/module-relationships.mmd</code></p>
     <div class="mermaid">graph LR
+  module_src_features_processing_domain_selectSmartCrop_test_ts[&quot;src/features/processing/domain/selectSmartCrop.test.ts&quot;]
+  module_src_features_processing_domain_selectSmartCrop_ts[&quot;src/features/processing/domain/selectSmartCrop.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_processing_ts[&quot;src/processing.ts&quot;]
+  module_src_types_processing_ts[&quot;src/types/processing.ts&quot;]
+  module_src_features_processing_domain_selectSmartCrop_test_ts --&gt; module_src_processing_ts
+  module_src_features_processing_domain_selectSmartCrop_ts --&gt; module_src_types_processing_ts
   module_src_index_test_ts --&gt; module_src_index_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph LR
+  module_src_features_processing_domain_selectSmartCrop_test_ts[&quot;src/features/processing/domain/selectSmartCrop.test.ts&quot;]
+  module_src_features_processing_domain_selectSmartCrop_ts[&quot;src/features/processing/domain/selectSmartCrop.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_processing_ts[&quot;src/processing.ts&quot;]
+  module_src_types_processing_ts[&quot;src/types/processing.ts&quot;]
+  module_src_features_processing_domain_selectSmartCrop_test_ts --&gt; module_src_processing_ts
+  module_src_features_processing_domain_selectSmartCrop_ts --&gt; module_src_types_processing_ts
   module_src_index_test_ts --&gt; module_src_index_ts
 </pre>
     </details>
@@ -218,14 +403,74 @@
     <h3>Export graph</h3>
     <p class="muted"><code>diagrams/export-graph.mmd</code></p>
     <div class="mermaid">graph LR
+  module_src_features_processing_domain_selectSmartCrop_test_ts[&quot;src/features/processing/domain/selectSmartCrop.test.ts&quot;]
+  module_src_features_processing_domain_selectSmartCrop_ts[&quot;src/features/processing/domain/selectSmartCrop.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_processing_ts[&quot;src/processing.ts&quot;]
+  module_src_types_processing_ts[&quot;src/types/processing.ts&quot;]
+  export_ImageRectangle[&quot;ImageRectangle&quot;]
+  module_src_types_processing_ts --&gt; export_ImageRectangle
+  export_selectSmartCrop[&quot;selectSmartCrop&quot;]
+  module_src_features_processing_domain_selectSmartCrop_ts --&gt; export_selectSmartCrop
+  export_selectSmartCrop -.-&gt; export_SmartCropInput
+  export_selectSmartCrop -.-&gt; export_SmartCropSelection
+  export_SmartCropInput[&quot;SmartCropInput&quot;]
+  module_src_types_processing_ts --&gt; export_SmartCropInput
+  export_SmartCropInput -.-&gt; export_ImageRectangle
+  export_SmartCropSelection[&quot;SmartCropSelection&quot;]
+  module_src_types_processing_ts --&gt; export_SmartCropSelection
 </div>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph LR
+  module_src_features_processing_domain_selectSmartCrop_test_ts[&quot;src/features/processing/domain/selectSmartCrop.test.ts&quot;]
+  module_src_features_processing_domain_selectSmartCrop_ts[&quot;src/features/processing/domain/selectSmartCrop.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_processing_ts[&quot;src/processing.ts&quot;]
+  module_src_types_processing_ts[&quot;src/types/processing.ts&quot;]
+  export_ImageRectangle[&quot;ImageRectangle&quot;]
+  module_src_types_processing_ts --&gt; export_ImageRectangle
+  export_selectSmartCrop[&quot;selectSmartCrop&quot;]
+  module_src_features_processing_domain_selectSmartCrop_ts --&gt; export_selectSmartCrop
+  export_selectSmartCrop -.-&gt; export_SmartCropInput
+  export_selectSmartCrop -.-&gt; export_SmartCropSelection
+  export_SmartCropInput[&quot;SmartCropInput&quot;]
+  module_src_types_processing_ts --&gt; export_SmartCropInput
+  export_SmartCropInput -.-&gt; export_ImageRectangle
+  export_SmartCropSelection[&quot;SmartCropSelection&quot;]
+  module_src_types_processing_ts --&gt; export_SmartCropSelection
+</pre>
+    </details>
+  </article><article class="item" data-search="selectSmartCrop sequence diagrams/sequences/select-smart-crop.mmd">
+    <h3>selectSmartCrop sequence</h3>
+    <p class="muted"><code>diagrams/sequences/select-smart-crop.mmd</code></p>
+    <div class="mermaid">sequenceDiagram
+  participant participant_createCandidates as createCandidates
+  participant participant_cropOrigins as cropOrigins
+  participant participant_isValidInput as isValidInput
+  participant participant_selectSmartCrop as selectSmartCrop
+  participant_selectSmartCrop-&gt;&gt;participant_isValidInput: isValidInput()
+  participant_isValidInput--&gt;&gt;participant_selectSmartCrop: return
+  participant_selectSmartCrop-&gt;&gt;participant_createCandidates: createCandidates()
+  participant_createCandidates-&gt;&gt;participant_cropOrigins: cropOrigins()
+  participant_cropOrigins--&gt;&gt;participant_createCandidates: return
+  participant_createCandidates--&gt;&gt;participant_selectSmartCrop: return
+</div>
+    <details>
+      <summary>View Mermaid source</summary>
+      <pre>sequenceDiagram
+  participant participant_createCandidates as createCandidates
+  participant participant_cropOrigins as cropOrigins
+  participant participant_isValidInput as isValidInput
+  participant participant_selectSmartCrop as selectSmartCrop
+  participant_selectSmartCrop-&gt;&gt;participant_isValidInput: isValidInput()
+  participant_isValidInput--&gt;&gt;participant_selectSmartCrop: return
+  participant_selectSmartCrop-&gt;&gt;participant_createCandidates: createCandidates()
+  participant_createCandidates-&gt;&gt;participant_cropOrigins: cropOrigins()
+  participant_cropOrigins--&gt;&gt;participant_createCandidates: return
+  participant_createCandidates--&gt;&gt;participant_selectSmartCrop: return
 </pre>
     </details>
   </article>
@@ -236,7 +481,37 @@
             <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
           </section>
         </section>
-        
+        <section id="view-src-features-processing-domain-selectsmartcrop-ts" class="view" data-view="src/features/processing/domain/selectSmartCrop.ts" hidden>
+    <section class="panel">
+      <h2>src/features/processing/domain/selectSmartCrop.ts</h2>
+      <article class="item" data-search="selectSmartCrop src/features/processing/domain/selectSmartCrop.ts Select a pixel-aligned crop around a detected subject, preserving intersecting text and&#10;minimizing retained external text. Report uncertainty rather than cutting the subject.">
+    <h3>selectSmartCrop</h3>
+    <p class="muted"><code>src/features/processing/domain/selectSmartCrop.ts:11:1</code></p>
+    <p>Select a pixel-aligned crop around a detected subject, preserving intersecting text and
+minimizing retained external text. Report uncertainty rather than cutting the subject.</p>
+</article><article class="item" data-search="isValidInput src/features/processing/domain/selectSmartCrop.ts Validate pixel geometry against the source image and requested ratio.">
+    <h3>isValidInput</h3>
+    <p class="muted"><code>src/features/processing/domain/selectSmartCrop.ts:58:1</code></p>
+    <p>Validate pixel geometry against the source image and requested ratio.</p>
+</article><article class="item" data-search="overlapArea src/features/processing/domain/selectSmartCrop.ts Measure the area of text retained by a prospective crop or subject rectangle.">
+    <h3>overlapArea</h3>
+    <p class="muted"><code>src/features/processing/domain/selectSmartCrop.ts:80:1</code></p>
+    <p>Measure the area of text retained by a prospective crop or subject rectangle.</p>
+</article><article class="item" data-search="enclose src/features/processing/domain/selectSmartCrop.ts Protect the whole extent of a text observation that intersects the subject.">
+    <h3>enclose</h3>
+    <p class="muted"><code>src/features/processing/domain/selectSmartCrop.ts:88:1</code></p>
+    <p>Protect the whole extent of a text observation that intersects the subject.</p>
+</article><article class="item" data-search="createCandidates src/features/processing/domain/selectSmartCrop.ts Enumerate valid crop origins at text-overlap breakpoints and the centered position.">
+    <h3>createCandidates</h3>
+    <p class="muted"><code>src/features/processing/domain/selectSmartCrop.ts:100:1</code></p>
+    <p>Enumerate valid crop origins at text-overlap breakpoints and the centered position.</p>
+</article><article class="item" data-search="cropOrigins src/features/processing/domain/selectSmartCrop.ts Constrain candidate crop origins to the source bounds and required subject extent.">
+    <h3>cropOrigins</h3>
+    <p class="muted"><code>src/features/processing/domain/selectSmartCrop.ts:125:1</code></p>
+    <p>Constrain candidate crop origins to the source bounds and required subject extent.</p>
+</article>
+    </section>
+  </section>
       </main>
     </div>
     <script>
