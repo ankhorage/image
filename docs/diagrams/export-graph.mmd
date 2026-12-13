@@ -1,3 +1,18 @@
 graph LR
+  module_src_features_processing_domain_selectSmartCrop_test_ts["src/features/processing/domain/selectSmartCrop.test.ts"]
+  module_src_features_processing_domain_selectSmartCrop_ts["src/features/processing/domain/selectSmartCrop.ts"]
   module_src_index_test_ts["src/index.test.ts"]
   module_src_index_ts["src/index.ts"]
+  module_src_processing_ts["src/processing.ts"]
+  module_src_types_processing_ts["src/types/processing.ts"]
+  export_ImageRectangle["ImageRectangle"]
+  module_src_types_processing_ts --> export_ImageRectangle
+  export_selectSmartCrop["selectSmartCrop"]
+  module_src_features_processing_domain_selectSmartCrop_ts --> export_selectSmartCrop
+  export_selectSmartCrop -.-> export_SmartCropInput
+  export_selectSmartCrop -.-> export_SmartCropSelection
+  export_SmartCropInput["SmartCropInput"]
+  module_src_types_processing_ts --> export_SmartCropInput
+  export_SmartCropInput -.-> export_ImageRectangle
+  export_SmartCropSelection["SmartCropSelection"]
+  module_src_types_processing_ts --> export_SmartCropSelection

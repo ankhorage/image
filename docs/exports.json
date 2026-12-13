@@ -1,1 +1,174 @@
-[]
+[
+  {
+    "name": "ImageRectangle",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 1,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "height",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "width",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "x",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "y",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "selectSmartCrop",
+    "title": null,
+    "description": "Select a pixel-aligned crop around a detected subject, preserving intersecting text and\nminimizing retained external text. Report uncertainty rather than cutting the subject.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/processing/domain/selectSmartCrop.ts",
+    "sourceLocation": {
+      "filePath": "src/features/processing/domain/selectSmartCrop.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SmartCropInput",
+      "SmartCropSelection"
+    ],
+    "signatures": [
+      {
+        "label": "(input: SmartCropInput) => SmartCropSelection",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "SmartCropInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "SmartCropSelection",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SmartCropInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ImageRectangle"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "imageHeight",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "imageWidth",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "ratio",
+        "kind": "property",
+        "type": "number | \"golden\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "subject",
+        "kind": "property",
+        "type": "ImageRectangle | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "textBounds",
+        "kind": "property",
+        "type": "readonly ImageRectangle[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SmartCropSelection",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  }
+]
