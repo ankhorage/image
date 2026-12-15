@@ -1,5 +1,512 @@
 [
   {
+    "name": "ContentAwareCropExclude",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 86,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ContentAwareCropFocus",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 85,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ContentAwareCropInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 88,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "exclude",
+        "kind": "property",
+        "type": "\"external-text\" | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "focus",
+        "kind": "property",
+        "type": "\"product\" | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "input",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "labels",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "output",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "ratio",
+        "kind": "property",
+        "type": "number | \"golden\" | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ContentAwareCropResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 97,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ImageRectangle"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "bounds",
+        "kind": "property",
+        "type": "ImageRectangle",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "output",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reason",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "retainedExternalTextArea",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"selected\" | \"uncertain\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "subject",
+        "kind": "property",
+        "type": "ImageRectangle | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "convertImageAsync",
+    "title": null,
+    "description": "Re-encode an image into the requested output format, applying optional quality settings.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/processing/application/convertImageAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/processing/application/convertImageAsync.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ConvertInput"
+    ],
+    "signatures": [
+      {
+        "label": "(input: ConvertInput) => Promise<void>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "ConvertInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<void>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ConvertInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 66,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "format",
+        "kind": "property",
+        "type": "\"avif\" | \"gif\" | \"jpeg\" | \"jpg\" | \"png\" | \"tiff\" | \"webp\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "input",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "output",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "quality",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "cropImageAsync",
+    "title": null,
+    "description": "Extract a pixel-aligned rectangle from a source image and write it to the output path.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/processing/application/cropImageAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/processing/application/cropImageAsync.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "CropInput"
+    ],
+    "signatures": [
+      {
+        "label": "(input: CropInput) => Promise<void>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "CropInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<void>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CropInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 57,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "height",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "input",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "output",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "width",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "x",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "y",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "getImageInfoAsync",
+    "title": null,
+    "description": "Read image metadata without decoding pixel data, returning dimensions, format, and channel details.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/processing/application/getImageInfoAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/processing/application/getImageInfoAsync.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ImageInfo"
+    ],
+    "signatures": [
+      {
+        "label": "(input: string) => Promise<ImageInfo>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "string",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<ImageInfo>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ImageFit",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 46,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ImageInfo",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 35,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "channels",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "density",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "format",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "hasAlpha",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "height",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "metadata",
+        "kind": "property",
+        "type": "Readonly<Record<string, unknown>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "size",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "width",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ImageRectangle",
     "title": null,
     "description": null,
@@ -51,9 +558,203 @@
     "structuredRows": []
   },
   {
+    "name": "optimizeImageAsync",
+    "title": null,
+    "description": "Re-encode an image in the original format with tuned quality settings to minimize file size.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/processing/application/optimizeImageAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/processing/application/optimizeImageAsync.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "OptimizeInput"
+    ],
+    "signatures": [
+      {
+        "label": "(input: OptimizeInput) => Promise<void>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "OptimizeInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<void>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "OptimizeInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 73,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "input",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "lossless",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "output",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "quality",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "resizeImageAsync",
+    "title": null,
+    "description": "Resize an image to the requested dimensions, using the named fit strategy when both axes are given.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/processing/application/resizeImageAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/processing/application/resizeImageAsync.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ResizeInput"
+    ],
+    "signatures": [
+      {
+        "label": "(input: ResizeInput) => Promise<void>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "ResizeInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<void>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ResizeInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 48,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ImageFit"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "fit",
+        "kind": "property",
+        "type": "ImageFit | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "height",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "input",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "output",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "width",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "withoutEnlargement",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "selectSmartCrop",
     "title": null,
-    "description": "Select a pixel-aligned crop around a detected subject, preserving intersecting text and\nminimizing retained external text. Report uncertainty rather than cutting the subject.",
+    "description": "Select a pixel-aligned crop around a detected subject, preserving product lettering and\nminimizing retained external text. Respects the requested aspect ratio, using an exact\ninteger solution for rational ratios and an appropriate pixel approximation for irrational\nones such as the golden ratio. The search is constrained to the available image dimensions so\nthat a valid compact crop is preferred over reporting uncertainty. Reports uncertainty rather\nthan cutting the subject when reliable automatic selection is not possible.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -61,7 +762,7 @@
     "modulePath": "src/features/processing/domain/selectSmartCrop.ts",
     "sourceLocation": {
       "filePath": "src/features/processing/domain/selectSmartCrop.ts",
-      "line": 11,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -83,6 +784,45 @@
           }
         ],
         "returnType": "SmartCropSelection",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "smartCropImageAsync",
+    "title": null,
+    "description": "Combine zero-shot object detection and OCR to select the optimal crop region for the main\nsubject, then apply it. When --exclude external-text is requested, OCR results are classified\nwith recognition evidence: words that are confidently recognized and lie on the detected\nsubject's segmentation mask are product lettering; words outside the subject are external text;\nwords intersecting the subject without that evidence make the selection uncertain. Reports the selection\noutcome and retained external text area.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/processing/application/smartCropImageAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/processing/application/smartCropImageAsync.ts",
+      "line": 24,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ContentAwareCropInput",
+      "ContentAwareCropResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: ContentAwareCropInput) => Promise<ContentAwareCropResult>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "ContentAwareCropInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<ContentAwareCropResult>",
         "returnDescription": null
       }
     ],
@@ -126,6 +866,13 @@
         "description": null
       },
       {
+        "name": "productTextBounds",
+        "kind": "property",
+        "type": "readonly ImageRectangle[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "ratio",
         "kind": "property",
         "type": "number | \"golden\"",
@@ -160,7 +907,7 @@
     "modulePath": "src/types/processing.ts",
     "sourceLocation": {
       "filePath": "src/types/processing.ts",
-      "line": 16,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -169,6 +916,81 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "trimImageAsync",
+    "title": null,
+    "description": "Remove solid-color borders from all edges of an image, writing the trimmed result to the output path.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/processing/application/trimImageAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/processing/application/trimImageAsync.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "TrimInput"
+    ],
+    "signatures": [
+      {
+        "label": "(input: TrimInput) => Promise<void>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "TrimInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<void>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "TrimInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/processing.ts",
+    "sourceLocation": {
+      "filePath": "src/types/processing.ts",
+      "line": 80,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "input",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "output",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   }
 ]

@@ -1,11 +1,20 @@
 sequenceDiagram
+  participant participant_classifySubjectText as classifySubjectText
   participant participant_createCandidates as createCandidates
   participant participant_cropOrigins as cropOrigins
+  participant participant_fitCropDimensions as fitCropDimensions
   participant participant_isValidInput as isValidInput
+  participant participant_pickBestCandidate as pickBestCandidate
   participant participant_selectSmartCrop as selectSmartCrop
   participant_selectSmartCrop->>participant_isValidInput: isValidInput()
   participant_isValidInput-->>participant_selectSmartCrop: return
+  participant_selectSmartCrop->>participant_classifySubjectText: classifySubjectText()
+  participant_classifySubjectText-->>participant_selectSmartCrop: return
+  participant_selectSmartCrop->>participant_fitCropDimensions: fitCropDimensions()
+  participant_fitCropDimensions-->>participant_selectSmartCrop: return
   participant_selectSmartCrop->>participant_createCandidates: createCandidates()
   participant_createCandidates->>participant_cropOrigins: cropOrigins()
   participant_cropOrigins-->>participant_createCandidates: return
   participant_createCandidates-->>participant_selectSmartCrop: return
+  participant_selectSmartCrop->>participant_pickBestCandidate: pickBestCandidate()
+  participant_pickBestCandidate-->>participant_selectSmartCrop: return

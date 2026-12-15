@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.1.0",
+      "value": "v0.2.0",
       "color": "cb3837"
     },
     {
@@ -36,14 +36,14 @@
     {
       "id": "eslint",
       "label": "eslint",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "prettier",
       "label": "prettier",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "build",
@@ -66,7 +66,7 @@
   ],
   "usage": {
     "packageName": "@ankhorage/image",
-    "command": null
+    "command": "ankh image --help"
   },
   "usageEntries": [],
   "exampleCount": 0,
@@ -76,6 +76,353 @@
     "src/index.ts"
   ],
   "modules": [
+    {
+      "path": "package.json",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
+      "path": "src/background.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "removeBackgroundAsync",
+        "RemoveBackgroundInput",
+        "RemoveBackgroundResult"
+      ]
+    },
+    {
+      "path": "src/capabilities/index.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "CAPABILITIES"
+      ]
+    },
+    {
+      "path": "src/cli/commands/convert.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/argv.ts",
+        "src/features/processing/application/convertImageAsync.ts",
+        "src/types/processing.ts"
+      ],
+      "exports": [
+        "convert"
+      ]
+    },
+    {
+      "path": "src/cli/commands/crop.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/argv.ts",
+        "src/features/processing/application/cropImageAsync.ts",
+        "src/features/processing/application/smartCropImageAsync.ts",
+        "src/types/processing.ts"
+      ],
+      "exports": [
+        "crop"
+      ]
+    },
+    {
+      "path": "src/cli/commands/detect.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/argv.ts",
+        "src/features/detection/application/detectObjectsAsync.ts"
+      ],
+      "exports": [
+        "detect"
+      ]
+    },
+    {
+      "path": "src/cli/commands/info.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/argv.ts",
+        "src/features/processing/application/getImageInfoAsync.ts"
+      ],
+      "exports": [
+        "info"
+      ]
+    },
+    {
+      "path": "src/cli/commands/ocr.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/argv.ts",
+        "src/features/ocr/application/recognizeTextAsync.ts"
+      ],
+      "exports": [
+        "ocr"
+      ]
+    },
+    {
+      "path": "src/cli/commands/optimize.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/argv.ts",
+        "src/features/processing/application/optimizeImageAsync.ts"
+      ],
+      "exports": [
+        "optimize"
+      ]
+    },
+    {
+      "path": "src/cli/commands/remove-background.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/argv.ts",
+        "src/features/background/application/removeBackgroundAsync.ts"
+      ],
+      "exports": [
+        "removeBackground"
+      ]
+    },
+    {
+      "path": "src/cli/commands/resize.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/argv.ts",
+        "src/features/processing/application/resizeImageAsync.ts",
+        "src/types/processing.ts"
+      ],
+      "exports": [
+        "resize"
+      ]
+    },
+    {
+      "path": "src/cli/commands/segment.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/argv.ts",
+        "src/features/segmentation/application/segmentImageAsync.ts"
+      ],
+      "exports": [
+        "segment"
+      ]
+    },
+    {
+      "path": "src/cli/commands/trim.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/argv.ts",
+        "src/features/processing/application/trimImageAsync.ts"
+      ],
+      "exports": [
+        "trim"
+      ]
+    },
+    {
+      "path": "src/cli/index.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "package.json",
+        "src/capabilities/index.ts",
+        "src/cli/commands/convert.ts",
+        "src/cli/commands/crop.ts",
+        "src/cli/commands/detect.ts",
+        "src/cli/commands/info.ts",
+        "src/cli/commands/ocr.ts",
+        "src/cli/commands/optimize.ts",
+        "src/cli/commands/remove-background.ts",
+        "src/cli/commands/resize.ts",
+        "src/cli/commands/segment.ts",
+        "src/cli/commands/trim.ts"
+      ],
+      "exports": [
+        "default"
+      ]
+    },
+    {
+      "path": "src/cli/utils/argv.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/argv.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/cli/utils/argv.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "readOption",
+        "readPositional",
+        "readRequired",
+        "readRequiredInt"
+      ]
+    },
+    {
+      "path": "src/detection.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "DetectedObject",
+        "detectObjectsAsync",
+        "DetectObjectsInput",
+        "DetectObjectsResult"
+      ]
+    },
+    {
+      "path": "src/features/background/application/removeBackgroundAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/background/domain/combineAlpha.ts",
+        "src/types/background.ts",
+        "src/utils/loadSharpAsync.ts"
+      ],
+      "exports": [
+        "removeBackgroundAsync"
+      ]
+    },
+    {
+      "path": "src/features/background/domain/combineAlpha.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/background/domain/combineAlpha.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/background/domain/combineAlpha.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "combineAlpha"
+      ]
+    },
+    {
+      "path": "src/features/detection/application/detectObjectsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/detection.ts",
+        "src/utils/loadSharpAsync.ts"
+      ],
+      "exports": [
+        "detectObjectsAsync"
+      ]
+    },
+    {
+      "path": "src/features/ocr/application/recognizeTextAsync.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
+      "path": "src/features/ocr/application/recognizeTextAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/ocr.ts"
+      ],
+      "exports": [
+        "recognizeTextAsync"
+      ]
+    },
+    {
+      "path": "src/features/processing/application/convertImageAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts",
+        "src/utils/loadSharpAsync.ts"
+      ],
+      "exports": [
+        "convertImageAsync"
+      ]
+    },
+    {
+      "path": "src/features/processing/application/cropImageAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts",
+        "src/utils/loadSharpAsync.ts"
+      ],
+      "exports": [
+        "cropImageAsync"
+      ]
+    },
+    {
+      "path": "src/features/processing/application/getImageInfoAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts",
+        "src/utils/loadSharpAsync.ts"
+      ],
+      "exports": [
+        "getImageInfoAsync"
+      ]
+    },
+    {
+      "path": "src/features/processing/application/optimizeImageAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts",
+        "src/utils/loadSharpAsync.ts"
+      ],
+      "exports": [
+        "optimizeImageAsync"
+      ]
+    },
+    {
+      "path": "src/features/processing/application/resizeImageAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts",
+        "src/utils/loadSharpAsync.ts"
+      ],
+      "exports": [
+        "resizeImageAsync"
+      ]
+    },
+    {
+      "path": "src/features/processing/application/smartCropImageAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/processing/domain/classifyProductText.ts",
+        "src/features/processing/domain/selectSmartCrop.ts",
+        "src/types/ocr.ts",
+        "src/types/processing.ts",
+        "src/utils/loadSharpAsync.ts"
+      ],
+      "exports": [
+        "smartCropImageAsync"
+      ]
+    },
+    {
+      "path": "src/features/processing/application/trimImageAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts",
+        "src/utils/loadSharpAsync.ts"
+      ],
+      "exports": [
+        "trimImageAsync"
+      ]
+    },
+    {
+      "path": "src/features/processing/domain/classifyProductText.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/processing/domain/classifyProductText.ts",
+        "src/processing.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/processing/domain/classifyProductText.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts"
+      ],
+      "exports": [
+        "boundsIntersect",
+        "classifyProductText",
+        "RecognizedWord",
+        "selectSubjectMask",
+        "SubjectMask"
+      ]
+    },
     {
       "path": "src/features/processing/domain/selectSmartCrop.test.ts",
       "isEntrypoint": false,
@@ -95,6 +442,17 @@
       ]
     },
     {
+      "path": "src/features/segmentation/application/segmentImageAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/segmentation.ts",
+        "src/utils/loadSharpAsync.ts"
+      ],
+      "exports": [
+        "segmentImageAsync"
+      ]
+    },
+    {
       "path": "src/index.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -107,10 +465,40 @@
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
+        "ContentAwareCropExclude",
+        "ContentAwareCropFocus",
+        "ContentAwareCropInput",
+        "ContentAwareCropResult",
+        "convertImageAsync",
+        "ConvertInput",
+        "cropImageAsync",
+        "CropInput",
+        "getImageInfoAsync",
+        "ImageFit",
+        "ImageInfo",
         "ImageRectangle",
+        "optimizeImageAsync",
+        "OptimizeInput",
+        "resizeImageAsync",
+        "ResizeInput",
         "selectSmartCrop",
+        "smartCropImageAsync",
         "SmartCropInput",
-        "SmartCropSelection"
+        "SmartCropSelection",
+        "trimImageAsync",
+        "TrimInput"
+      ]
+    },
+    {
+      "path": "src/ocr.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "OcrLine",
+        "OcrResult",
+        "OcrWord",
+        "recognizeTextAsync",
+        "RecognizeTextInput"
       ]
     },
     {
@@ -118,10 +506,73 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "ContentAwareCropExclude",
+        "ContentAwareCropFocus",
+        "ContentAwareCropInput",
+        "ContentAwareCropResult",
+        "convertImageAsync",
+        "ConvertInput",
+        "cropImageAsync",
+        "CropInput",
+        "getImageInfoAsync",
+        "ImageFit",
+        "ImageInfo",
         "ImageRectangle",
+        "optimizeImageAsync",
+        "OptimizeInput",
+        "resizeImageAsync",
+        "ResizeInput",
         "selectSmartCrop",
+        "smartCropImageAsync",
         "SmartCropInput",
-        "SmartCropSelection"
+        "SmartCropSelection",
+        "trimImageAsync",
+        "TrimInput"
+      ]
+    },
+    {
+      "path": "src/segmentation.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "SegmentedObject",
+        "segmentImageAsync",
+        "SegmentImageInput",
+        "SegmentImageResult"
+      ]
+    },
+    {
+      "path": "src/types/background.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "RemoveBackgroundInput",
+        "RemoveBackgroundResult"
+      ]
+    },
+    {
+      "path": "src/types/detection.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts"
+      ],
+      "exports": [
+        "DetectedObject",
+        "DetectObjectsInput",
+        "DetectObjectsResult"
+      ]
+    },
+    {
+      "path": "src/types/ocr.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts"
+      ],
+      "exports": [
+        "OcrLine",
+        "OcrResult",
+        "OcrWord",
+        "RecognizeTextInput"
       ]
     },
     {
@@ -129,13 +580,551 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "ContentAwareCropExclude",
+        "ContentAwareCropFocus",
+        "ContentAwareCropInput",
+        "ContentAwareCropResult",
+        "ConvertInput",
+        "CropInput",
+        "ImageFit",
+        "ImageInfo",
         "ImageRectangle",
+        "OptimizeInput",
+        "ResizeInput",
         "SmartCropInput",
-        "SmartCropSelection"
+        "SmartCropSelection",
+        "TrimInput"
+      ]
+    },
+    {
+      "path": "src/types/segmentation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts"
+      ],
+      "exports": [
+        "SegmentedObject",
+        "SegmentImageInput",
+        "SegmentImageResult"
+      ]
+    },
+    {
+      "path": "src/utils/loadSharpAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "loadSharpAsync"
       ]
     }
   ],
   "exports": [
+    {
+      "name": "ContentAwareCropExclude",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 86,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ContentAwareCropFocus",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 85,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ContentAwareCropInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 88,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "exclude",
+          "kind": "property",
+          "type": "\"external-text\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "focus",
+          "kind": "property",
+          "type": "\"product\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "input",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "labels",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "output",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "ratio",
+          "kind": "property",
+          "type": "number | \"golden\" | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ContentAwareCropResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 97,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ImageRectangle"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "bounds",
+          "kind": "property",
+          "type": "ImageRectangle",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "output",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "reason",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "retainedExternalTextArea",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "\"selected\" | \"uncertain\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "subject",
+          "kind": "property",
+          "type": "ImageRectangle | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "convertImageAsync",
+      "title": null,
+      "description": "Re-encode an image into the requested output format, applying optional quality settings.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/processing/application/convertImageAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/convertImageAsync.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ConvertInput"
+      ],
+      "signatures": [
+        {
+          "label": "(input: ConvertInput) => Promise<void>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "ConvertInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<void>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ConvertInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 66,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "format",
+          "kind": "property",
+          "type": "\"avif\" | \"gif\" | \"jpeg\" | \"jpg\" | \"png\" | \"tiff\" | \"webp\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "input",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "output",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "quality",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "cropImageAsync",
+      "title": null,
+      "description": "Extract a pixel-aligned rectangle from a source image and write it to the output path.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/processing/application/cropImageAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/cropImageAsync.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "CropInput"
+      ],
+      "signatures": [
+        {
+          "label": "(input: CropInput) => Promise<void>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "CropInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<void>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "CropInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 57,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "height",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "input",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "output",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "width",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "x",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "y",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "getImageInfoAsync",
+      "title": null,
+      "description": "Read image metadata without decoding pixel data, returning dimensions, format, and channel details.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/processing/application/getImageInfoAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/getImageInfoAsync.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ImageInfo"
+      ],
+      "signatures": [
+        {
+          "label": "(input: string) => Promise<ImageInfo>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "string",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<ImageInfo>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ImageFit",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 46,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ImageInfo",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 35,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "channels",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "density",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "format",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "hasAlpha",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "height",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "metadata",
+          "kind": "property",
+          "type": "Readonly<Record<string, unknown>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "size",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "width",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
     {
       "name": "ImageRectangle",
       "title": null,
@@ -188,9 +1177,203 @@
       "structuredRows": []
     },
     {
+      "name": "optimizeImageAsync",
+      "title": null,
+      "description": "Re-encode an image in the original format with tuned quality settings to minimize file size.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/processing/application/optimizeImageAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/optimizeImageAsync.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "OptimizeInput"
+      ],
+      "signatures": [
+        {
+          "label": "(input: OptimizeInput) => Promise<void>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "OptimizeInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<void>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "OptimizeInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 73,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "input",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "lossless",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "output",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "quality",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "resizeImageAsync",
+      "title": null,
+      "description": "Resize an image to the requested dimensions, using the named fit strategy when both axes are given.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/processing/application/resizeImageAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/resizeImageAsync.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ResizeInput"
+      ],
+      "signatures": [
+        {
+          "label": "(input: ResizeInput) => Promise<void>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "ResizeInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<void>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ResizeInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 48,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ImageFit"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "fit",
+          "kind": "property",
+          "type": "ImageFit | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "height",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "input",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "output",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "width",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "withoutEnlargement",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "selectSmartCrop",
       "title": null,
-      "description": "Select a pixel-aligned crop around a detected subject, preserving intersecting text and\nminimizing retained external text. Report uncertainty rather than cutting the subject.",
+      "description": "Select a pixel-aligned crop around a detected subject, preserving product lettering and\nminimizing retained external text. Respects the requested aspect ratio, using an exact\ninteger solution for rational ratios and an appropriate pixel approximation for irrational\nones such as the golden ratio. The search is constrained to the available image dimensions so\nthat a valid compact crop is preferred over reporting uncertainty. Reports uncertainty rather\nthan cutting the subject when reliable automatic selection is not possible.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -198,7 +1381,7 @@
       "modulePath": "src/features/processing/domain/selectSmartCrop.ts",
       "sourceLocation": {
         "filePath": "src/features/processing/domain/selectSmartCrop.ts",
-        "line": 11,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -220,6 +1403,45 @@
             }
           ],
           "returnType": "SmartCropSelection",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "smartCropImageAsync",
+      "title": null,
+      "description": "Combine zero-shot object detection and OCR to select the optimal crop region for the main\nsubject, then apply it. When --exclude external-text is requested, OCR results are classified\nwith recognition evidence: words that are confidently recognized and lie on the detected\nsubject's segmentation mask are product lettering; words outside the subject are external text;\nwords intersecting the subject without that evidence make the selection uncertain. Reports the selection\noutcome and retained external text area.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/processing/application/smartCropImageAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/smartCropImageAsync.ts",
+        "line": 24,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ContentAwareCropInput",
+        "ContentAwareCropResult"
+      ],
+      "signatures": [
+        {
+          "label": "(input: ContentAwareCropInput) => Promise<ContentAwareCropResult>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "ContentAwareCropInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<ContentAwareCropResult>",
           "returnDescription": null
         }
       ],
@@ -263,6 +1485,13 @@
           "description": null
         },
         {
+          "name": "productTextBounds",
+          "kind": "property",
+          "type": "readonly ImageRectangle[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "ratio",
           "kind": "property",
           "type": "number | \"golden\"",
@@ -297,7 +1526,7 @@
       "modulePath": "src/types/processing.ts",
       "sourceLocation": {
         "filePath": "src/types/processing.ts",
-        "line": 16,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -307,18 +1536,522 @@
       "signatures": [],
       "members": [],
       "structuredRows": []
+    },
+    {
+      "name": "trimImageAsync",
+      "title": null,
+      "description": "Remove solid-color borders from all edges of an image, writing the trimmed result to the output path.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/processing/application/trimImageAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/trimImageAsync.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "TrimInput"
+      ],
+      "signatures": [
+        {
+          "label": "(input: TrimInput) => Promise<void>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "TrimInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<void>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "TrimInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/processing.ts",
+      "sourceLocation": {
+        "filePath": "src/types/processing.ts",
+        "line": 80,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "input",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "output",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
     }
   ],
   "components": [],
   "sourceFunctions": [
     {
+      "name": "convert",
+      "description": "Re-encode an image into the requested format, writing the result to the output path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/convert.ts",
+        "line": 6,
+        "column": 14
+      }
+    },
+    {
+      "name": "crop",
+      "description": "Crop an image to explicit pixel coordinates or, with --focus, to a content-aware selection\nderived from zero-shot detection and OCR.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/crop.ts",
+        "line": 10,
+        "column": 14
+      }
+    },
+    {
+      "name": "detect",
+      "description": "Run zero-shot object detection on an image file and print detected objects as JSON.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/detect.ts",
+        "line": 5,
+        "column": 14
+      }
+    },
+    {
+      "name": "info",
+      "description": "Print image metadata as JSON for the given source file.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/info.ts",
+        "line": 5,
+        "column": 14
+      }
+    },
+    {
+      "name": "ocr",
+      "description": "Run OCR on an image file and print the recognized text with bounding boxes as JSON.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/ocr.ts",
+        "line": 5,
+        "column": 14
+      }
+    },
+    {
+      "name": "optimize",
+      "description": "Optimize an image in its current format, writing the result to the output path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/optimize.ts",
+        "line": 5,
+        "column": 14
+      }
+    },
+    {
+      "name": "removeBackground",
+      "description": "Remove the background from an image, writing a PNG with transparency to the output path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/remove-background.ts",
+        "line": 5,
+        "column": 14
+      }
+    },
+    {
+      "name": "resize",
+      "description": "Resize an image to the requested dimensions, writing the result to the output path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/resize.ts",
+        "line": 6,
+        "column": 14
+      }
+    },
+    {
+      "name": "segment",
+      "description": "Run image segmentation and print segment labels, scores, bounding boxes, and base64-encoded masks as JSON.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/segment.ts",
+        "line": 5,
+        "column": 14
+      }
+    },
+    {
+      "name": "trim",
+      "description": "Remove solid-color borders from an image, writing the trimmed result to the output path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/trim.ts",
+        "line": 5,
+        "column": 14
+      }
+    },
+    {
+      "name": "readPositional",
+      "description": "Read the first positional (non-flag) argument as the required input path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/utils/argv.ts",
+        "line": 2,
+        "column": 14
+      }
+    },
+    {
+      "name": "readRequired",
+      "description": "Read one required option value from the argv array.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/utils/argv.ts",
+        "line": 9,
+        "column": 14
+      }
+    },
+    {
+      "name": "readRequiredInt",
+      "description": "Read one required integer option from the argv array.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/utils/argv.ts",
+        "line": 16,
+        "column": 14
+      }
+    },
+    {
+      "name": "readOption",
+      "description": "Read one optional flag value from the argv array.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/utils/argv.ts",
+        "line": 24,
+        "column": 14
+      }
+    },
+    {
+      "name": "removeBackgroundAsync",
+      "description": "Remove the background from an image using IS-Net (general use) and write the result as a PNG\nwith an alpha channel. Combines the generated foreground mask with any existing source alpha channel so\npreviously transparent pixels remain transparent. The model is loaded lazily on the first call.\n\nModel: Xenova/isnet-general-use (IS-Net General Use), License: MIT.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/application/removeBackgroundAsync.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "combineAlpha",
+      "description": "Combine an image's original alpha channel with a generated foreground mask using\n`originalAlpha × maskAlpha / 255`, so transparent pixels stay transparent and partially\ntransparent pixels are attenuated proportionally.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/background/domain/combineAlpha.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "detectObjectsAsync",
+      "description": "Run zero-shot object detection on an image file, returning bounding boxes and confidence scores\nfor each of the requested label candidates. The model is loaded lazily on the first call.\nBounding boxes are returned in the original image's pixel coordinates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/detection/application/detectObjectsAsync.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "recognizeTextAsync",
+      "description": "Run Tesseract OCR on an image file and return the recognized text with per-word bounding boxes\nand confidence scores. Explicitly requests structured block output so line and word boxes are populated. The worker is created and terminated per call to release resources correctly.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ocr/application/recognizeTextAsync.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "toOcrWord",
+      "description": "Convert Tesseract's word geometry into the package's public OCR word value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ocr/application/recognizeTextAsync.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "convertImageAsync",
+      "description": "Re-encode an image into the requested output format, applying optional quality settings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/convertImageAsync.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "cropImageAsync",
+      "description": "Extract a pixel-aligned rectangle from a source image and write it to the output path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/cropImageAsync.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "getImageInfoAsync",
+      "description": "Read image metadata without decoding pixel data, returning dimensions, format, and channel details.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/getImageInfoAsync.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "optimizeImageAsync",
+      "description": "Re-encode an image in the original format with tuned quality settings to minimize file size.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/optimizeImageAsync.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "resizeImageAsync",
+      "description": "Resize an image to the requested dimensions, using the named fit strategy when both axes are given.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/resizeImageAsync.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "smartCropImageAsync",
+      "description": "Combine zero-shot object detection and OCR to select the optimal crop region for the main\nsubject, then apply it. When --exclude external-text is requested, OCR results are classified\nwith recognition evidence: words that are confidently recognized and lie on the detected\nsubject's segmentation mask are product lettering; words outside the subject are external text;\nwords intersecting the subject without that evidence make the selection uncertain. Reports the selection\noutcome and retained external text area.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/smartCropImageAsync.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "decodeMasks",
+      "description": "Decode segmentation masks into single-channel grayscale pixel data.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/smartCropImageAsync.ts",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "classifyProductTextAsync",
+      "description": "Classify OCR words that intersect the subject. Product lettering needs recognition evidence: a\nword counts only when it is confidently recognized and lies on the subject's segmentation mask.\nIntersecting words without that evidence stay unclassified, so the crop selection reports\n`ambiguous-text`. Segmentation only runs when a word intersects the subject.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/smartCropImageAsync.ts",
+        "line": 102,
+        "column": 1
+      }
+    },
+    {
+      "name": "trimImageAsync",
+      "description": "Remove solid-color borders from all edges of an image, writing the trimmed result to the output path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/application/trimImageAsync.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "maskOf",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/classifyProductText.test.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectSubjectMask",
+      "description": "Pick the segmentation mask that best matches the detected subject box, measured by the\nintersection-over-union between the mask's foreground pixels and the box. Returns undefined\nwhen no mask matches reliably.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/classifyProductText.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "classifyProductText",
+      "description": "Return the bounds of OCR words that are verifiably lettering on the product: words that\nintersect the subject box, were recognized with sufficient confidence, and lie on the\nsubject's segmentation mask. Words that intersect the box without that evidence are left\nunclassified so the crop selection reports `ambiguous-text` instead of guessing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/classifyProductText.ts",
+        "line": 47,
+        "column": 1
+      }
+    },
+    {
+      "name": "boundsIntersect",
+      "description": "Test whether two rectangles overlap (share at least one pixel).",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/classifyProductText.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "toMaskRange",
+      "description": "Convert an image-space rectangle to integer mask-space pixel ranges.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/classifyProductText.ts",
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
+      "name": "countForeground",
+      "description": "Count foreground mask pixels inside an image-space rectangle and the pixels it spans.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/classifyProductText.ts",
+        "line": 94,
+        "column": 1
+      }
+    },
+    {
+      "name": "maskCoverage",
+      "description": "Share of a rectangle's pixels that lie on the foreground mask.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/classifyProductText.ts",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
+      "name": "subjectIou",
+      "description": "Intersection-over-union between a mask's foreground pixels and the subject box.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/classifyProductText.ts",
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
       "name": "selectSmartCrop",
-      "description": "Select a pixel-aligned crop around a detected subject, preserving intersecting text and\nminimizing retained external text. Report uncertainty rather than cutting the subject.",
+      "description": "Select a pixel-aligned crop around a detected subject, preserving product lettering and\nminimizing retained external text. Respects the requested aspect ratio, using an exact\ninteger solution for rational ratios and an appropriate pixel approximation for irrational\nones such as the golden ratio. The search is constrained to the available image dimensions so\nthat a valid compact crop is preferred over reporting uncertainty. Reports uncertainty rather\nthan cutting the subject when reliable automatic selection is not possible.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/processing/domain/selectSmartCrop.ts",
-        "line": 11,
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "pickBestCandidate",
+      "description": "Score and sort candidates by retained external text area then centroid distance; return the best.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/selectSmartCrop.ts",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
+      "name": "classifySubjectText",
+      "description": "Classify text intersecting the subject as product text, flagging ambiguity when a classification list is provided.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/selectSmartCrop.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "fitCropDimensions",
+      "description": "Find minimum-area integer pixel dimensions containing the protected bounds at the requested\naspect ratio, constrained to the available image size. Scans candidate heights to find the\nexact solution for rational ratios and the closest pixel approximation for irrational ones\nsuch as the golden ratio. Returns null when no valid dimensions fit within the image.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/processing/domain/selectSmartCrop.ts",
+        "line": 104,
         "column": 1
       }
     },
@@ -329,7 +2062,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/processing/domain/selectSmartCrop.ts",
-        "line": 58,
+        "line": 135,
         "column": 1
       }
     },
@@ -340,7 +2073,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/processing/domain/selectSmartCrop.ts",
-        "line": 80,
+        "line": 157,
         "column": 1
       }
     },
@@ -351,7 +2084,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/processing/domain/selectSmartCrop.ts",
-        "line": 88,
+        "line": 165,
         "column": 1
       }
     },
@@ -362,7 +2095,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/processing/domain/selectSmartCrop.ts",
-        "line": 100,
+        "line": 177,
         "column": 1
       }
     },
@@ -373,7 +2106,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/processing/domain/selectSmartCrop.ts",
-        "line": 125,
+        "line": 202,
+        "column": 1
+      }
+    },
+    {
+      "name": "segmentImageAsync",
+      "description": "Run semantic image segmentation on a file and return per-segment masks, labels, and bounding\nboxes. The model is loaded lazily on the first call; output masks are written as PNG buffers.\nUses ADE20K semantic segmentation (150 general categories) rather than clothing-specific classes.\n\nModel: Xenova/segformer-b2-finetuned-ade-512-512 (SegFormer-B2 on ADE20K), License: Apache 2.0.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/segmentation/application/segmentImageAsync.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "loadSharpAsync",
+      "description": "Load the native Sharp runtime only when an image operation requires it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/loadSharpAsync.ts",
+        "line": 4,
         "column": 1
       }
     }
@@ -381,15 +2136,91 @@
   "sequenceScenarios": [
     {
       "kind": "export",
+      "name": "convertImageAsync",
+      "sourcePath": "src/features/processing/application/convertImageAsync.ts",
+      "symbolName": "convertImageAsync",
+      "description": "Re-encode an image into the requested output format, applying optional quality settings.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "cropImageAsync",
+      "sourcePath": "src/features/processing/application/cropImageAsync.ts",
+      "symbolName": "cropImageAsync",
+      "description": "Extract a pixel-aligned rectangle from a source image and write it to the output path.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "getImageInfoAsync",
+      "sourcePath": "src/features/processing/application/getImageInfoAsync.ts",
+      "symbolName": "getImageInfoAsync",
+      "description": "Read image metadata without decoding pixel data, returning dimensions, format, and channel details.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "optimizeImageAsync",
+      "sourcePath": "src/features/processing/application/optimizeImageAsync.ts",
+      "symbolName": "optimizeImageAsync",
+      "description": "Re-encode an image in the original format with tuned quality settings to minimize file size.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "resizeImageAsync",
+      "sourcePath": "src/features/processing/application/resizeImageAsync.ts",
+      "symbolName": "resizeImageAsync",
+      "description": "Resize an image to the requested dimensions, using the named fit strategy when both axes are given.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "selectSmartCrop",
       "sourcePath": "src/features/processing/domain/selectSmartCrop.ts",
       "symbolName": "selectSmartCrop",
-      "description": "Select a pixel-aligned crop around a detected subject, preserving intersecting text and\nminimizing retained external text. Report uncertainty rather than cutting the subject.",
+      "description": "Select a pixel-aligned crop around a detected subject, preserving product lettering and\nminimizing retained external text. Respects the requested aspect ratio, using an exact\ninteger solution for rational ratios and an appropriate pixel approximation for irrational\nones such as the golden ratio. The search is constrained to the available image dimensions so\nthat a valid compact crop is preferred over reporting uncertainty. Reports uncertainty rather\nthan cutting the subject when reliable automatic selection is not possible.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "smartCropImageAsync",
+      "sourcePath": "src/features/processing/application/smartCropImageAsync.ts",
+      "symbolName": "smartCropImageAsync",
+      "description": "Combine zero-shot object detection and OCR to select the optimal crop region for the main\nsubject, then apply it. When --exclude external-text is requested, OCR results are classified\nwith recognition evidence: words that are confidently recognized and lie on the detected\nsubject's segmentation mask are product lettering; words outside the subject are external text;\nwords intersecting the subject without that evidence make the selection uncertain. Reports the selection\noutcome and retained external text area.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "trimImageAsync",
+      "sourcePath": "src/features/processing/application/trimImageAsync.ts",
+      "symbolName": "trimImageAsync",
+      "description": "Remove solid-color borders from all edges of an image, writing the trimmed result to the output path.",
       "isReadme": false
     }
   ],
   "graphs": {
     "imports": [
+      {
+        "fromPath": "src/background.ts",
+        "toPath": "src/features/background/application/removeBackgroundAsync.ts",
+        "sourcePath": "src/background.ts"
+      },
+      {
+        "fromPath": "src/background.ts",
+        "toPath": "src/types/background.ts",
+        "sourcePath": "src/background.ts"
+      },
+      {
+        "fromPath": "src/detection.ts",
+        "toPath": "src/features/detection/application/detectObjectsAsync.ts",
+        "sourcePath": "src/detection.ts"
+      },
+      {
+        "fromPath": "src/detection.ts",
+        "toPath": "src/types/detection.ts",
+        "sourcePath": "src/detection.ts"
+      },
       {
         "fromPath": "src/index.test.ts",
         "toPath": "src/index.ts",
@@ -399,6 +2230,51 @@
         "fromPath": "src/index.ts",
         "toPath": "src/processing.ts",
         "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/ocr.ts",
+        "toPath": "src/features/ocr/application/recognizeTextAsync.ts",
+        "sourcePath": "src/ocr.ts"
+      },
+      {
+        "fromPath": "src/ocr.ts",
+        "toPath": "src/types/ocr.ts",
+        "sourcePath": "src/ocr.ts"
+      },
+      {
+        "fromPath": "src/processing.ts",
+        "toPath": "src/features/processing/application/convertImageAsync.ts",
+        "sourcePath": "src/processing.ts"
+      },
+      {
+        "fromPath": "src/processing.ts",
+        "toPath": "src/features/processing/application/cropImageAsync.ts",
+        "sourcePath": "src/processing.ts"
+      },
+      {
+        "fromPath": "src/processing.ts",
+        "toPath": "src/features/processing/application/getImageInfoAsync.ts",
+        "sourcePath": "src/processing.ts"
+      },
+      {
+        "fromPath": "src/processing.ts",
+        "toPath": "src/features/processing/application/optimizeImageAsync.ts",
+        "sourcePath": "src/processing.ts"
+      },
+      {
+        "fromPath": "src/processing.ts",
+        "toPath": "src/features/processing/application/resizeImageAsync.ts",
+        "sourcePath": "src/processing.ts"
+      },
+      {
+        "fromPath": "src/processing.ts",
+        "toPath": "src/features/processing/application/smartCropImageAsync.ts",
+        "sourcePath": "src/processing.ts"
+      },
+      {
+        "fromPath": "src/processing.ts",
+        "toPath": "src/features/processing/application/trimImageAsync.ts",
+        "sourcePath": "src/processing.ts"
       },
       {
         "fromPath": "src/processing.ts",
@@ -411,6 +2287,351 @@
         "sourcePath": "src/processing.ts"
       },
       {
+        "fromPath": "src/segmentation.ts",
+        "toPath": "src/features/segmentation/application/segmentImageAsync.ts",
+        "sourcePath": "src/segmentation.ts"
+      },
+      {
+        "fromPath": "src/segmentation.ts",
+        "toPath": "src/types/segmentation.ts",
+        "sourcePath": "src/segmentation.ts"
+      },
+      {
+        "fromPath": "src/cli/index.ts",
+        "toPath": "package.json",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromPath": "src/cli/index.ts",
+        "toPath": "src/capabilities/index.ts",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromPath": "src/cli/index.ts",
+        "toPath": "src/cli/commands/convert.ts",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromPath": "src/cli/index.ts",
+        "toPath": "src/cli/commands/crop.ts",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromPath": "src/cli/index.ts",
+        "toPath": "src/cli/commands/detect.ts",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromPath": "src/cli/index.ts",
+        "toPath": "src/cli/commands/info.ts",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromPath": "src/cli/index.ts",
+        "toPath": "src/cli/commands/ocr.ts",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromPath": "src/cli/index.ts",
+        "toPath": "src/cli/commands/optimize.ts",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromPath": "src/cli/index.ts",
+        "toPath": "src/cli/commands/remove-background.ts",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromPath": "src/cli/index.ts",
+        "toPath": "src/cli/commands/resize.ts",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromPath": "src/cli/index.ts",
+        "toPath": "src/cli/commands/segment.ts",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromPath": "src/cli/index.ts",
+        "toPath": "src/cli/commands/trim.ts",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromPath": "src/types/detection.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/types/detection.ts"
+      },
+      {
+        "fromPath": "src/types/ocr.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/types/ocr.ts"
+      },
+      {
+        "fromPath": "src/types/segmentation.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/types/segmentation.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/convert.ts",
+        "toPath": "src/features/processing/application/convertImageAsync.ts",
+        "sourcePath": "src/cli/commands/convert.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/convert.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/cli/commands/convert.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/convert.ts",
+        "toPath": "src/cli/utils/argv.ts",
+        "sourcePath": "src/cli/commands/convert.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/crop.ts",
+        "toPath": "src/features/processing/application/cropImageAsync.ts",
+        "sourcePath": "src/cli/commands/crop.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/crop.ts",
+        "toPath": "src/features/processing/application/smartCropImageAsync.ts",
+        "sourcePath": "src/cli/commands/crop.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/crop.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/cli/commands/crop.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/crop.ts",
+        "toPath": "src/cli/utils/argv.ts",
+        "sourcePath": "src/cli/commands/crop.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/detect.ts",
+        "toPath": "src/features/detection/application/detectObjectsAsync.ts",
+        "sourcePath": "src/cli/commands/detect.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/detect.ts",
+        "toPath": "src/cli/utils/argv.ts",
+        "sourcePath": "src/cli/commands/detect.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/info.ts",
+        "toPath": "src/features/processing/application/getImageInfoAsync.ts",
+        "sourcePath": "src/cli/commands/info.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/info.ts",
+        "toPath": "src/cli/utils/argv.ts",
+        "sourcePath": "src/cli/commands/info.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/ocr.ts",
+        "toPath": "src/features/ocr/application/recognizeTextAsync.ts",
+        "sourcePath": "src/cli/commands/ocr.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/ocr.ts",
+        "toPath": "src/cli/utils/argv.ts",
+        "sourcePath": "src/cli/commands/ocr.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/optimize.ts",
+        "toPath": "src/features/processing/application/optimizeImageAsync.ts",
+        "sourcePath": "src/cli/commands/optimize.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/optimize.ts",
+        "toPath": "src/cli/utils/argv.ts",
+        "sourcePath": "src/cli/commands/optimize.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/remove-background.ts",
+        "toPath": "src/features/background/application/removeBackgroundAsync.ts",
+        "sourcePath": "src/cli/commands/remove-background.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/remove-background.ts",
+        "toPath": "src/cli/utils/argv.ts",
+        "sourcePath": "src/cli/commands/remove-background.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/resize.ts",
+        "toPath": "src/features/processing/application/resizeImageAsync.ts",
+        "sourcePath": "src/cli/commands/resize.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/resize.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/cli/commands/resize.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/resize.ts",
+        "toPath": "src/cli/utils/argv.ts",
+        "sourcePath": "src/cli/commands/resize.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/segment.ts",
+        "toPath": "src/features/segmentation/application/segmentImageAsync.ts",
+        "sourcePath": "src/cli/commands/segment.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/segment.ts",
+        "toPath": "src/cli/utils/argv.ts",
+        "sourcePath": "src/cli/commands/segment.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/trim.ts",
+        "toPath": "src/features/processing/application/trimImageAsync.ts",
+        "sourcePath": "src/cli/commands/trim.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/trim.ts",
+        "toPath": "src/cli/utils/argv.ts",
+        "sourcePath": "src/cli/commands/trim.ts"
+      },
+      {
+        "fromPath": "src/cli/utils/argv.test.ts",
+        "toPath": "src/cli/utils/argv.ts",
+        "sourcePath": "src/cli/utils/argv.test.ts"
+      },
+      {
+        "fromPath": "src/features/background/application/removeBackgroundAsync.ts",
+        "toPath": "src/types/background.ts",
+        "sourcePath": "src/features/background/application/removeBackgroundAsync.ts"
+      },
+      {
+        "fromPath": "src/features/background/application/removeBackgroundAsync.ts",
+        "toPath": "src/utils/loadSharpAsync.ts",
+        "sourcePath": "src/features/background/application/removeBackgroundAsync.ts"
+      },
+      {
+        "fromPath": "src/features/background/application/removeBackgroundAsync.ts",
+        "toPath": "src/features/background/domain/combineAlpha.ts",
+        "sourcePath": "src/features/background/application/removeBackgroundAsync.ts"
+      },
+      {
+        "fromPath": "src/features/background/domain/combineAlpha.test.ts",
+        "toPath": "src/features/background/domain/combineAlpha.ts",
+        "sourcePath": "src/features/background/domain/combineAlpha.test.ts"
+      },
+      {
+        "fromPath": "src/features/detection/application/detectObjectsAsync.ts",
+        "toPath": "src/types/detection.ts",
+        "sourcePath": "src/features/detection/application/detectObjectsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/detection/application/detectObjectsAsync.ts",
+        "toPath": "src/utils/loadSharpAsync.ts",
+        "sourcePath": "src/features/detection/application/detectObjectsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/ocr/application/recognizeTextAsync.ts",
+        "toPath": "src/types/ocr.ts",
+        "sourcePath": "src/features/ocr/application/recognizeTextAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/convertImageAsync.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/features/processing/application/convertImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/convertImageAsync.ts",
+        "toPath": "src/utils/loadSharpAsync.ts",
+        "sourcePath": "src/features/processing/application/convertImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/cropImageAsync.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/features/processing/application/cropImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/cropImageAsync.ts",
+        "toPath": "src/utils/loadSharpAsync.ts",
+        "sourcePath": "src/features/processing/application/cropImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/getImageInfoAsync.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/features/processing/application/getImageInfoAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/getImageInfoAsync.ts",
+        "toPath": "src/utils/loadSharpAsync.ts",
+        "sourcePath": "src/features/processing/application/getImageInfoAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/optimizeImageAsync.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/features/processing/application/optimizeImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/optimizeImageAsync.ts",
+        "toPath": "src/utils/loadSharpAsync.ts",
+        "sourcePath": "src/features/processing/application/optimizeImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/resizeImageAsync.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/features/processing/application/resizeImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/resizeImageAsync.ts",
+        "toPath": "src/utils/loadSharpAsync.ts",
+        "sourcePath": "src/features/processing/application/resizeImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/smartCropImageAsync.ts",
+        "toPath": "src/types/ocr.ts",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/smartCropImageAsync.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/smartCropImageAsync.ts",
+        "toPath": "src/utils/loadSharpAsync.ts",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/smartCropImageAsync.ts",
+        "toPath": "src/features/processing/domain/classifyProductText.ts",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/smartCropImageAsync.ts",
+        "toPath": "src/features/processing/domain/selectSmartCrop.ts",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/trimImageAsync.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/features/processing/application/trimImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/application/trimImageAsync.ts",
+        "toPath": "src/utils/loadSharpAsync.ts",
+        "sourcePath": "src/features/processing/application/trimImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/processing/domain/classifyProductText.test.ts",
+        "toPath": "src/processing.ts",
+        "sourcePath": "src/features/processing/domain/classifyProductText.test.ts"
+      },
+      {
+        "fromPath": "src/features/processing/domain/classifyProductText.test.ts",
+        "toPath": "src/features/processing/domain/classifyProductText.ts",
+        "sourcePath": "src/features/processing/domain/classifyProductText.test.ts"
+      },
+      {
+        "fromPath": "src/features/processing/domain/classifyProductText.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/features/processing/domain/classifyProductText.ts"
+      },
+      {
         "fromPath": "src/features/processing/domain/selectSmartCrop.test.ts",
         "toPath": "src/processing.ts",
         "sourcePath": "src/features/processing/domain/selectSmartCrop.test.ts"
@@ -419,6 +2640,16 @@
         "fromPath": "src/features/processing/domain/selectSmartCrop.ts",
         "toPath": "src/types/processing.ts",
         "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
+      },
+      {
+        "fromPath": "src/features/segmentation/application/segmentImageAsync.ts",
+        "toPath": "src/types/segmentation.ts",
+        "sourcePath": "src/features/segmentation/application/segmentImageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/segmentation/application/segmentImageAsync.ts",
+        "toPath": "src/utils/loadSharpAsync.ts",
+        "sourcePath": "src/features/segmentation/application/segmentImageAsync.ts"
       }
     ],
     "calls": [
@@ -433,6 +2664,708 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "info",
+        "callExpression": "info",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "ocr",
+        "callExpression": "ocr",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "detect",
+        "callExpression": "detect",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "segment",
+        "callExpression": "segment",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "crop",
+        "callExpression": "crop",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "resize",
+        "callExpression": "resize",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "trim",
+        "callExpression": "trim",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "removeBackground",
+        "callExpression": "removeBackground",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "convert",
+        "callExpression": "convert",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "optimize",
+        "callExpression": "optimize",
+        "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "convert",
+        "toSymbol": "readPositional",
+        "callExpression": "readPositional",
+        "sourcePath": "src/cli/commands/convert.ts"
+      },
+      {
+        "fromSymbol": "convert",
+        "toSymbol": "readRequired",
+        "callExpression": "readRequired",
+        "sourcePath": "src/cli/commands/convert.ts"
+      },
+      {
+        "fromSymbol": "convert",
+        "toSymbol": "readOption",
+        "callExpression": "readOption",
+        "sourcePath": "src/cli/commands/convert.ts"
+      },
+      {
+        "fromSymbol": "convert",
+        "toSymbol": "convertImageAsync",
+        "callExpression": "convertImageAsync",
+        "sourcePath": "src/cli/commands/convert.ts"
+      },
+      {
+        "fromSymbol": "convert",
+        "toSymbol": "writeStdout",
+        "callExpression": "writeStdout",
+        "sourcePath": "src/cli/commands/convert.ts"
+      },
+      {
+        "fromSymbol": "crop",
+        "toSymbol": "readPositional",
+        "callExpression": "readPositional",
+        "sourcePath": "src/cli/commands/crop.ts"
+      },
+      {
+        "fromSymbol": "crop",
+        "toSymbol": "readRequired",
+        "callExpression": "readRequired",
+        "sourcePath": "src/cli/commands/crop.ts"
+      },
+      {
+        "fromSymbol": "crop",
+        "toSymbol": "readOption",
+        "callExpression": "readOption",
+        "sourcePath": "src/cli/commands/crop.ts"
+      },
+      {
+        "fromSymbol": "crop",
+        "toSymbol": "smartCropImageAsync",
+        "callExpression": "smartCropImageAsync",
+        "sourcePath": "src/cli/commands/crop.ts"
+      },
+      {
+        "fromSymbol": "crop",
+        "toSymbol": "writeStdout",
+        "callExpression": "writeStdout",
+        "sourcePath": "src/cli/commands/crop.ts"
+      },
+      {
+        "fromSymbol": "crop",
+        "toSymbol": "readRequiredInt",
+        "callExpression": "readRequiredInt",
+        "sourcePath": "src/cli/commands/crop.ts"
+      },
+      {
+        "fromSymbol": "crop",
+        "toSymbol": "cropImageAsync",
+        "callExpression": "cropImageAsync",
+        "sourcePath": "src/cli/commands/crop.ts"
+      },
+      {
+        "fromSymbol": "detect",
+        "toSymbol": "readPositional",
+        "callExpression": "readPositional",
+        "sourcePath": "src/cli/commands/detect.ts"
+      },
+      {
+        "fromSymbol": "detect",
+        "toSymbol": "readOption",
+        "callExpression": "readOption",
+        "sourcePath": "src/cli/commands/detect.ts"
+      },
+      {
+        "fromSymbol": "detect",
+        "toSymbol": "detectObjectsAsync",
+        "callExpression": "detectObjectsAsync",
+        "sourcePath": "src/cli/commands/detect.ts"
+      },
+      {
+        "fromSymbol": "detect",
+        "toSymbol": "writeStdout",
+        "callExpression": "writeStdout",
+        "sourcePath": "src/cli/commands/detect.ts"
+      },
+      {
+        "fromSymbol": "info",
+        "toSymbol": "readPositional",
+        "callExpression": "readPositional",
+        "sourcePath": "src/cli/commands/info.ts"
+      },
+      {
+        "fromSymbol": "info",
+        "toSymbol": "getImageInfoAsync",
+        "callExpression": "getImageInfoAsync",
+        "sourcePath": "src/cli/commands/info.ts"
+      },
+      {
+        "fromSymbol": "info",
+        "toSymbol": "writeStdout",
+        "callExpression": "writeStdout",
+        "sourcePath": "src/cli/commands/info.ts"
+      },
+      {
+        "fromSymbol": "ocr",
+        "toSymbol": "readPositional",
+        "callExpression": "readPositional",
+        "sourcePath": "src/cli/commands/ocr.ts"
+      },
+      {
+        "fromSymbol": "ocr",
+        "toSymbol": "readOption",
+        "callExpression": "readOption",
+        "sourcePath": "src/cli/commands/ocr.ts"
+      },
+      {
+        "fromSymbol": "ocr",
+        "toSymbol": "recognizeTextAsync",
+        "callExpression": "recognizeTextAsync",
+        "sourcePath": "src/cli/commands/ocr.ts"
+      },
+      {
+        "fromSymbol": "ocr",
+        "toSymbol": "writeStdout",
+        "callExpression": "writeStdout",
+        "sourcePath": "src/cli/commands/ocr.ts"
+      },
+      {
+        "fromSymbol": "optimize",
+        "toSymbol": "readPositional",
+        "callExpression": "readPositional",
+        "sourcePath": "src/cli/commands/optimize.ts"
+      },
+      {
+        "fromSymbol": "optimize",
+        "toSymbol": "readRequired",
+        "callExpression": "readRequired",
+        "sourcePath": "src/cli/commands/optimize.ts"
+      },
+      {
+        "fromSymbol": "optimize",
+        "toSymbol": "readOption",
+        "callExpression": "readOption",
+        "sourcePath": "src/cli/commands/optimize.ts"
+      },
+      {
+        "fromSymbol": "optimize",
+        "toSymbol": "optimizeImageAsync",
+        "callExpression": "optimizeImageAsync",
+        "sourcePath": "src/cli/commands/optimize.ts"
+      },
+      {
+        "fromSymbol": "optimize",
+        "toSymbol": "writeStdout",
+        "callExpression": "writeStdout",
+        "sourcePath": "src/cli/commands/optimize.ts"
+      },
+      {
+        "fromSymbol": "removeBackground",
+        "toSymbol": "readPositional",
+        "callExpression": "readPositional",
+        "sourcePath": "src/cli/commands/remove-background.ts"
+      },
+      {
+        "fromSymbol": "removeBackground",
+        "toSymbol": "readRequired",
+        "callExpression": "readRequired",
+        "sourcePath": "src/cli/commands/remove-background.ts"
+      },
+      {
+        "fromSymbol": "removeBackground",
+        "toSymbol": "removeBackgroundAsync",
+        "callExpression": "removeBackgroundAsync",
+        "sourcePath": "src/cli/commands/remove-background.ts"
+      },
+      {
+        "fromSymbol": "removeBackground",
+        "toSymbol": "writeStdout",
+        "callExpression": "writeStdout",
+        "sourcePath": "src/cli/commands/remove-background.ts"
+      },
+      {
+        "fromSymbol": "resize",
+        "toSymbol": "readPositional",
+        "callExpression": "readPositional",
+        "sourcePath": "src/cli/commands/resize.ts"
+      },
+      {
+        "fromSymbol": "resize",
+        "toSymbol": "readRequired",
+        "callExpression": "readRequired",
+        "sourcePath": "src/cli/commands/resize.ts"
+      },
+      {
+        "fromSymbol": "resize",
+        "toSymbol": "readOption",
+        "callExpression": "readOption",
+        "sourcePath": "src/cli/commands/resize.ts"
+      },
+      {
+        "fromSymbol": "resize",
+        "toSymbol": "resizeImageAsync",
+        "callExpression": "resizeImageAsync",
+        "sourcePath": "src/cli/commands/resize.ts"
+      },
+      {
+        "fromSymbol": "resize",
+        "toSymbol": "writeStdout",
+        "callExpression": "writeStdout",
+        "sourcePath": "src/cli/commands/resize.ts"
+      },
+      {
+        "fromSymbol": "segment",
+        "toSymbol": "readPositional",
+        "callExpression": "readPositional",
+        "sourcePath": "src/cli/commands/segment.ts"
+      },
+      {
+        "fromSymbol": "segment",
+        "toSymbol": "readOption",
+        "callExpression": "readOption",
+        "sourcePath": "src/cli/commands/segment.ts"
+      },
+      {
+        "fromSymbol": "segment",
+        "toSymbol": "segmentImageAsync",
+        "callExpression": "segmentImageAsync",
+        "sourcePath": "src/cli/commands/segment.ts"
+      },
+      {
+        "fromSymbol": "segment",
+        "toSymbol": "writeStdout",
+        "callExpression": "writeStdout",
+        "sourcePath": "src/cli/commands/segment.ts"
+      },
+      {
+        "fromSymbol": "trim",
+        "toSymbol": "readPositional",
+        "callExpression": "readPositional",
+        "sourcePath": "src/cli/commands/trim.ts"
+      },
+      {
+        "fromSymbol": "trim",
+        "toSymbol": "readRequired",
+        "callExpression": "readRequired",
+        "sourcePath": "src/cli/commands/trim.ts"
+      },
+      {
+        "fromSymbol": "trim",
+        "toSymbol": "trimImageAsync",
+        "callExpression": "trimImageAsync",
+        "sourcePath": "src/cli/commands/trim.ts"
+      },
+      {
+        "fromSymbol": "trim",
+        "toSymbol": "writeStdout",
+        "callExpression": "writeStdout",
+        "sourcePath": "src/cli/commands/trim.ts"
+      },
+      {
+        "fromSymbol": "src/cli/utils/argv.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/cli/utils/argv.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/utils/argv.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/cli/utils/argv.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/utils/argv.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/cli/utils/argv.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/utils/argv.test.ts",
+        "toSymbol": "readPositional",
+        "callExpression": "readPositional",
+        "sourcePath": "src/cli/utils/argv.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/utils/argv.test.ts",
+        "toSymbol": "readOption",
+        "callExpression": "readOption",
+        "sourcePath": "src/cli/utils/argv.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/utils/argv.test.ts",
+        "toSymbol": "readRequired",
+        "callExpression": "readRequired",
+        "sourcePath": "src/cli/utils/argv.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/utils/argv.test.ts",
+        "toSymbol": "readRequiredInt",
+        "callExpression": "readRequiredInt",
+        "sourcePath": "src/cli/utils/argv.test.ts"
+      },
+      {
+        "fromSymbol": "readRequired",
+        "toSymbol": "readOption",
+        "callExpression": "readOption",
+        "sourcePath": "src/cli/utils/argv.ts"
+      },
+      {
+        "fromSymbol": "readRequiredInt",
+        "toSymbol": "readRequired",
+        "callExpression": "readRequired",
+        "sourcePath": "src/cli/utils/argv.ts"
+      },
+      {
+        "fromSymbol": "removeBackgroundAsync",
+        "toSymbol": "loadSharpAsync",
+        "callExpression": "loadSharpAsync",
+        "sourcePath": "src/features/background/application/removeBackgroundAsync.ts"
+      },
+      {
+        "fromSymbol": "removeBackgroundAsync",
+        "toSymbol": "pipeline",
+        "callExpression": "pipeline",
+        "sourcePath": "src/features/background/application/removeBackgroundAsync.ts"
+      },
+      {
+        "fromSymbol": "removeBackgroundAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/background/application/removeBackgroundAsync.ts"
+      },
+      {
+        "fromSymbol": "removeBackgroundAsync",
+        "toSymbol": "__type",
+        "callExpression": "(remover as (img: string) => Promise<unknown>)",
+        "sourcePath": "src/features/background/application/removeBackgroundAsync.ts"
+      },
+      {
+        "fromSymbol": "removeBackgroundAsync",
+        "toSymbol": "combineAlpha",
+        "callExpression": "combineAlpha",
+        "sourcePath": "src/features/background/application/removeBackgroundAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/background/domain/combineAlpha.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/background/domain/combineAlpha.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/background/domain/combineAlpha.test.ts",
+        "toSymbol": "combineAlpha",
+        "callExpression": "combineAlpha",
+        "sourcePath": "src/features/background/domain/combineAlpha.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/background/domain/combineAlpha.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/background/domain/combineAlpha.test.ts"
+      },
+      {
+        "fromSymbol": "detectObjectsAsync",
+        "toSymbol": "loadSharpAsync",
+        "callExpression": "loadSharpAsync",
+        "sourcePath": "src/features/detection/application/detectObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "detectObjectsAsync",
+        "toSymbol": "pipeline",
+        "callExpression": "pipeline",
+        "sourcePath": "src/features/detection/application/detectObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "detectObjectsAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/detection/application/detectObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "detectObjectsAsync",
+        "toSymbol": "__type",
+        "callExpression": "(\n    detector as (img: string, labels: readonly string[]) => Promise<unknown>\n  )",
+        "sourcePath": "src/features/detection/application/detectObjectsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/ocr/application/recognizeTextAsync.test.ts",
+        "toSymbol": "mock",
+        "callExpression": "mock",
+        "sourcePath": "src/features/ocr/application/recognizeTextAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/ocr/application/recognizeTextAsync.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/ocr/application/recognizeTextAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/ocr/application/recognizeTextAsync.test.ts",
+        "toSymbol": "recognizeTextAsync",
+        "callExpression": "recognizeTextAsync",
+        "sourcePath": "src/features/ocr/application/recognizeTextAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/ocr/application/recognizeTextAsync.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/ocr/application/recognizeTextAsync.test.ts"
+      },
+      {
+        "fromSymbol": "convertImageAsync",
+        "toSymbol": "loadSharpAsync",
+        "callExpression": "loadSharpAsync",
+        "sourcePath": "src/features/processing/application/convertImageAsync.ts"
+      },
+      {
+        "fromSymbol": "convertImageAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/processing/application/convertImageAsync.ts"
+      },
+      {
+        "fromSymbol": "cropImageAsync",
+        "toSymbol": "loadSharpAsync",
+        "callExpression": "loadSharpAsync",
+        "sourcePath": "src/features/processing/application/cropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "cropImageAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/processing/application/cropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "getImageInfoAsync",
+        "toSymbol": "loadSharpAsync",
+        "callExpression": "loadSharpAsync",
+        "sourcePath": "src/features/processing/application/getImageInfoAsync.ts"
+      },
+      {
+        "fromSymbol": "getImageInfoAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/processing/application/getImageInfoAsync.ts"
+      },
+      {
+        "fromSymbol": "optimizeImageAsync",
+        "toSymbol": "loadSharpAsync",
+        "callExpression": "loadSharpAsync",
+        "sourcePath": "src/features/processing/application/optimizeImageAsync.ts"
+      },
+      {
+        "fromSymbol": "optimizeImageAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/processing/application/optimizeImageAsync.ts"
+      },
+      {
+        "fromSymbol": "resizeImageAsync",
+        "toSymbol": "loadSharpAsync",
+        "callExpression": "loadSharpAsync",
+        "sourcePath": "src/features/processing/application/resizeImageAsync.ts"
+      },
+      {
+        "fromSymbol": "resizeImageAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/processing/application/resizeImageAsync.ts"
+      },
+      {
+        "fromSymbol": "smartCropImageAsync",
+        "toSymbol": "loadSharpAsync",
+        "callExpression": "loadSharpAsync",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "smartCropImageAsync",
+        "toSymbol": "detectObjectsAsync",
+        "callExpression": "detectObjectsAsync",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "smartCropImageAsync",
+        "toSymbol": "recognizeTextAsync",
+        "callExpression": "recognizeTextAsync",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "smartCropImageAsync",
+        "toSymbol": "classifyProductTextAsync",
+        "callExpression": "classifyProductTextAsync",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "smartCropImageAsync",
+        "toSymbol": "selectSmartCrop",
+        "callExpression": "selectSmartCrop",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "smartCropImageAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeMasks",
+        "toSymbol": "loadSharpAsync",
+        "callExpression": "loadSharpAsync",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/application/smartCropImageAsync.ts",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/application/smartCropImageAsync.ts",
+        "toSymbol": "boundsIntersect",
+        "callExpression": "boundsIntersect",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "classifyProductTextAsync",
+        "toSymbol": "segmentImageAsync",
+        "callExpression": "segmentImageAsync",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "classifyProductTextAsync",
+        "toSymbol": "selectSubjectMask",
+        "callExpression": "selectSubjectMask",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "classifyProductTextAsync",
+        "toSymbol": "decodeMasks",
+        "callExpression": "decodeMasks",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "classifyProductTextAsync",
+        "toSymbol": "classifyProductText",
+        "callExpression": "classifyProductText",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "trimImageAsync",
+        "toSymbol": "loadSharpAsync",
+        "callExpression": "loadSharpAsync",
+        "sourcePath": "src/features/processing/application/trimImageAsync.ts"
+      },
+      {
+        "fromSymbol": "trimImageAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/processing/application/trimImageAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/domain/classifyProductText.test.ts",
+        "toSymbol": "maskOf",
+        "callExpression": "maskOf",
+        "sourcePath": "src/features/processing/domain/classifyProductText.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/domain/classifyProductText.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/processing/domain/classifyProductText.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/domain/classifyProductText.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/processing/domain/classifyProductText.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/domain/classifyProductText.test.ts",
+        "toSymbol": "selectSubjectMask",
+        "callExpression": "selectSubjectMask",
+        "sourcePath": "src/features/processing/domain/classifyProductText.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/domain/classifyProductText.test.ts",
+        "toSymbol": "classifyProductText",
+        "callExpression": "classifyProductText",
+        "sourcePath": "src/features/processing/domain/classifyProductText.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/domain/classifyProductText.test.ts",
+        "toSymbol": "selectSmartCrop",
+        "callExpression": "selectSmartCrop",
+        "sourcePath": "src/features/processing/domain/classifyProductText.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/domain/classifyProductText.ts",
+        "toSymbol": "subjectIou",
+        "callExpression": "subjectIou",
+        "sourcePath": "src/features/processing/domain/classifyProductText.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/domain/classifyProductText.ts",
+        "toSymbol": "boundsIntersect",
+        "callExpression": "boundsIntersect",
+        "sourcePath": "src/features/processing/domain/classifyProductText.ts"
+      },
+      {
+        "fromSymbol": "src/features/processing/domain/classifyProductText.ts",
+        "toSymbol": "maskCoverage",
+        "callExpression": "maskCoverage",
+        "sourcePath": "src/features/processing/domain/classifyProductText.ts"
+      },
+      {
+        "fromSymbol": "countForeground",
+        "toSymbol": "toMaskRange",
+        "callExpression": "toMaskRange",
+        "sourcePath": "src/features/processing/domain/classifyProductText.ts"
+      },
+      {
+        "fromSymbol": "maskCoverage",
+        "toSymbol": "countForeground",
+        "callExpression": "countForeground",
+        "sourcePath": "src/features/processing/domain/classifyProductText.ts"
+      },
+      {
+        "fromSymbol": "subjectIou",
+        "toSymbol": "countForeground",
+        "callExpression": "countForeground",
+        "sourcePath": "src/features/processing/domain/classifyProductText.ts"
       },
       {
         "fromSymbol": "src/features/processing/domain/selectSmartCrop.test.ts",
@@ -459,9 +3392,21 @@
         "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
       },
       {
+        "fromSymbol": "selectSmartCrop",
+        "toSymbol": "classifySubjectText",
+        "callExpression": "classifySubjectText",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
+      },
+      {
         "fromSymbol": "src/features/processing/domain/selectSmartCrop.ts",
         "toSymbol": "overlapArea",
         "callExpression": "overlapArea",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
+      },
+      {
+        "fromSymbol": "selectSmartCrop",
+        "toSymbol": "fitCropDimensions",
+        "callExpression": "fitCropDimensions",
         "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
       },
       {
@@ -471,17 +3416,93 @@
         "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
       },
       {
+        "fromSymbol": "selectSmartCrop",
+        "toSymbol": "pickBestCandidate",
+        "callExpression": "pickBestCandidate",
+        "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
+      },
+      {
         "fromSymbol": "createCandidates",
         "toSymbol": "cropOrigins",
         "callExpression": "cropOrigins",
         "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
+      },
+      {
+        "fromSymbol": "segmentImageAsync",
+        "toSymbol": "loadSharpAsync",
+        "callExpression": "loadSharpAsync",
+        "sourcePath": "src/features/segmentation/application/segmentImageAsync.ts"
+      },
+      {
+        "fromSymbol": "segmentImageAsync",
+        "toSymbol": "pipeline",
+        "callExpression": "pipeline",
+        "sourcePath": "src/features/segmentation/application/segmentImageAsync.ts"
+      },
+      {
+        "fromSymbol": "segmentImageAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/segmentation/application/segmentImageAsync.ts"
+      },
+      {
+        "fromSymbol": "segmentImageAsync",
+        "toSymbol": "__type",
+        "callExpression": "(segmenter as (img: string) => Promise<unknown>)",
+        "sourcePath": "src/features/segmentation/application/segmentImageAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/segmentation/application/segmentImageAsync.ts",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/segmentation/application/segmentImageAsync.ts"
       }
     ],
     "typeReferences": [
       {
+        "fromSymbol": "ContentAwareCropResult",
+        "toType": "ImageRectangle",
+        "sourcePath": "src/types/processing.ts"
+      },
+      {
+        "fromSymbol": "ImageInfo",
+        "toType": "Readonly",
+        "sourcePath": "src/types/processing.ts"
+      },
+      {
+        "fromSymbol": "ResizeInput",
+        "toType": "ImageFit",
+        "sourcePath": "src/types/processing.ts"
+      },
+      {
         "fromSymbol": "SmartCropInput",
         "toType": "ImageRectangle",
         "sourcePath": "src/types/processing.ts"
+      },
+      {
+        "fromSymbol": "convertImageAsync",
+        "toType": "ConvertInput",
+        "sourcePath": "src/features/processing/application/convertImageAsync.ts"
+      },
+      {
+        "fromSymbol": "cropImageAsync",
+        "toType": "CropInput",
+        "sourcePath": "src/features/processing/application/cropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "getImageInfoAsync",
+        "toType": "ImageInfo",
+        "sourcePath": "src/features/processing/application/getImageInfoAsync.ts"
+      },
+      {
+        "fromSymbol": "optimizeImageAsync",
+        "toType": "OptimizeInput",
+        "sourcePath": "src/features/processing/application/optimizeImageAsync.ts"
+      },
+      {
+        "fromSymbol": "resizeImageAsync",
+        "toType": "ResizeInput",
+        "sourcePath": "src/features/processing/application/resizeImageAsync.ts"
       },
       {
         "fromSymbol": "selectSmartCrop",
@@ -492,6 +3513,21 @@
         "fromSymbol": "selectSmartCrop",
         "toType": "SmartCropSelection",
         "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
+      },
+      {
+        "fromSymbol": "smartCropImageAsync",
+        "toType": "ContentAwareCropInput",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "smartCropImageAsync",
+        "toType": "ContentAwareCropResult",
+        "sourcePath": "src/features/processing/application/smartCropImageAsync.ts"
+      },
+      {
+        "fromSymbol": "trimImageAsync",
+        "toType": "TrimInput",
+        "sourcePath": "src/features/processing/application/trimImageAsync.ts"
       }
     ],
     "componentComposition": []

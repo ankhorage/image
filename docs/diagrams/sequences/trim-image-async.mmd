@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant participant_loadSharpAsync as loadSharpAsync
+  participant participant_sharp as sharp
+  participant participant_trimImageAsync as trimImageAsync
+  participant_trimImageAsync->>participant_loadSharpAsync: loadSharpAsync()
+  participant_loadSharpAsync-->>participant_trimImageAsync: return
+  participant_trimImageAsync->>participant_sharp: sharp()
+  participant_sharp-->>participant_trimImageAsync: return

@@ -1,10 +1,119 @@
 graph LR
+  module_package_json["package.json"]
+  module_src_background_ts["src/background.ts"]
+  module_src_capabilities_index_ts["src/capabilities/index.ts"]
+  module_src_cli_commands_convert_ts["src/cli/commands/convert.ts"]
+  module_src_cli_commands_crop_ts["src/cli/commands/crop.ts"]
+  module_src_cli_commands_detect_ts["src/cli/commands/detect.ts"]
+  module_src_cli_commands_info_ts["src/cli/commands/info.ts"]
+  module_src_cli_commands_ocr_ts["src/cli/commands/ocr.ts"]
+  module_src_cli_commands_optimize_ts["src/cli/commands/optimize.ts"]
+  module_src_cli_commands_remove_background_ts["src/cli/commands/remove-background.ts"]
+  module_src_cli_commands_resize_ts["src/cli/commands/resize.ts"]
+  module_src_cli_commands_segment_ts["src/cli/commands/segment.ts"]
+  module_src_cli_commands_trim_ts["src/cli/commands/trim.ts"]
+  module_src_cli_index_ts["src/cli/index.ts"]
+  module_src_cli_utils_argv_test_ts["src/cli/utils/argv.test.ts"]
+  module_src_cli_utils_argv_ts["src/cli/utils/argv.ts"]
+  module_src_detection_ts["src/detection.ts"]
+  module_src_features_background_application_removeBackgroundAsync_ts["src/features/background/application/removeBackgroundAsync.ts"]
+  module_src_features_background_domain_combineAlpha_test_ts["src/features/background/domain/combineAlpha.test.ts"]
+  module_src_features_background_domain_combineAlpha_ts["src/features/background/domain/combineAlpha.ts"]
+  module_src_features_detection_application_detectObjectsAsync_ts["src/features/detection/application/detectObjectsAsync.ts"]
+  module_src_features_ocr_application_recognizeTextAsync_test_ts["src/features/ocr/application/recognizeTextAsync.test.ts"]
+  module_src_features_ocr_application_recognizeTextAsync_ts["src/features/ocr/application/recognizeTextAsync.ts"]
+  module_src_features_processing_application_convertImageAsync_ts["src/features/processing/application/convertImageAsync.ts"]
+  module_src_features_processing_application_cropImageAsync_ts["src/features/processing/application/cropImageAsync.ts"]
+  module_src_features_processing_application_getImageInfoAsync_ts["src/features/processing/application/getImageInfoAsync.ts"]
+  module_src_features_processing_application_optimizeImageAsync_ts["src/features/processing/application/optimizeImageAsync.ts"]
+  module_src_features_processing_application_resizeImageAsync_ts["src/features/processing/application/resizeImageAsync.ts"]
+  module_src_features_processing_application_smartCropImageAsync_ts["src/features/processing/application/smartCropImageAsync.ts"]
+  module_src_features_processing_application_trimImageAsync_ts["src/features/processing/application/trimImageAsync.ts"]
+  module_src_features_processing_domain_classifyProductText_test_ts["src/features/processing/domain/classifyProductText.test.ts"]
+  module_src_features_processing_domain_classifyProductText_ts["src/features/processing/domain/classifyProductText.ts"]
   module_src_features_processing_domain_selectSmartCrop_test_ts["src/features/processing/domain/selectSmartCrop.test.ts"]
   module_src_features_processing_domain_selectSmartCrop_ts["src/features/processing/domain/selectSmartCrop.ts"]
+  module_src_features_segmentation_application_segmentImageAsync_ts["src/features/segmentation/application/segmentImageAsync.ts"]
   module_src_index_test_ts["src/index.test.ts"]
   module_src_index_ts["src/index.ts"]
+  module_src_ocr_ts["src/ocr.ts"]
   module_src_processing_ts["src/processing.ts"]
+  module_src_segmentation_ts["src/segmentation.ts"]
+  module_src_types_background_ts["src/types/background.ts"]
+  module_src_types_detection_ts["src/types/detection.ts"]
+  module_src_types_ocr_ts["src/types/ocr.ts"]
   module_src_types_processing_ts["src/types/processing.ts"]
+  module_src_types_segmentation_ts["src/types/segmentation.ts"]
+  module_src_utils_loadSharpAsync_ts["src/utils/loadSharpAsync.ts"]
+  module_src_cli_commands_convert_ts --> module_src_cli_utils_argv_ts
+  module_src_cli_commands_convert_ts --> module_src_features_processing_application_convertImageAsync_ts
+  module_src_cli_commands_convert_ts --> module_src_types_processing_ts
+  module_src_cli_commands_crop_ts --> module_src_cli_utils_argv_ts
+  module_src_cli_commands_crop_ts --> module_src_features_processing_application_cropImageAsync_ts
+  module_src_cli_commands_crop_ts --> module_src_features_processing_application_smartCropImageAsync_ts
+  module_src_cli_commands_crop_ts --> module_src_types_processing_ts
+  module_src_cli_commands_detect_ts --> module_src_cli_utils_argv_ts
+  module_src_cli_commands_detect_ts --> module_src_features_detection_application_detectObjectsAsync_ts
+  module_src_cli_commands_info_ts --> module_src_cli_utils_argv_ts
+  module_src_cli_commands_info_ts --> module_src_features_processing_application_getImageInfoAsync_ts
+  module_src_cli_commands_ocr_ts --> module_src_cli_utils_argv_ts
+  module_src_cli_commands_ocr_ts --> module_src_features_ocr_application_recognizeTextAsync_ts
+  module_src_cli_commands_optimize_ts --> module_src_cli_utils_argv_ts
+  module_src_cli_commands_optimize_ts --> module_src_features_processing_application_optimizeImageAsync_ts
+  module_src_cli_commands_remove_background_ts --> module_src_cli_utils_argv_ts
+  module_src_cli_commands_remove_background_ts --> module_src_features_background_application_removeBackgroundAsync_ts
+  module_src_cli_commands_resize_ts --> module_src_cli_utils_argv_ts
+  module_src_cli_commands_resize_ts --> module_src_features_processing_application_resizeImageAsync_ts
+  module_src_cli_commands_resize_ts --> module_src_types_processing_ts
+  module_src_cli_commands_segment_ts --> module_src_cli_utils_argv_ts
+  module_src_cli_commands_segment_ts --> module_src_features_segmentation_application_segmentImageAsync_ts
+  module_src_cli_commands_trim_ts --> module_src_cli_utils_argv_ts
+  module_src_cli_commands_trim_ts --> module_src_features_processing_application_trimImageAsync_ts
+  module_src_cli_index_ts --> module_package_json
+  module_src_cli_index_ts --> module_src_capabilities_index_ts
+  module_src_cli_index_ts --> module_src_cli_commands_convert_ts
+  module_src_cli_index_ts --> module_src_cli_commands_crop_ts
+  module_src_cli_index_ts --> module_src_cli_commands_detect_ts
+  module_src_cli_index_ts --> module_src_cli_commands_info_ts
+  module_src_cli_index_ts --> module_src_cli_commands_ocr_ts
+  module_src_cli_index_ts --> module_src_cli_commands_optimize_ts
+  module_src_cli_index_ts --> module_src_cli_commands_remove_background_ts
+  module_src_cli_index_ts --> module_src_cli_commands_resize_ts
+  module_src_cli_index_ts --> module_src_cli_commands_segment_ts
+  module_src_cli_index_ts --> module_src_cli_commands_trim_ts
+  module_src_cli_utils_argv_test_ts --> module_src_cli_utils_argv_ts
+  module_src_features_background_application_removeBackgroundAsync_ts --> module_src_features_background_domain_combineAlpha_ts
+  module_src_features_background_application_removeBackgroundAsync_ts --> module_src_types_background_ts
+  module_src_features_background_application_removeBackgroundAsync_ts --> module_src_utils_loadSharpAsync_ts
+  module_src_features_background_domain_combineAlpha_test_ts --> module_src_features_background_domain_combineAlpha_ts
+  module_src_features_detection_application_detectObjectsAsync_ts --> module_src_types_detection_ts
+  module_src_features_detection_application_detectObjectsAsync_ts --> module_src_utils_loadSharpAsync_ts
+  module_src_features_ocr_application_recognizeTextAsync_ts --> module_src_types_ocr_ts
+  module_src_features_processing_application_convertImageAsync_ts --> module_src_types_processing_ts
+  module_src_features_processing_application_convertImageAsync_ts --> module_src_utils_loadSharpAsync_ts
+  module_src_features_processing_application_cropImageAsync_ts --> module_src_types_processing_ts
+  module_src_features_processing_application_cropImageAsync_ts --> module_src_utils_loadSharpAsync_ts
+  module_src_features_processing_application_getImageInfoAsync_ts --> module_src_types_processing_ts
+  module_src_features_processing_application_getImageInfoAsync_ts --> module_src_utils_loadSharpAsync_ts
+  module_src_features_processing_application_optimizeImageAsync_ts --> module_src_types_processing_ts
+  module_src_features_processing_application_optimizeImageAsync_ts --> module_src_utils_loadSharpAsync_ts
+  module_src_features_processing_application_resizeImageAsync_ts --> module_src_types_processing_ts
+  module_src_features_processing_application_resizeImageAsync_ts --> module_src_utils_loadSharpAsync_ts
+  module_src_features_processing_application_smartCropImageAsync_ts --> module_src_features_processing_domain_classifyProductText_ts
+  module_src_features_processing_application_smartCropImageAsync_ts --> module_src_features_processing_domain_selectSmartCrop_ts
+  module_src_features_processing_application_smartCropImageAsync_ts --> module_src_types_ocr_ts
+  module_src_features_processing_application_smartCropImageAsync_ts --> module_src_types_processing_ts
+  module_src_features_processing_application_smartCropImageAsync_ts --> module_src_utils_loadSharpAsync_ts
+  module_src_features_processing_application_trimImageAsync_ts --> module_src_types_processing_ts
+  module_src_features_processing_application_trimImageAsync_ts --> module_src_utils_loadSharpAsync_ts
+  module_src_features_processing_domain_classifyProductText_test_ts --> module_src_features_processing_domain_classifyProductText_ts
+  module_src_features_processing_domain_classifyProductText_test_ts --> module_src_processing_ts
+  module_src_features_processing_domain_classifyProductText_ts --> module_src_types_processing_ts
   module_src_features_processing_domain_selectSmartCrop_test_ts --> module_src_processing_ts
   module_src_features_processing_domain_selectSmartCrop_ts --> module_src_types_processing_ts
+  module_src_features_segmentation_application_segmentImageAsync_ts --> module_src_types_segmentation_ts
+  module_src_features_segmentation_application_segmentImageAsync_ts --> module_src_utils_loadSharpAsync_ts
   module_src_index_test_ts --> module_src_index_ts
+  module_src_types_detection_ts --> module_src_types_processing_ts
+  module_src_types_ocr_ts --> module_src_types_processing_ts
+  module_src_types_segmentation_ts --> module_src_types_processing_ts

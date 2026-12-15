@@ -3,11 +3,25 @@
 
 # Ankhorage Image
 
-![license: MIT](./docs/badges/license.svg) ![npm: v0.1.0](./docs/badges/npm.svg) ![runtime: bun](./docs/badges/runtime.svg) ![typescript: strict](./docs/badges/typescript.svg) ![eslint: checked](./docs/badges/eslint.svg) ![prettier: checked](./docs/badges/prettier.svg) ![build: checked](./docs/badges/build.svg) ![tests: configured](./docs/badges/tests.svg) ![paradox: canonical](./docs/badges/docs.svg)
+![license: MIT](./docs/badges/license.svg) ![npm: v0.2.0](./docs/badges/npm.svg) ![runtime: bun](./docs/badges/runtime.svg) ![typescript: strict](./docs/badges/typescript.svg) ![eslint: configured](./docs/badges/eslint.svg) ![prettier: configured](./docs/badges/prettier.svg) ![build: checked](./docs/badges/build.svg) ![tests: configured](./docs/badges/tests.svg) ![paradox: canonical](./docs/badges/docs.svg)
 
 Unified image analysis and processing library with smart cropping, OCR, object detection, segmentation, and CLI integration.
 
 Provide reusable, intelligent image analysis and processing capabilities through a consistent TypeScript API and the Ankh CLI.
+
+## Usage
+
+### CLI
+
+Ankhorage packages expose their command-line interface through `ankh`. Use `ankh --help` to discover available package commands, or run a package command with `--help` for package-specific usage.
+
+```zsh
+# Install the Ankhorage CLI
+bun add --global @ankhorage/ankh
+
+# Show usage information for image
+ankh image --help
+```
 
 ## Documentation
 

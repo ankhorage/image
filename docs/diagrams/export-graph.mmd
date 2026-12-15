@@ -1,18 +1,104 @@
 graph LR
+  module_package_json["package.json"]
+  module_src_background_ts["src/background.ts"]
+  module_src_capabilities_index_ts["src/capabilities/index.ts"]
+  module_src_cli_commands_convert_ts["src/cli/commands/convert.ts"]
+  module_src_cli_commands_crop_ts["src/cli/commands/crop.ts"]
+  module_src_cli_commands_detect_ts["src/cli/commands/detect.ts"]
+  module_src_cli_commands_info_ts["src/cli/commands/info.ts"]
+  module_src_cli_commands_ocr_ts["src/cli/commands/ocr.ts"]
+  module_src_cli_commands_optimize_ts["src/cli/commands/optimize.ts"]
+  module_src_cli_commands_remove_background_ts["src/cli/commands/remove-background.ts"]
+  module_src_cli_commands_resize_ts["src/cli/commands/resize.ts"]
+  module_src_cli_commands_segment_ts["src/cli/commands/segment.ts"]
+  module_src_cli_commands_trim_ts["src/cli/commands/trim.ts"]
+  module_src_cli_index_ts["src/cli/index.ts"]
+  module_src_cli_utils_argv_test_ts["src/cli/utils/argv.test.ts"]
+  module_src_cli_utils_argv_ts["src/cli/utils/argv.ts"]
+  module_src_detection_ts["src/detection.ts"]
+  module_src_features_background_application_removeBackgroundAsync_ts["src/features/background/application/removeBackgroundAsync.ts"]
+  module_src_features_background_domain_combineAlpha_test_ts["src/features/background/domain/combineAlpha.test.ts"]
+  module_src_features_background_domain_combineAlpha_ts["src/features/background/domain/combineAlpha.ts"]
+  module_src_features_detection_application_detectObjectsAsync_ts["src/features/detection/application/detectObjectsAsync.ts"]
+  module_src_features_ocr_application_recognizeTextAsync_test_ts["src/features/ocr/application/recognizeTextAsync.test.ts"]
+  module_src_features_ocr_application_recognizeTextAsync_ts["src/features/ocr/application/recognizeTextAsync.ts"]
+  module_src_features_processing_application_convertImageAsync_ts["src/features/processing/application/convertImageAsync.ts"]
+  module_src_features_processing_application_cropImageAsync_ts["src/features/processing/application/cropImageAsync.ts"]
+  module_src_features_processing_application_getImageInfoAsync_ts["src/features/processing/application/getImageInfoAsync.ts"]
+  module_src_features_processing_application_optimizeImageAsync_ts["src/features/processing/application/optimizeImageAsync.ts"]
+  module_src_features_processing_application_resizeImageAsync_ts["src/features/processing/application/resizeImageAsync.ts"]
+  module_src_features_processing_application_smartCropImageAsync_ts["src/features/processing/application/smartCropImageAsync.ts"]
+  module_src_features_processing_application_trimImageAsync_ts["src/features/processing/application/trimImageAsync.ts"]
+  module_src_features_processing_domain_classifyProductText_test_ts["src/features/processing/domain/classifyProductText.test.ts"]
+  module_src_features_processing_domain_classifyProductText_ts["src/features/processing/domain/classifyProductText.ts"]
   module_src_features_processing_domain_selectSmartCrop_test_ts["src/features/processing/domain/selectSmartCrop.test.ts"]
   module_src_features_processing_domain_selectSmartCrop_ts["src/features/processing/domain/selectSmartCrop.ts"]
+  module_src_features_segmentation_application_segmentImageAsync_ts["src/features/segmentation/application/segmentImageAsync.ts"]
   module_src_index_test_ts["src/index.test.ts"]
   module_src_index_ts["src/index.ts"]
+  module_src_ocr_ts["src/ocr.ts"]
   module_src_processing_ts["src/processing.ts"]
+  module_src_segmentation_ts["src/segmentation.ts"]
+  module_src_types_background_ts["src/types/background.ts"]
+  module_src_types_detection_ts["src/types/detection.ts"]
+  module_src_types_ocr_ts["src/types/ocr.ts"]
   module_src_types_processing_ts["src/types/processing.ts"]
+  module_src_types_segmentation_ts["src/types/segmentation.ts"]
+  module_src_utils_loadSharpAsync_ts["src/utils/loadSharpAsync.ts"]
+  export_ContentAwareCropExclude["ContentAwareCropExclude"]
+  module_src_types_processing_ts --> export_ContentAwareCropExclude
+  export_ContentAwareCropFocus["ContentAwareCropFocus"]
+  module_src_types_processing_ts --> export_ContentAwareCropFocus
+  export_ContentAwareCropInput["ContentAwareCropInput"]
+  module_src_types_processing_ts --> export_ContentAwareCropInput
+  export_ContentAwareCropResult["ContentAwareCropResult"]
+  module_src_types_processing_ts --> export_ContentAwareCropResult
+  export_ContentAwareCropResult -.-> export_ImageRectangle
+  export_convertImageAsync["convertImageAsync"]
+  module_src_features_processing_application_convertImageAsync_ts --> export_convertImageAsync
+  export_convertImageAsync -.-> export_ConvertInput
+  export_ConvertInput["ConvertInput"]
+  module_src_types_processing_ts --> export_ConvertInput
+  export_cropImageAsync["cropImageAsync"]
+  module_src_features_processing_application_cropImageAsync_ts --> export_cropImageAsync
+  export_cropImageAsync -.-> export_CropInput
+  export_CropInput["CropInput"]
+  module_src_types_processing_ts --> export_CropInput
+  export_getImageInfoAsync["getImageInfoAsync"]
+  module_src_features_processing_application_getImageInfoAsync_ts --> export_getImageInfoAsync
+  export_getImageInfoAsync -.-> export_ImageInfo
+  export_ImageFit["ImageFit"]
+  module_src_types_processing_ts --> export_ImageFit
+  export_ImageInfo["ImageInfo"]
+  module_src_types_processing_ts --> export_ImageInfo
   export_ImageRectangle["ImageRectangle"]
   module_src_types_processing_ts --> export_ImageRectangle
+  export_optimizeImageAsync["optimizeImageAsync"]
+  module_src_features_processing_application_optimizeImageAsync_ts --> export_optimizeImageAsync
+  export_optimizeImageAsync -.-> export_OptimizeInput
+  export_OptimizeInput["OptimizeInput"]
+  module_src_types_processing_ts --> export_OptimizeInput
+  export_resizeImageAsync["resizeImageAsync"]
+  module_src_features_processing_application_resizeImageAsync_ts --> export_resizeImageAsync
+  export_resizeImageAsync -.-> export_ResizeInput
+  export_ResizeInput["ResizeInput"]
+  module_src_types_processing_ts --> export_ResizeInput
+  export_ResizeInput -.-> export_ImageFit
   export_selectSmartCrop["selectSmartCrop"]
   module_src_features_processing_domain_selectSmartCrop_ts --> export_selectSmartCrop
   export_selectSmartCrop -.-> export_SmartCropInput
   export_selectSmartCrop -.-> export_SmartCropSelection
+  export_smartCropImageAsync["smartCropImageAsync"]
+  module_src_features_processing_application_smartCropImageAsync_ts --> export_smartCropImageAsync
+  export_smartCropImageAsync -.-> export_ContentAwareCropInput
+  export_smartCropImageAsync -.-> export_ContentAwareCropResult
   export_SmartCropInput["SmartCropInput"]
   module_src_types_processing_ts --> export_SmartCropInput
   export_SmartCropInput -.-> export_ImageRectangle
   export_SmartCropSelection["SmartCropSelection"]
   module_src_types_processing_ts --> export_SmartCropSelection
+  export_trimImageAsync["trimImageAsync"]
+  module_src_features_processing_application_trimImageAsync_ts --> export_trimImageAsync
+  export_trimImageAsync -.-> export_TrimInput
+  export_TrimInput["TrimInput"]
+  module_src_types_processing_ts --> export_TrimInput
