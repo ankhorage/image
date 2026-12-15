@@ -56,7 +56,7 @@ function pickBestCandidate(
   width: number,
   height: number,
   subject: ImageRectangle,
-): { bounds: ImageRectangle; retainedExternalTextArea: number } | undefined {
+): undefined | { bounds: ImageRectangle; retainedExternalTextArea: number } {
   return candidates
     .map((bounds) => ({
       bounds,
@@ -80,7 +80,7 @@ function pickBestCandidate(
 function classifySubjectText(
   input: SmartCropInput,
   subject: ImageRectangle,
-): { productText: readonly ImageRectangle[]; ambiguous: boolean } {
+): { ambiguous: boolean; productText: readonly ImageRectangle[] } {
   const pts = input.productTextBounds;
   const productText = pts
     ? input.textBounds.filter(

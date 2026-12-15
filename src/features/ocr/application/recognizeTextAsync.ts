@@ -1,7 +1,6 @@
 import Tesseract from 'tesseract.js';
 
-import type { OcrResult } from '../../../types/ocr.js';
-import type { RecognizeTextInput } from '../../../types/ocr.js';
+import type { OcrResult, OcrWord, RecognizeTextInput } from '../../../types/ocr.js';
 
 /***
  * Run Tesseract OCR on an image file and return the recognized text with per-word bounding boxes
@@ -28,31 +27,25 @@ export async function recognizeTextAsync(input: RecognizeTextInput): Promise<Ocr
           width: line.bbox.x1 - line.bbox.x0,
           height: line.bbox.y1 - line.bbox.y0,
         },
-        words: line.words.map((word) => ({
-          text: word.text,
-          confidence: word.confidence,
-          bounds: {
-            x: word.bbox.x0,
-            y: word.bbox.y0,
-            width: word.bbox.x1 - word.bbox.x0,
-            height: word.bbox.y1 - word.bbox.y0,
-          },
-        })),
+        words: line.words.map(toOcrWord),
       })),
-      words: lines.flatMap((line) =>
-        line.words.map((word) => ({
-          text: word.text,
-          confidence: word.confidence,
-          bounds: {
-            x: word.bbox.x0,
-            y: word.bbox.y0,
-            width: word.bbox.x1 - word.bbox.x0,
-            height: word.bbox.y1 - word.bbox.y0,
-          },
-        })),
-      ),
+      words: lines.flatMap((line) => line.words.map(toOcrWord)),
     };
   } finally {
     await worker.terminate();
   }
+}
+
+/*** Convert Tesseract's word geometry into the package's public OCR word value. */
+function toOcrWord(word: Tesseract.Word): OcrWord {
+  return {
+    text: word.text,
+    confidence: word.confidence,
+    bounds: {
+      x: word.bbox.x0,
+      y: word.bbox.y0,
+      width: word.bbox.x1 - word.bbox.x0,
+      height: word.bbox.y1 - word.bbox.y0,
+    },
+  };
 }

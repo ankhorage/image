@@ -1,9 +1,9 @@
 import type { ImageRectangle } from './processing.js';
 
 export interface DetectedObject {
+  readonly bounds: ImageRectangle;
   readonly label: string;
   readonly score: number;
-  readonly bounds: ImageRectangle;
 }
 
 export interface DetectObjectsInput {
@@ -12,7 +12,7 @@ export interface DetectObjectsInput {
 }
 
 export interface DetectObjectsResult {
-  readonly objects: readonly DetectedObject[];
-  readonly imageWidth: number;
   readonly imageHeight: number;
+  readonly imageWidth: number;
+  readonly objects: readonly DetectedObject[];
 }

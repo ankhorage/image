@@ -4,7 +4,7 @@ export interface RemoveBackgroundInput {
 }
 
 export interface RemoveBackgroundResult {
+  readonly height: number;
   readonly output: string;
   readonly width: number;
-  readonly height: number;
 }

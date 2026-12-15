@@ -1,7 +1,7 @@
 import { pipeline } from '@huggingface/transformers';
-import sharp from 'sharp';
 
 import type { DetectObjectsInput, DetectObjectsResult } from '../../../types/detection.js';
+import { loadSharpAsync } from '../../../utils/loadSharpAsync.js';
 
 let detector: Awaited<ReturnType<typeof pipeline>> | undefined;
 
@@ -11,6 +11,7 @@ let detector: Awaited<ReturnType<typeof pipeline>> | undefined;
  * Bounding boxes are returned in the original image's pixel coordinates.
  */
 export async function detectObjectsAsync(input: DetectObjectsInput): Promise<DetectObjectsResult> {
+  const sharp = await loadSharpAsync();
   detector ??= await pipeline('zero-shot-object-detection', 'Xenova/owlvit-base-patch32');
   const { width, height } = await sharp(input.input).metadata();
   if (!width || !height) throw new Error('IMAGE_METADATA_UNAVAILABLE');
@@ -22,9 +23,9 @@ export async function detectObjectsAsync(input: DetectObjectsInput): Promise<Det
   return {
     objects: items.map(
       (item: {
+        box: { xmax: number; xmin: number; ymax: number; ymin: number };
         label: string;
         score: number;
-        box: { xmin: number; ymin: number; xmax: number; ymax: number };
       }) => ({
         label: item.label,
         score: item.score,

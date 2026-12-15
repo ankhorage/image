@@ -1,7 +1,7 @@
 import { pipeline } from '@huggingface/transformers';
-import sharp from 'sharp';
 
 import type { RemoveBackgroundInput, RemoveBackgroundResult } from '../../../types/background.js';
+import { loadSharpAsync } from '../../../utils/loadSharpAsync.js';
 import { combineAlpha } from '../domain/combineAlpha.js';
 
 // Xenova/isnet-general-use: IS-Net General Use model, MIT License.
@@ -22,6 +22,7 @@ let remover: Awaited<ReturnType<typeof pipeline>> | undefined;
 export async function removeBackgroundAsync(
   input: RemoveBackgroundInput,
 ): Promise<RemoveBackgroundResult> {
+  const sharp = await loadSharpAsync();
   remover ??= await pipeline('image-segmentation', BACKGROUND_REMOVAL_MODEL, { device: 'cpu' });
   const sourceSharp = sharp(input.input);
   const { width, height } = await sourceSharp.metadata();
@@ -29,8 +30,8 @@ export async function removeBackgroundAsync(
   const rawOutput = await (remover as (img: string) => Promise<unknown>)(input.input);
   const items = Array.isArray(rawOutput) ? rawOutput : [];
   const foreground = items.at(0) as
-    | { mask: { data: ArrayBufferLike; width: number; height: number; channels: number } }
-    | undefined;
+    | undefined
+    | { mask: { channels: number; data: ArrayBufferLike; height: number; width: number } };
   if (!foreground) {
     throw new Error('IMAGE_BACKGROUND_REMOVAL_FAILED');
   }

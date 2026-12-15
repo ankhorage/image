@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 
 import { selectSmartCrop } from '../../../processing.js';
 
-const subject = { x: 30, y: 30, width: 40, height: 40 };
+const subject = { height: 40, width: 40, x: 30, y: 30 };
 
 test('selects a golden-ratio crop that preserves the subject and minimizes external text', () => {
   // The golden ratio (≈1.618) is irrational. For a 40×40 subject the best pixel approximation
@@ -12,14 +12,14 @@ test('selects a golden-ratio crop that preserves the subject and minimizes exter
     imageHeight: 100,
     subject,
     textBounds: [
-      { x: 8, y: 30, width: 20, height: 20 },
-      { x: 40, y: 40, width: 20, height: 10 },
+      { height: 20, width: 20, x: 8, y: 30 },
+      { height: 10, width: 20, x: 40, y: 40 },
     ],
     ratio: 'golden',
   });
   expect(result).toEqual({
     status: 'selected',
-    bounds: { x: 11, y: 23, width: 89, height: 55 },
+    bounds: { height: 55, width: 89, x: 11, y: 23 },
     retainedExternalTextArea: 340,
   });
 });
@@ -29,13 +29,13 @@ test('selects an exact 4:3 crop for a rational ratio', () => {
   const result = selectSmartCrop({
     imageWidth: 100,
     imageHeight: 100,
-    subject: { x: 10, y: 10, width: 5, height: 5 },
+    subject: { height: 5, width: 5, x: 10, y: 10 },
     textBounds: [],
     ratio: 4 / 3,
   });
   expect(result).toEqual({
     status: 'selected',
-    bounds: { x: 9, y: 9, width: 8, height: 6 },
+    bounds: { height: 6, width: 8, x: 9, y: 9 },
     retainedExternalTextArea: 0,
   });
 });
@@ -45,12 +45,12 @@ test('preserves the entire text observation when it intersects the subject', () 
     imageWidth: 100,
     imageHeight: 100,
     subject,
-    textBounds: [{ x: 25, y: 40, width: 10, height: 10 }],
+    textBounds: [{ height: 10, width: 10, x: 25, y: 40 }],
     ratio: 1,
   });
   expect(result).toEqual({
     status: 'selected',
-    bounds: { x: 25, y: 28, width: 45, height: 45 },
+    bounds: { height: 45, width: 45, x: 25, y: 28 },
     retainedExternalTextArea: 0,
   });
 });
@@ -96,7 +96,7 @@ test('reports ambiguous-text when intersecting text is unclassified with explici
       imageWidth: 100,
       imageHeight: 100,
       subject,
-      textBounds: [{ x: 25, y: 40, width: 10, height: 10 }],
+      textBounds: [{ height: 10, width: 10, x: 25, y: 40 }],
       productTextBounds: [],
       ratio: 1,
     }),
@@ -104,8 +104,8 @@ test('reports ambiguous-text when intersecting text is unclassified with explici
 });
 
 test('preserves product lettering and excludes external text when classification is provided', () => {
-  const productText = { x: 35, y: 40, width: 10, height: 10 };
-  const externalText = { x: 5, y: 5, width: 15, height: 15 };
+  const productText = { height: 10, width: 10, x: 35, y: 40 };
+  const externalText = { height: 15, width: 15, x: 5, y: 5 };
   const result = selectSmartCrop({
     imageWidth: 200,
     imageHeight: 200,
@@ -124,7 +124,7 @@ test('selects a valid crop when image boundary prevents the initially wider cand
   const result = selectSmartCrop({
     imageWidth: 60,
     imageHeight: 60,
-    subject: { x: 10, y: 10, width: 40, height: 40 },
+    subject: { height: 40, width: 40, x: 10, y: 10 },
     textBounds: [],
     ratio: 3 / 2,
   });
@@ -142,7 +142,7 @@ test('reports impossible when no valid crop fits both subject and image at the r
     selectSmartCrop({
       imageWidth: 60,
       imageHeight: 60,
-      subject: { x: 5, y: 25, width: 50, height: 10 },
+      subject: { height: 10, width: 50, x: 5, y: 25 },
       textBounds: [],
       ratio: 10,
     }),
@@ -150,9 +150,9 @@ test('reports impossible when no valid crop fits both subject and image at the r
 });
 
 test('classifies product lettering vs external text using productTextBounds', () => {
-  const subject = { x: 30, y: 30, width: 40, height: 40 };
-  const productWord = { x: 35, y: 35, width: 10, height: 10 };
-  const externalWord = { x: 5, y: 5, width: 15, height: 15 };
+  const subject = { height: 40, width: 40, x: 30, y: 30 };
+  const productWord = { height: 10, width: 10, x: 35, y: 35 };
+  const externalWord = { height: 15, width: 15, x: 5, y: 5 };
   const result = selectSmartCrop({
     imageWidth: 200,
     imageHeight: 200,

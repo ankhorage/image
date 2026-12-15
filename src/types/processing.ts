@@ -1,14 +1,14 @@
 export interface ImageRectangle {
+  readonly height: number;
+  readonly width: number;
   readonly x: number;
   readonly y: number;
-  readonly width: number;
-  readonly height: number;
 }
 
 export interface SmartCropInput {
-  readonly imageWidth: number;
   readonly imageHeight: number;
-  readonly subject?: ImageRectangle;
+  readonly imageWidth: number;
+  readonly ratio: 'golden' | number;
   /** All detected text bounds. Classify product lettering via productTextBounds to avoid misclassification. */
   readonly textBounds: readonly ImageRectangle[];
   /**
@@ -17,64 +17,64 @@ export interface SmartCropInput {
    * absent from this list are reported as ambiguous rather than assumed to be product text.
    */
   readonly productTextBounds?: readonly ImageRectangle[];
-  readonly ratio: number | 'golden';
+  readonly subject?: ImageRectangle;
 }
 
 export type SmartCropSelection =
   | {
-      readonly status: 'selected';
       readonly bounds: ImageRectangle;
       readonly retainedExternalTextArea: number;
+      readonly status: 'selected';
     }
   | {
-      readonly status: 'uncertain';
       readonly reason:
-        'missing-subject' | 'invalid-geometry' | 'aspect-ratio-impossible' | 'ambiguous-text';
+        'ambiguous-text' | 'aspect-ratio-impossible' | 'invalid-geometry' | 'missing-subject';
+      readonly status: 'uncertain';
     };
 
 export interface ImageInfo {
-  readonly width: number;
-  readonly height: number;
-  readonly format: string;
   readonly channels: number;
-  readonly size?: number;
+  readonly format: string;
   readonly hasAlpha: boolean;
-  readonly density?: number;
+  readonly height: number;
   readonly metadata: Readonly<Record<string, unknown>>;
+  readonly width: number;
+  readonly density?: number;
+  readonly size?: number;
 }
 
-export type ImageFit = 'cover' | 'contain' | 'fill' | 'inside' | 'outside';
+export type ImageFit = 'contain' | 'cover' | 'fill' | 'inside' | 'outside';
 
 export interface ResizeInput {
   readonly input: string;
   readonly output: string;
-  readonly width?: number;
-  readonly height?: number;
   readonly fit?: ImageFit;
+  readonly height?: number;
+  readonly width?: number;
   readonly withoutEnlargement?: boolean;
 }
 
 export interface CropInput {
+  readonly height: number;
   readonly input: string;
   readonly output: string;
+  readonly width: number;
   readonly x: number;
   readonly y: number;
-  readonly width: number;
-  readonly height: number;
 }
 
 export interface ConvertInput {
+  readonly format: 'avif' | 'gif' | 'jpeg' | 'jpg' | 'png' | 'tiff' | 'webp';
   readonly input: string;
   readonly output: string;
-  readonly format: 'jpeg' | 'jpg' | 'png' | 'webp' | 'avif' | 'tiff' | 'gif';
   readonly quality?: number;
 }
 
 export interface OptimizeInput {
   readonly input: string;
   readonly output: string;
-  readonly quality?: number;
   readonly lossless?: boolean;
+  readonly quality?: number;
 }
 
 export interface TrimInput {
@@ -88,17 +88,17 @@ export type ContentAwareCropExclude = 'external-text';
 export interface ContentAwareCropInput {
   readonly input: string;
   readonly output: string;
-  readonly focus?: ContentAwareCropFocus;
   readonly exclude?: ContentAwareCropExclude;
-  readonly ratio?: number | 'golden';
+  readonly focus?: ContentAwareCropFocus;
   readonly labels?: readonly string[];
+  readonly ratio?: 'golden' | number;
 }
 
 export interface ContentAwareCropResult {
-  readonly output: string;
   readonly bounds: ImageRectangle;
-  readonly subject?: ImageRectangle;
-  readonly retainedExternalTextArea?: number;
+  readonly output: string;
   readonly status: 'selected' | 'uncertain';
   readonly reason?: string;
+  readonly retainedExternalTextArea?: number;
+  readonly subject?: ImageRectangle;
 }

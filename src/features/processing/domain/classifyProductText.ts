@@ -9,14 +9,14 @@ const MIN_SUBJECT_IOU = 0.5;
 
 /** Single-channel foreground mask; values above 127 are foreground. */
 export interface SubjectMask {
-  readonly width: number;
-  readonly height: number;
   readonly data: Uint8Array;
+  readonly height: number;
+  readonly width: number;
 }
 
 export interface RecognizedWord {
-  readonly confidence: number;
   readonly bounds: ImageRectangle;
+  readonly confidence: number;
 }
 
 /***

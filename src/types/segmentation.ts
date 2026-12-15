@@ -1,13 +1,13 @@
 import type { ImageRectangle } from './processing.js';
 
 export interface SegmentedObject {
-  readonly label: string;
-  readonly score: number;
   readonly bounds: ImageRectangle;
+  readonly label: string;
   /** Grayscale mask image as a Buffer, same dimensions as bounds. White pixels indicate the segmented area. */
   readonly mask: Buffer;
-  readonly maskWidth: number;
   readonly maskHeight: number;
+  readonly maskWidth: number;
+  readonly score: number;
 }
 
 export interface SegmentImageInput {
@@ -16,7 +16,7 @@ export interface SegmentImageInput {
 }
 
 export interface SegmentImageResult {
-  readonly segments: readonly SegmentedObject[];
-  readonly imageWidth: number;
   readonly imageHeight: number;
+  readonly imageWidth: number;
+  readonly segments: readonly SegmentedObject[];
 }
