@@ -33,6 +33,7 @@ export {
 } from './recognition.js';
 export type {
   ContourRegion,
+  NormalizedEncodedRgbaImage,
   NormalizedRgbaImage,
   OcrTextObservation,
   RecognitionDiagnostic,

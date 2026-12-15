@@ -6,6 +6,11 @@ export interface NormalizedRgbaImage {
   readonly width: number;
 }
 
+// RGBA pixels plus PNG bytes encoded from the same orientation-corrected source.
+export interface NormalizedEncodedRgbaImage extends NormalizedRgbaImage {
+  readonly encoded: Uint8Array;
+}
+
 export interface ContourRegion {
   readonly bounds: ImageRectangle;
 }

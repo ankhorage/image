@@ -30,10 +30,15 @@ const recognize = mock(() =>
 const terminate = mock(() => Promise.resolve(undefined));
 const setParameters = mock(() => Promise.resolve(undefined));
 
+const createWorker = mock((..._args: unknown[]) =>
+  Promise.resolve({ recognize, terminate, setParameters }),
+);
+
 void mock.module('tesseract.js', () => ({
   default: {
-    PSM: { AUTO: '3' },
-    createWorker: () => Promise.resolve({ recognize, terminate, setParameters }),
+    OEM: { LSTM_ONLY: 1 },
+    PSM: { AUTO: '3', SINGLE_LINE: '7' },
+    createWorker,
   },
 }));
 
@@ -58,4 +63,41 @@ test('terminates the worker when recognition fails', async () => {
   const error = await recognizeTextAsync({ input: 'bad.png' }).catch((e: unknown) => e);
   expect(error).toEqual(new Error('boom'));
   expect(terminate).toHaveBeenCalledTimes(1);
+});
+
+test('defaults to whole-image auto segmentation with the default worker', async () => {
+  createWorker.mockClear();
+  setParameters.mockClear();
+  await recognizeTextAsync({ input: 'image.png', lang: 'deu' });
+  expect(createWorker).toHaveBeenCalledWith('deu');
+  expect(setParameters).toHaveBeenCalledWith({ tessedit_pageseg_mode: '3' });
+});
+
+test('loads trained data from an explicit local langPath', async () => {
+  createWorker.mockClear();
+  await recognizeTextAsync({ input: 'image.png', langPath: '/models/tessdata' });
+  expect(createWorker).toHaveBeenCalledWith('eng', 1, { langPath: '/models/tessdata' });
+});
+
+test('rejects a blank langPath before creating a worker', async () => {
+  createWorker.mockClear();
+  const error = await recognizeTextAsync({ input: 'image.png', langPath: '  ' }).catch(
+    (e: unknown) => e,
+  );
+  expect(error).toEqual(new Error('OCR requires a non-empty local langPath.'));
+  expect(createWorker).not.toHaveBeenCalled();
+});
+
+test('recognizes in-memory encoded bytes as a buffer', async () => {
+  recognize.mockClear();
+  await recognizeTextAsync({ input: new Uint8Array([1, 2, 3]) });
+  const [image] = recognize.mock.calls[0] as unknown as [unknown];
+  expect(Buffer.isBuffer(image)).toBe(true);
+  expect([...(image as Buffer)]).toEqual([1, 2, 3]);
+});
+
+test('uses single-line page segmentation for regional mode', async () => {
+  setParameters.mockClear();
+  await recognizeTextAsync({ input: 'crop.png', mode: 'single-line' });
+  expect(setParameters).toHaveBeenCalledWith({ tessedit_pageseg_mode: '7' });
 });
