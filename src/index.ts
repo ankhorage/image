@@ -24,3 +24,17 @@ export {
   smartCropImageAsync,
   trimImageAsync,
 } from './processing.js';
+export {
+  attachOcrObservations,
+  createVisualGraph,
+  detectContourRegionsAsync,
+  normalizeImageRgbaAsync,
+} from './recognition.js';
+export type {
+  ContourRegion,
+  NormalizedRgbaImage,
+  OcrTextObservation,
+  VisualArrangement,
+  VisualGraph,
+  VisualGraphNode,
+} from './recognition.js';
