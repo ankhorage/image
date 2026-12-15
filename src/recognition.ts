@@ -5,6 +5,7 @@ export { attachOcrObservations } from './features/recognition/domain/attachOcrOb
 export { createVisualGraph } from './features/recognition/domain/createVisualGraph.js';
 export type {
   ContourRegion,
+  NormalizedEncodedRgbaImage,
   NormalizedRgbaImage,
   OcrTextObservation,
   RecognitionDiagnostic,

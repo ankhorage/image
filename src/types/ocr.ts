@@ -20,7 +20,15 @@ export interface OcrResult {
   readonly words: readonly OcrWord[];
 }
 
+// Page segmentation: `auto` for whole images, `single-line` for one cropped line of text.
+export type OcrMode = 'auto' | 'single-line';
+
 export interface RecognizeTextInput {
-  readonly input: string;
+  // Image file path or in-memory encoded image bytes (PNG, JPEG, ...).
+  readonly input: string | Uint8Array;
   readonly lang?: string;
+  // Local directory containing the trained data; no download occurs when set. Must be non-blank.
+  readonly langPath?: string;
+  // Defaults to `auto`.
+  readonly mode?: OcrMode;
 }
