@@ -249,6 +249,7 @@
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
+    "@techstark/opencv-js": "^5.0.0-release.1",
     "sharp": "^0.35.6",
     "tesseract.js": "^7.0.0"
   },
