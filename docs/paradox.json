@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.3.0",
+      "value": "v0.4.0",
       "color": "cb3837"
     },
     {
@@ -462,6 +462,14 @@
       ]
     },
     {
+      "path": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/recognition.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -643,6 +651,7 @@
         "ImageFit",
         "ImageInfo",
         "ImageRectangle",
+        "NormalizedEncodedRgbaImage",
         "NormalizedRgbaImage",
         "normalizeImageRgbaAsync",
         "OcrTextObservation",
@@ -672,6 +681,7 @@
       "dependencies": [],
       "exports": [
         "OcrLine",
+        "OcrMode",
         "OcrResult",
         "OcrWord",
         "recognizeTextAsync",
@@ -716,6 +726,7 @@
         "ContourRegion",
         "createVisualGraph",
         "detectContourRegionsAsync",
+        "NormalizedEncodedRgbaImage",
         "NormalizedRgbaImage",
         "normalizeImageRgbaAsync",
         "OcrTextObservation",
@@ -769,6 +780,7 @@
       ],
       "exports": [
         "OcrLine",
+        "OcrMode",
         "OcrResult",
         "OcrWord",
         "RecognizeTextInput"
@@ -803,6 +815,7 @@
       ],
       "exports": [
         "ContourRegion",
+        "NormalizedEncodedRgbaImage",
         "NormalizedRgbaImage",
         "OcrTextObservation",
         "RecognitionDiagnostic",
@@ -1068,7 +1081,7 @@
       "modulePath": "src/types/recognition.ts",
       "sourceLocation": {
         "filePath": "src/types/recognition.ts",
-        "line": 9,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -1562,6 +1575,57 @@
       "structuredRows": []
     },
     {
+      "name": "NormalizedEncodedRgbaImage",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognition.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognition.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "data",
+          "kind": "property",
+          "type": "Uint8Array<ArrayBufferLike>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "encoded",
+          "kind": "property",
+          "type": "Uint8Array<ArrayBufferLike>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "height",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "width",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "NormalizedRgbaImage",
       "title": null,
       "description": null,
@@ -1608,7 +1672,7 @@
     {
       "name": "normalizeImageRgbaAsync",
       "title": null,
-      "description": "Decode an image into orientation-corrected, alpha-inclusive RGBA pixels.",
+      "description": "Decode an image into orientation-corrected, alpha-inclusive RGBA pixels and return lossless PNG\nbytes of the same corrected image, so OCR on the bytes and graph coordinates share one system.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -1616,18 +1680,18 @@
       "modulePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
-        "line": 5,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
-        "NormalizedRgbaImage"
+        "NormalizedEncodedRgbaImage"
       ],
       "signatures": [
         {
-          "label": "(input: string | Uint8Array<ArrayBufferLike>) => Promise<NormalizedRgbaImage>",
+          "label": "(input: string | Uint8Array<ArrayBufferLike>) => Promise<NormalizedEncodedRgbaImage>",
           "parameters": [
             {
               "name": "input",
@@ -1636,7 +1700,7 @@
               "description": null
             }
           ],
-          "returnType": "Promise<NormalizedRgbaImage>",
+          "returnType": "Promise<NormalizedEncodedRgbaImage>",
           "returnDescription": null
         }
       ],
@@ -1654,7 +1718,7 @@
       "modulePath": "src/types/recognition.ts",
       "sourceLocation": {
         "filePath": "src/types/recognition.ts",
-        "line": 30,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -1789,7 +1853,7 @@
       "modulePath": "src/types/recognition.ts",
       "sourceLocation": {
         "filePath": "src/types/recognition.ts",
-        "line": 46,
+        "line": 51,
         "column": 1
       },
       "exportPaths": [
@@ -1833,7 +1897,7 @@
       "modulePath": "src/types/recognition.ts",
       "sourceLocation": {
         "filePath": "src/types/recognition.ts",
-        "line": 40,
+        "line": 45,
         "column": 1
       },
       "exportPaths": [
@@ -1919,7 +1983,7 @@
       "modulePath": "src/types/recognition.ts",
       "sourceLocation": {
         "filePath": "src/types/recognition.ts",
-        "line": 52,
+        "line": 57,
         "column": 1
       },
       "exportPaths": [
@@ -1959,7 +2023,7 @@
       "modulePath": "src/types/recognition.ts",
       "sourceLocation": {
         "filePath": "src/types/recognition.ts",
-        "line": 36,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -2338,7 +2402,7 @@
       "modulePath": "src/types/recognition.ts",
       "sourceLocation": {
         "filePath": "src/types/recognition.ts",
-        "line": 13,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -2360,7 +2424,7 @@
       "modulePath": "src/types/recognition.ts",
       "sourceLocation": {
         "filePath": "src/types/recognition.ts",
-        "line": 24,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -2406,7 +2470,7 @@
       "modulePath": "src/types/recognition.ts",
       "sourceLocation": {
         "filePath": "src/types/recognition.ts",
-        "line": 15,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -2655,12 +2719,23 @@
     },
     {
       "name": "recognizeTextAsync",
-      "description": "Run Tesseract OCR on an image file and return the recognized text with per-word bounding boxes\nand confidence scores. Explicitly requests structured block output so line and word boxes are populated. The worker is created and terminated per call to release resources correctly.",
+      "description": "Run Tesseract OCR on an image file or in-memory encoded image bytes and return the recognized text with per-word bounding boxes\nand confidence scores. An explicit `langPath` loads trained data from that local directory instead of the default source, and `mode`\nselects whole-image (`auto`, the default) or single-line page segmentation. Explicitly requests structured block output so line and word boxes are populated. The worker is created and terminated per call to release resources correctly.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ocr/application/recognizeTextAsync.ts",
-        "line": 9,
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWorkerAsync",
+      "description": "Create a Tesseract worker, loading trained data from an explicit local directory when requested.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ocr/application/recognizeTextAsync.ts",
+        "line": 43,
         "column": 1
       }
     },
@@ -2671,7 +2746,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ocr/application/recognizeTextAsync.ts",
-        "line": 40,
+        "line": 53,
         "column": 1
       }
     },
@@ -3028,13 +3103,24 @@
       }
     },
     {
+      "name": "createRotatedFixtureAsync",
+      "description": "Encode a 3x2 PNG whose EXIF orientation 6 requires a clockwise quarter turn.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
       "name": "normalizeImageRgbaAsync",
-      "description": "Decode an image into orientation-corrected, alpha-inclusive RGBA pixels.",
+      "description": "Decode an image into orientation-corrected, alpha-inclusive RGBA pixels and return lossless PNG\nbytes of the same corrected image, so OCR on the bytes and graph coordinates share one system.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
-        "line": 5,
+        "line": 8,
         "column": 1
       }
     },
@@ -3786,7 +3872,7 @@
       "name": "normalizeImageRgbaAsync",
       "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
       "symbolName": "normalizeImageRgbaAsync",
-      "description": "Decode an image into orientation-corrected, alpha-inclusive RGBA pixels.",
+      "description": "Decode an image into orientation-corrected, alpha-inclusive RGBA pixels and return lossless PNG\nbytes of the same corrected image, so OCR on the bytes and graph coordinates share one system.",
       "isReadme": false
     },
     {
@@ -4339,6 +4425,11 @@
         "fromPath": "src/features/recognition/application/detectContourRegionsAsync.ts",
         "toPath": "src/features/recognition/utils/rectanglesNearlyEqual.ts",
         "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts",
+        "toPath": "src/recognition.ts",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts"
       },
       {
         "fromPath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
@@ -4965,6 +5056,12 @@
         "sourcePath": "src/features/ocr/application/recognizeTextAsync.test.ts"
       },
       {
+        "fromSymbol": "recognizeTextAsync",
+        "toSymbol": "createWorkerAsync",
+        "callExpression": "createWorkerAsync",
+        "sourcePath": "src/features/ocr/application/recognizeTextAsync.ts"
+      },
+      {
         "fromSymbol": "convertImageAsync",
         "toSymbol": "loadSharpAsync",
         "callExpression": "loadSharpAsync",
@@ -5305,6 +5402,42 @@
         "toSymbol": "rectanglesNearlyEqual",
         "callExpression": "rectanglesNearlyEqual",
         "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts"
+      },
+      {
+        "fromSymbol": "createRotatedFixtureAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts",
+        "toSymbol": "createRotatedFixtureAsync",
+        "callExpression": "createRotatedFixtureAsync",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts",
+        "toSymbol": "normalizeImageRgbaAsync",
+        "callExpression": "normalizeImageRgbaAsync",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.test.ts"
       },
       {
         "fromSymbol": "normalizeImageRgbaAsync",
@@ -5931,7 +6064,7 @@
       },
       {
         "fromSymbol": "normalizeImageRgbaAsync",
-        "toType": "NormalizedRgbaImage",
+        "toType": "NormalizedEncodedRgbaImage",
         "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts"
       },
       {
@@ -5952,6 +6085,16 @@
       {
         "fromSymbol": "ContourRegion",
         "toType": "ImageRectangle",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "NormalizedEncodedRgbaImage",
+        "toType": "ArrayBufferLike",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "NormalizedEncodedRgbaImage",
+        "toType": "Uint8Array",
         "sourcePath": "src/types/recognition.ts"
       },
       {

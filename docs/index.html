@@ -200,7 +200,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/ocr/application/recognizeTextAsync.ts">
       src/features/ocr/application/recognizeTextAsync.ts
-      <small>2 functions</small>
+      <small>3 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/processing/application/convertImageAsync.ts">
@@ -261,6 +261,11 @@
     <button class="nav-button" type="button" data-target="src/features/recognition/application/detectContourRegionsAsync.ts">
       src/features/recognition/application/detectContourRegionsAsync.ts
       <small>5 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/recognition/application/normalizeImageRgbaAsync.test.ts">
+      src/features/recognition/application/normalizeImageRgbaAsync.test.ts
+      <small>1 function</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/recognition/application/normalizeImageRgbaAsync.ts">
@@ -337,9 +342,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>37</strong><span class="muted">public exports</span></div>
+        <div><strong>38</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>64</strong><span class="muted">modules</span></div>
+        <div><strong>65</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -539,6 +544,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/recognition/domain/consolidateContourRegions.ts</code>, <code>src/features/recognition/utils/rectanglesNearlyEqual.ts</code>, <code>src/types/recognition.ts</code></p>
     <p><strong>Exports:</strong> <code>detectContourRegionsAsync</code></p>
+  </article><article class="item" data-search="src/features/recognition/application/normalizeImageRgbaAsync.test.ts src/recognition.ts">
+    <h3>src/features/recognition/application/normalizeImageRgbaAsync.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/recognition.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/features/recognition/application/normalizeImageRgbaAsync.ts src/types/recognition.ts src/utils/loadSharpAsync.ts normalizeImageRgbaAsync">
     <h3>src/features/recognition/application/normalizeImageRgbaAsync.ts</h3>
     <p class="muted">Referenced module</p>
@@ -619,26 +629,26 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/index.ts attachOcrObservations ContentAwareCropExclude ContentAwareCropFocus ContentAwareCropInput ContentAwareCropResult ContourRegion convertImageAsync ConvertInput createVisualGraph cropImageAsync CropInput detectContourRegionsAsync getImageInfoAsync ImageFit ImageInfo ImageRectangle NormalizedRgbaImage normalizeImageRgbaAsync OcrTextObservation optimizeImageAsync OptimizeInput RecognitionDiagnostic RecoverRegionOcrInput recoverRegionOcrObservationsAsync RecoverRegionOcrResult RegionOcr resizeImageAsync ResizeInput selectSmartCrop smartCropImageAsync SmartCropInput SmartCropSelection trimImageAsync TrimInput VisualArrangement VisualGraph VisualGraphNode">
+  </article><article class="item" data-search="src/index.ts attachOcrObservations ContentAwareCropExclude ContentAwareCropFocus ContentAwareCropInput ContentAwareCropResult ContourRegion convertImageAsync ConvertInput createVisualGraph cropImageAsync CropInput detectContourRegionsAsync getImageInfoAsync ImageFit ImageInfo ImageRectangle NormalizedEncodedRgbaImage NormalizedRgbaImage normalizeImageRgbaAsync OcrTextObservation optimizeImageAsync OptimizeInput RecognitionDiagnostic RecoverRegionOcrInput recoverRegionOcrObservationsAsync RecoverRegionOcrResult RegionOcr resizeImageAsync ResizeInput selectSmartCrop smartCropImageAsync SmartCropInput SmartCropSelection trimImageAsync TrimInput VisualArrangement VisualGraph VisualGraphNode">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>attachOcrObservations</code>, <code>ContentAwareCropExclude</code>, <code>ContentAwareCropFocus</code>, <code>ContentAwareCropInput</code>, <code>ContentAwareCropResult</code>, <code>ContourRegion</code>, <code>convertImageAsync</code>, <code>ConvertInput</code>, <code>createVisualGraph</code>, <code>cropImageAsync</code>, <code>CropInput</code>, <code>detectContourRegionsAsync</code>, <code>getImageInfoAsync</code>, <code>ImageFit</code>, <code>ImageInfo</code>, <code>ImageRectangle</code>, <code>NormalizedRgbaImage</code>, <code>normalizeImageRgbaAsync</code>, <code>OcrTextObservation</code>, <code>optimizeImageAsync</code>, <code>OptimizeInput</code>, <code>RecognitionDiagnostic</code>, <code>RecoverRegionOcrInput</code>, <code>recoverRegionOcrObservationsAsync</code>, <code>RecoverRegionOcrResult</code>, <code>RegionOcr</code>, <code>resizeImageAsync</code>, <code>ResizeInput</code>, <code>selectSmartCrop</code>, <code>smartCropImageAsync</code>, <code>SmartCropInput</code>, <code>SmartCropSelection</code>, <code>trimImageAsync</code>, <code>TrimInput</code>, <code>VisualArrangement</code>, <code>VisualGraph</code>, <code>VisualGraphNode</code></p>
-  </article><article class="item" data-search="src/ocr.ts OcrLine OcrResult OcrWord recognizeTextAsync RecognizeTextInput">
+    <p><strong>Exports:</strong> <code>attachOcrObservations</code>, <code>ContentAwareCropExclude</code>, <code>ContentAwareCropFocus</code>, <code>ContentAwareCropInput</code>, <code>ContentAwareCropResult</code>, <code>ContourRegion</code>, <code>convertImageAsync</code>, <code>ConvertInput</code>, <code>createVisualGraph</code>, <code>cropImageAsync</code>, <code>CropInput</code>, <code>detectContourRegionsAsync</code>, <code>getImageInfoAsync</code>, <code>ImageFit</code>, <code>ImageInfo</code>, <code>ImageRectangle</code>, <code>NormalizedEncodedRgbaImage</code>, <code>NormalizedRgbaImage</code>, <code>normalizeImageRgbaAsync</code>, <code>OcrTextObservation</code>, <code>optimizeImageAsync</code>, <code>OptimizeInput</code>, <code>RecognitionDiagnostic</code>, <code>RecoverRegionOcrInput</code>, <code>recoverRegionOcrObservationsAsync</code>, <code>RecoverRegionOcrResult</code>, <code>RegionOcr</code>, <code>resizeImageAsync</code>, <code>ResizeInput</code>, <code>selectSmartCrop</code>, <code>smartCropImageAsync</code>, <code>SmartCropInput</code>, <code>SmartCropSelection</code>, <code>trimImageAsync</code>, <code>TrimInput</code>, <code>VisualArrangement</code>, <code>VisualGraph</code>, <code>VisualGraphNode</code></p>
+  </article><article class="item" data-search="src/ocr.ts OcrLine OcrMode OcrResult OcrWord recognizeTextAsync RecognizeTextInput">
     <h3>src/ocr.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>OcrLine</code>, <code>OcrResult</code>, <code>OcrWord</code>, <code>recognizeTextAsync</code>, <code>RecognizeTextInput</code></p>
+    <p><strong>Exports:</strong> <code>OcrLine</code>, <code>OcrMode</code>, <code>OcrResult</code>, <code>OcrWord</code>, <code>recognizeTextAsync</code>, <code>RecognizeTextInput</code></p>
   </article><article class="item" data-search="src/processing.ts ContentAwareCropExclude ContentAwareCropFocus ContentAwareCropInput ContentAwareCropResult convertImageAsync ConvertInput cropImageAsync CropInput getImageInfoAsync ImageFit ImageInfo ImageRectangle optimizeImageAsync OptimizeInput resizeImageAsync ResizeInput selectSmartCrop smartCropImageAsync SmartCropInput SmartCropSelection trimImageAsync TrimInput">
     <h3>src/processing.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>ContentAwareCropExclude</code>, <code>ContentAwareCropFocus</code>, <code>ContentAwareCropInput</code>, <code>ContentAwareCropResult</code>, <code>convertImageAsync</code>, <code>ConvertInput</code>, <code>cropImageAsync</code>, <code>CropInput</code>, <code>getImageInfoAsync</code>, <code>ImageFit</code>, <code>ImageInfo</code>, <code>ImageRectangle</code>, <code>optimizeImageAsync</code>, <code>OptimizeInput</code>, <code>resizeImageAsync</code>, <code>ResizeInput</code>, <code>selectSmartCrop</code>, <code>smartCropImageAsync</code>, <code>SmartCropInput</code>, <code>SmartCropSelection</code>, <code>trimImageAsync</code>, <code>TrimInput</code></p>
-  </article><article class="item" data-search="src/recognition.ts attachOcrObservations ContourRegion createVisualGraph detectContourRegionsAsync NormalizedRgbaImage normalizeImageRgbaAsync OcrTextObservation RecognitionDiagnostic RecoverRegionOcrInput recoverRegionOcrObservationsAsync RecoverRegionOcrResult RegionOcr VisualArrangement VisualGraph VisualGraphNode">
+  </article><article class="item" data-search="src/recognition.ts attachOcrObservations ContourRegion createVisualGraph detectContourRegionsAsync NormalizedEncodedRgbaImage NormalizedRgbaImage normalizeImageRgbaAsync OcrTextObservation RecognitionDiagnostic RecoverRegionOcrInput recoverRegionOcrObservationsAsync RecoverRegionOcrResult RegionOcr VisualArrangement VisualGraph VisualGraphNode">
     <h3>src/recognition.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>attachOcrObservations</code>, <code>ContourRegion</code>, <code>createVisualGraph</code>, <code>detectContourRegionsAsync</code>, <code>NormalizedRgbaImage</code>, <code>normalizeImageRgbaAsync</code>, <code>OcrTextObservation</code>, <code>RecognitionDiagnostic</code>, <code>RecoverRegionOcrInput</code>, <code>recoverRegionOcrObservationsAsync</code>, <code>RecoverRegionOcrResult</code>, <code>RegionOcr</code>, <code>VisualArrangement</code>, <code>VisualGraph</code>, <code>VisualGraphNode</code></p>
+    <p><strong>Exports:</strong> <code>attachOcrObservations</code>, <code>ContourRegion</code>, <code>createVisualGraph</code>, <code>detectContourRegionsAsync</code>, <code>NormalizedEncodedRgbaImage</code>, <code>NormalizedRgbaImage</code>, <code>normalizeImageRgbaAsync</code>, <code>OcrTextObservation</code>, <code>RecognitionDiagnostic</code>, <code>RecoverRegionOcrInput</code>, <code>recoverRegionOcrObservationsAsync</code>, <code>RecoverRegionOcrResult</code>, <code>RegionOcr</code>, <code>VisualArrangement</code>, <code>VisualGraph</code>, <code>VisualGraphNode</code></p>
   </article><article class="item" data-search="src/segmentation.ts SegmentedObject segmentImageAsync SegmentImageInput SegmentImageResult">
     <h3>src/segmentation.ts</h3>
     <p class="muted">Referenced module</p>
@@ -654,21 +664,21 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/processing.ts</code></p>
     <p><strong>Exports:</strong> <code>DetectedObject</code>, <code>DetectObjectsInput</code>, <code>DetectObjectsResult</code></p>
-  </article><article class="item" data-search="src/types/ocr.ts src/types/processing.ts OcrLine OcrResult OcrWord RecognizeTextInput">
+  </article><article class="item" data-search="src/types/ocr.ts src/types/processing.ts OcrLine OcrMode OcrResult OcrWord RecognizeTextInput">
     <h3>src/types/ocr.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/processing.ts</code></p>
-    <p><strong>Exports:</strong> <code>OcrLine</code>, <code>OcrResult</code>, <code>OcrWord</code>, <code>RecognizeTextInput</code></p>
+    <p><strong>Exports:</strong> <code>OcrLine</code>, <code>OcrMode</code>, <code>OcrResult</code>, <code>OcrWord</code>, <code>RecognizeTextInput</code></p>
   </article><article class="item" data-search="src/types/processing.ts ContentAwareCropExclude ContentAwareCropFocus ContentAwareCropInput ContentAwareCropResult ConvertInput CropInput ImageFit ImageInfo ImageRectangle OptimizeInput ResizeInput SmartCropInput SmartCropSelection TrimInput">
     <h3>src/types/processing.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>ContentAwareCropExclude</code>, <code>ContentAwareCropFocus</code>, <code>ContentAwareCropInput</code>, <code>ContentAwareCropResult</code>, <code>ConvertInput</code>, <code>CropInput</code>, <code>ImageFit</code>, <code>ImageInfo</code>, <code>ImageRectangle</code>, <code>OptimizeInput</code>, <code>ResizeInput</code>, <code>SmartCropInput</code>, <code>SmartCropSelection</code>, <code>TrimInput</code></p>
-  </article><article class="item" data-search="src/types/recognition.ts src/types/processing.ts ContourRegion NormalizedRgbaImage OcrTextObservation RecognitionDiagnostic RecoverRegionOcrInput RecoverRegionOcrResult RegionOcr VisualArrangement VisualGraph VisualGraphNode">
+  </article><article class="item" data-search="src/types/recognition.ts src/types/processing.ts ContourRegion NormalizedEncodedRgbaImage NormalizedRgbaImage OcrTextObservation RecognitionDiagnostic RecoverRegionOcrInput RecoverRegionOcrResult RegionOcr VisualArrangement VisualGraph VisualGraphNode">
     <h3>src/types/recognition.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/processing.ts</code></p>
-    <p><strong>Exports:</strong> <code>ContourRegion</code>, <code>NormalizedRgbaImage</code>, <code>OcrTextObservation</code>, <code>RecognitionDiagnostic</code>, <code>RecoverRegionOcrInput</code>, <code>RecoverRegionOcrResult</code>, <code>RegionOcr</code>, <code>VisualArrangement</code>, <code>VisualGraph</code>, <code>VisualGraphNode</code></p>
+    <p><strong>Exports:</strong> <code>ContourRegion</code>, <code>NormalizedEncodedRgbaImage</code>, <code>NormalizedRgbaImage</code>, <code>OcrTextObservation</code>, <code>RecognitionDiagnostic</code>, <code>RecoverRegionOcrInput</code>, <code>RecoverRegionOcrResult</code>, <code>RegionOcr</code>, <code>VisualArrangement</code>, <code>VisualGraph</code>, <code>VisualGraphNode</code></p>
   </article><article class="item" data-search="src/types/segmentation.ts src/types/processing.ts SegmentedObject SegmentImageInput SegmentImageResult">
     <h3>src/types/segmentation.ts</h3>
     <p class="muted">Referenced module</p>
@@ -957,17 +967,18 @@ than cutting the subject when reliable automatic selection is not possible.</p>
             </section>
             <section>
               <h3>src/features/recognition/application/normalizeImageRgbaAsync.ts</h3>
-              <article class="item" id="symbol-normalizeimagergbaasync" data-search="normalizeImageRgbaAsync  function src/features/recognition/application/normalizeImageRgbaAsync.ts Decode an image into orientation-corrected, alpha-inclusive RGBA pixels. NormalizedRgbaImage (input: string | Uint8Array&lt;ArrayBufferLike&gt;) =&gt; Promise&lt;NormalizedRgbaImage&gt;">
+              <article class="item" id="symbol-normalizeimagergbaasync" data-search="normalizeImageRgbaAsync  function src/features/recognition/application/normalizeImageRgbaAsync.ts Decode an image into orientation-corrected, alpha-inclusive RGBA pixels and return lossless PNG&#10;bytes of the same corrected image, so OCR on the bytes and graph coordinates share one system. NormalizedEncodedRgbaImage (input: string | Uint8Array&lt;ArrayBufferLike&gt;) =&gt; Promise&lt;NormalizedEncodedRgbaImage&gt;">
     <h4>normalizeImageRgbaAsync</h4>
     
-    <p class="muted">function • <code>src/features/recognition/application/normalizeImageRgbaAsync.ts:5:1</code></p>
-    <p>Decode an image into orientation-corrected, alpha-inclusive RGBA pixels.</p>
+    <p class="muted">function • <code>src/features/recognition/application/normalizeImageRgbaAsync.ts:8:1</code></p>
+    <p>Decode an image into orientation-corrected, alpha-inclusive RGBA pixels and return lossless PNG
+bytes of the same corrected image, so OCR on the bytes and graph coordinates share one system.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">NormalizedRgbaImage</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">NormalizedEncodedRgbaImage</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(input: string | Uint8Array&lt;ArrayBufferLike&gt;) =&gt; Promise&lt;NormalizedRgbaImage&gt;</pre>
+        <pre>(input: string | Uint8Array&lt;ArrayBufferLike&gt;) =&gt; Promise&lt;NormalizedEncodedRgbaImage&gt;</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
@@ -979,7 +990,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
                       </tr>
                 </tbody>
               </table>
-        <p><strong>Returns:</strong> <code>Promise&lt;NormalizedRgbaImage&gt;</code></p>
+        <p><strong>Returns:</strong> <code>Promise&lt;NormalizedEncodedRgbaImage&gt;</code></p>
       </div>
     
   </article>
@@ -1597,7 +1608,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
               <article class="item" id="symbol-contourregion" data-search="ContourRegion  type src/types/recognition.ts  ImageRectangle">
     <h4>ContourRegion</h4>
     
-    <p class="muted">type • <code>src/types/recognition.ts:9:1</code></p>
+    <p class="muted">type • <code>src/types/recognition.ts:14:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1610,6 +1621,45 @@ than cutting the subject when reliable automatic selection is not possible.</p>
             <td><code>bounds</code></td>
             <td>property</td>
             <td><code>ImageRectangle</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-normalizedencodedrgbaimage" data-search="NormalizedEncodedRgbaImage  type src/types/recognition.ts ">
+    <h4>NormalizedEncodedRgbaImage</h4>
+    
+    <p class="muted">type • <code>src/types/recognition.ts:10:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>data</code></td>
+            <td>property</td>
+            <td><code>Uint8Array&lt;ArrayBufferLike&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>encoded</code></td>
+            <td>property</td>
+            <td><code>Uint8Array&lt;ArrayBufferLike&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>height</code></td>
+            <td>property</td>
+            <td><code>number</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>width</code></td>
+            <td>property</td>
+            <td><code>number</code></td>
             <td>yes</td>
             <td></td>
           </tr>
@@ -1651,7 +1701,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   </article><article class="item" id="symbol-ocrtextobservation" data-search="OcrTextObservation  type src/types/recognition.ts  ImageRectangle">
     <h4>OcrTextObservation</h4>
     
-    <p class="muted">type • <code>src/types/recognition.ts:30:1</code></p>
+    <p class="muted">type • <code>src/types/recognition.ts:35:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1684,7 +1734,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   </article><article class="item" id="symbol-recognitiondiagnostic" data-search="RecognitionDiagnostic  type src/types/recognition.ts ">
     <h4>RecognitionDiagnostic</h4>
     
-    <p class="muted">type • <code>src/types/recognition.ts:46:1</code></p>
+    <p class="muted">type • <code>src/types/recognition.ts:51:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1717,7 +1767,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   </article><article class="item" id="symbol-recoverregionocrinput" data-search="RecoverRegionOcrInput  type src/types/recognition.ts  RegionOcr VisualGraph">
     <h4>RecoverRegionOcrInput</h4>
     
-    <p class="muted">type • <code>src/types/recognition.ts:40:1</code></p>
+    <p class="muted">type • <code>src/types/recognition.ts:45:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1750,7 +1800,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   </article><article class="item" id="symbol-recoverregionocrresult" data-search="RecoverRegionOcrResult  type src/types/recognition.ts  OcrTextObservation RecognitionDiagnostic">
     <h4>RecoverRegionOcrResult</h4>
     
-    <p class="muted">type • <code>src/types/recognition.ts:52:1</code></p>
+    <p class="muted">type • <code>src/types/recognition.ts:57:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1777,7 +1827,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   </article><article class="item" id="symbol-regionocr" data-search="RegionOcr  type src/types/recognition.ts  OcrTextObservation">
     <h4>RegionOcr</h4>
     
-    <p class="muted">type • <code>src/types/recognition.ts:36:1</code></p>
+    <p class="muted">type • <code>src/types/recognition.ts:41:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1798,7 +1848,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   </article><article class="item" id="symbol-visualarrangement" data-search="VisualArrangement  unknown src/types/recognition.ts ">
     <h4>VisualArrangement</h4>
     
-    <p class="muted">unknown • <code>src/types/recognition.ts:13:1</code></p>
+    <p class="muted">unknown • <code>src/types/recognition.ts:18:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1808,7 +1858,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   </article><article class="item" id="symbol-visualgraph" data-search="VisualGraph  type src/types/recognition.ts  VisualGraphNode">
     <h4>VisualGraph</h4>
     
-    <p class="muted">type • <code>src/types/recognition.ts:24:1</code></p>
+    <p class="muted">type • <code>src/types/recognition.ts:29:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1841,7 +1891,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   </article><article class="item" id="symbol-visualgraphnode" data-search="VisualGraphNode  type src/types/recognition.ts  ImageRectangle VisualArrangement">
     <h4>VisualGraphNode</h4>
     
-    <p class="muted">type • <code>src/types/recognition.ts:15:1</code></p>
+    <p class="muted">type • <code>src/types/recognition.ts:20:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2047,6 +2097,9 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   module_src_features_recognition_application_detectContourRegionsAsync_ts --&gt; module_src_features_recognition_domain_consolidateContourRegions_ts
   module_src_features_recognition_application_detectContourRegionsAsync_ts --&gt; module_src_features_recognition_utils_rectanglesNearlyEqual_ts
   module_src_features_recognition_application_detectContourRegionsAsync_ts --&gt; module_src_types_recognition_ts
+  module_src_features_recognition_application_normalizeImageRgbaAsync_test_ts[&quot;src/features/recognition/application/normalizeImageRgbaAsync.test.ts&quot;]
+  package__ankhorage_image -.-&gt; module_src_features_recognition_application_normalizeImageRgbaAsync_test_ts
+  module_src_features_recognition_application_normalizeImageRgbaAsync_test_ts --&gt; module_src_recognition_ts
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts[&quot;src/features/recognition/application/normalizeImageRgbaAsync.ts&quot;]
   package__ankhorage_image -.-&gt; module_src_features_recognition_application_normalizeImageRgbaAsync_ts
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts --&gt; module_src_types_recognition_ts
@@ -2282,6 +2335,9 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   module_src_features_recognition_application_detectContourRegionsAsync_ts --&gt; module_src_features_recognition_domain_consolidateContourRegions_ts
   module_src_features_recognition_application_detectContourRegionsAsync_ts --&gt; module_src_features_recognition_utils_rectanglesNearlyEqual_ts
   module_src_features_recognition_application_detectContourRegionsAsync_ts --&gt; module_src_types_recognition_ts
+  module_src_features_recognition_application_normalizeImageRgbaAsync_test_ts[&quot;src/features/recognition/application/normalizeImageRgbaAsync.test.ts&quot;]
+  package__ankhorage_image -.-&gt; module_src_features_recognition_application_normalizeImageRgbaAsync_test_ts
+  module_src_features_recognition_application_normalizeImageRgbaAsync_test_ts --&gt; module_src_recognition_ts
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts[&quot;src/features/recognition/application/normalizeImageRgbaAsync.ts&quot;]
   package__ankhorage_image -.-&gt; module_src_features_recognition_application_normalizeImageRgbaAsync_ts
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts --&gt; module_src_types_recognition_ts
@@ -2410,6 +2466,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   module_src_features_processing_domain_selectSmartCrop_ts[&quot;src/features/processing/domain/selectSmartCrop.ts&quot;]
   module_src_features_recognition_application_detectContourRegionsAsync_test_ts[&quot;src/features/recognition/application/detectContourRegionsAsync.test.ts&quot;]
   module_src_features_recognition_application_detectContourRegionsAsync_ts[&quot;src/features/recognition/application/detectContourRegionsAsync.ts&quot;]
+  module_src_features_recognition_application_normalizeImageRgbaAsync_test_ts[&quot;src/features/recognition/application/normalizeImageRgbaAsync.test.ts&quot;]
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts[&quot;src/features/recognition/application/normalizeImageRgbaAsync.ts&quot;]
   module_src_features_recognition_application_recoverRegionOcrObservationsAsync_test_ts[&quot;src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts&quot;]
   module_src_features_recognition_application_recoverRegionOcrObservationsAsync_ts[&quot;src/features/recognition/application/recoverRegionOcrObservationsAsync.ts&quot;]
@@ -2508,6 +2565,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   module_src_features_recognition_application_detectContourRegionsAsync_ts --&gt; module_src_features_recognition_domain_consolidateContourRegions_ts
   module_src_features_recognition_application_detectContourRegionsAsync_ts --&gt; module_src_features_recognition_utils_rectanglesNearlyEqual_ts
   module_src_features_recognition_application_detectContourRegionsAsync_ts --&gt; module_src_types_recognition_ts
+  module_src_features_recognition_application_normalizeImageRgbaAsync_test_ts --&gt; module_src_recognition_ts
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts --&gt; module_src_types_recognition_ts
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts --&gt; module_src_utils_loadSharpAsync_ts
   module_src_features_recognition_application_recoverRegionOcrObservationsAsync_test_ts --&gt; module_src_recognition_ts
@@ -2579,6 +2637,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   module_src_features_processing_domain_selectSmartCrop_ts[&quot;src/features/processing/domain/selectSmartCrop.ts&quot;]
   module_src_features_recognition_application_detectContourRegionsAsync_test_ts[&quot;src/features/recognition/application/detectContourRegionsAsync.test.ts&quot;]
   module_src_features_recognition_application_detectContourRegionsAsync_ts[&quot;src/features/recognition/application/detectContourRegionsAsync.ts&quot;]
+  module_src_features_recognition_application_normalizeImageRgbaAsync_test_ts[&quot;src/features/recognition/application/normalizeImageRgbaAsync.test.ts&quot;]
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts[&quot;src/features/recognition/application/normalizeImageRgbaAsync.ts&quot;]
   module_src_features_recognition_application_recoverRegionOcrObservationsAsync_test_ts[&quot;src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts&quot;]
   module_src_features_recognition_application_recoverRegionOcrObservationsAsync_ts[&quot;src/features/recognition/application/recoverRegionOcrObservationsAsync.ts&quot;]
@@ -2677,6 +2736,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   module_src_features_recognition_application_detectContourRegionsAsync_ts --&gt; module_src_features_recognition_domain_consolidateContourRegions_ts
   module_src_features_recognition_application_detectContourRegionsAsync_ts --&gt; module_src_features_recognition_utils_rectanglesNearlyEqual_ts
   module_src_features_recognition_application_detectContourRegionsAsync_ts --&gt; module_src_types_recognition_ts
+  module_src_features_recognition_application_normalizeImageRgbaAsync_test_ts --&gt; module_src_recognition_ts
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts --&gt; module_src_types_recognition_ts
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts --&gt; module_src_utils_loadSharpAsync_ts
   module_src_features_recognition_application_recoverRegionOcrObservationsAsync_test_ts --&gt; module_src_recognition_ts
@@ -2750,6 +2810,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   module_src_features_processing_domain_selectSmartCrop_ts[&quot;src/features/processing/domain/selectSmartCrop.ts&quot;]
   module_src_features_recognition_application_detectContourRegionsAsync_test_ts[&quot;src/features/recognition/application/detectContourRegionsAsync.test.ts&quot;]
   module_src_features_recognition_application_detectContourRegionsAsync_ts[&quot;src/features/recognition/application/detectContourRegionsAsync.ts&quot;]
+  module_src_features_recognition_application_normalizeImageRgbaAsync_test_ts[&quot;src/features/recognition/application/normalizeImageRgbaAsync.test.ts&quot;]
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts[&quot;src/features/recognition/application/normalizeImageRgbaAsync.ts&quot;]
   module_src_features_recognition_application_recoverRegionOcrObservationsAsync_test_ts[&quot;src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts&quot;]
   module_src_features_recognition_application_recoverRegionOcrObservationsAsync_ts[&quot;src/features/recognition/application/recoverRegionOcrObservationsAsync.ts&quot;]
@@ -2821,11 +2882,13 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   module_src_types_processing_ts --&gt; export_ImageInfo
   export_ImageRectangle[&quot;ImageRectangle&quot;]
   module_src_types_processing_ts --&gt; export_ImageRectangle
+  export_NormalizedEncodedRgbaImage[&quot;NormalizedEncodedRgbaImage&quot;]
+  module_src_types_recognition_ts --&gt; export_NormalizedEncodedRgbaImage
   export_NormalizedRgbaImage[&quot;NormalizedRgbaImage&quot;]
   module_src_types_recognition_ts --&gt; export_NormalizedRgbaImage
   export_normalizeImageRgbaAsync[&quot;normalizeImageRgbaAsync&quot;]
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts --&gt; export_normalizeImageRgbaAsync
-  export_normalizeImageRgbaAsync -.-&gt; export_NormalizedRgbaImage
+  export_normalizeImageRgbaAsync -.-&gt; export_NormalizedEncodedRgbaImage
   export_OcrTextObservation[&quot;OcrTextObservation&quot;]
   module_src_types_recognition_ts --&gt; export_OcrTextObservation
   export_OcrTextObservation -.-&gt; export_ImageRectangle
@@ -2924,6 +2987,7 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   module_src_features_processing_domain_selectSmartCrop_ts[&quot;src/features/processing/domain/selectSmartCrop.ts&quot;]
   module_src_features_recognition_application_detectContourRegionsAsync_test_ts[&quot;src/features/recognition/application/detectContourRegionsAsync.test.ts&quot;]
   module_src_features_recognition_application_detectContourRegionsAsync_ts[&quot;src/features/recognition/application/detectContourRegionsAsync.ts&quot;]
+  module_src_features_recognition_application_normalizeImageRgbaAsync_test_ts[&quot;src/features/recognition/application/normalizeImageRgbaAsync.test.ts&quot;]
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts[&quot;src/features/recognition/application/normalizeImageRgbaAsync.ts&quot;]
   module_src_features_recognition_application_recoverRegionOcrObservationsAsync_test_ts[&quot;src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts&quot;]
   module_src_features_recognition_application_recoverRegionOcrObservationsAsync_ts[&quot;src/features/recognition/application/recoverRegionOcrObservationsAsync.ts&quot;]
@@ -2995,11 +3059,13 @@ than cutting the subject when reliable automatic selection is not possible.</p>
   module_src_types_processing_ts --&gt; export_ImageInfo
   export_ImageRectangle[&quot;ImageRectangle&quot;]
   module_src_types_processing_ts --&gt; export_ImageRectangle
+  export_NormalizedEncodedRgbaImage[&quot;NormalizedEncodedRgbaImage&quot;]
+  module_src_types_recognition_ts --&gt; export_NormalizedEncodedRgbaImage
   export_NormalizedRgbaImage[&quot;NormalizedRgbaImage&quot;]
   module_src_types_recognition_ts --&gt; export_NormalizedRgbaImage
   export_normalizeImageRgbaAsync[&quot;normalizeImageRgbaAsync&quot;]
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts --&gt; export_normalizeImageRgbaAsync
-  export_normalizeImageRgbaAsync -.-&gt; export_NormalizedRgbaImage
+  export_normalizeImageRgbaAsync -.-&gt; export_NormalizedEncodedRgbaImage
   export_OcrTextObservation[&quot;OcrTextObservation&quot;]
   module_src_types_recognition_ts --&gt; export_OcrTextObservation
   export_OcrTextObservation -.-&gt; export_ImageRectangle
@@ -3474,14 +3540,19 @@ Bounding boxes are returned in the original image&#39;s pixel coordinates.</p>
   </section><section id="view-src-features-ocr-application-recognizetextasync-ts" class="view" data-view="src/features/ocr/application/recognizeTextAsync.ts" hidden>
     <section class="panel">
       <h2>src/features/ocr/application/recognizeTextAsync.ts</h2>
-      <article class="item" data-search="recognizeTextAsync src/features/ocr/application/recognizeTextAsync.ts Run Tesseract OCR on an image file and return the recognized text with per-word bounding boxes&#10;and confidence scores. Explicitly requests structured block output so line and word boxes are populated. The worker is created and terminated per call to release resources correctly.">
+      <article class="item" data-search="recognizeTextAsync src/features/ocr/application/recognizeTextAsync.ts Run Tesseract OCR on an image file or in-memory encoded image bytes and return the recognized text with per-word bounding boxes&#10;and confidence scores. An explicit `langPath` loads trained data from that local directory instead of the default source, and `mode`&#10;selects whole-image (`auto`, the default) or single-line page segmentation. Explicitly requests structured block output so line and word boxes are populated. The worker is created and terminated per call to release resources correctly.">
     <h3>recognizeTextAsync</h3>
-    <p class="muted"><code>src/features/ocr/application/recognizeTextAsync.ts:9:1</code></p>
-    <p>Run Tesseract OCR on an image file and return the recognized text with per-word bounding boxes
-and confidence scores. Explicitly requests structured block output so line and word boxes are populated. The worker is created and terminated per call to release resources correctly.</p>
+    <p class="muted"><code>src/features/ocr/application/recognizeTextAsync.ts:10:1</code></p>
+    <p>Run Tesseract OCR on an image file or in-memory encoded image bytes and return the recognized text with per-word bounding boxes
+and confidence scores. An explicit `langPath` loads trained data from that local directory instead of the default source, and `mode`
+selects whole-image (`auto`, the default) or single-line page segmentation. Explicitly requests structured block output so line and word boxes are populated. The worker is created and terminated per call to release resources correctly.</p>
+</article><article class="item" data-search="createWorkerAsync src/features/ocr/application/recognizeTextAsync.ts Create a Tesseract worker, loading trained data from an explicit local directory when requested.">
+    <h3>createWorkerAsync</h3>
+    <p class="muted"><code>src/features/ocr/application/recognizeTextAsync.ts:43:1</code></p>
+    <p>Create a Tesseract worker, loading trained data from an explicit local directory when requested.</p>
 </article><article class="item" data-search="toOcrWord src/features/ocr/application/recognizeTextAsync.ts Convert Tesseract&#39;s word geometry into the package&#39;s public OCR word value.">
     <h3>toOcrWord</h3>
-    <p class="muted"><code>src/features/ocr/application/recognizeTextAsync.ts:40:1</code></p>
+    <p class="muted"><code>src/features/ocr/application/recognizeTextAsync.ts:53:1</code></p>
     <p>Convert Tesseract&#39;s word geometry into the package&#39;s public OCR word value.</p>
 </article>
     </section>
@@ -3694,13 +3765,23 @@ such as the golden ratio. Returns null when no valid dimensions fit within the i
     <p>Convert OpenCV contours to de-duplicated regions while discarding visual noise.</p>
 </article>
     </section>
+  </section><section id="view-src-features-recognition-application-normalizeimagergbaasync-test-ts" class="view" data-view="src/features/recognition/application/normalizeImageRgbaAsync.test.ts" hidden>
+    <section class="panel">
+      <h2>src/features/recognition/application/normalizeImageRgbaAsync.test.ts</h2>
+      <article class="item" data-search="createRotatedFixtureAsync src/features/recognition/application/normalizeImageRgbaAsync.test.ts Encode a 3x2 PNG whose EXIF orientation 6 requires a clockwise quarter turn.">
+    <h3>createRotatedFixtureAsync</h3>
+    <p class="muted"><code>src/features/recognition/application/normalizeImageRgbaAsync.test.ts:8:1</code></p>
+    <p>Encode a 3x2 PNG whose EXIF orientation 6 requires a clockwise quarter turn.</p>
+</article>
+    </section>
   </section><section id="view-src-features-recognition-application-normalizeimagergbaasync-ts" class="view" data-view="src/features/recognition/application/normalizeImageRgbaAsync.ts" hidden>
     <section class="panel">
       <h2>src/features/recognition/application/normalizeImageRgbaAsync.ts</h2>
-      <article class="item" data-search="normalizeImageRgbaAsync src/features/recognition/application/normalizeImageRgbaAsync.ts Decode an image into orientation-corrected, alpha-inclusive RGBA pixels.">
+      <article class="item" data-search="normalizeImageRgbaAsync src/features/recognition/application/normalizeImageRgbaAsync.ts Decode an image into orientation-corrected, alpha-inclusive RGBA pixels and return lossless PNG&#10;bytes of the same corrected image, so OCR on the bytes and graph coordinates share one system.">
     <h3>normalizeImageRgbaAsync</h3>
-    <p class="muted"><code>src/features/recognition/application/normalizeImageRgbaAsync.ts:5:1</code></p>
-    <p>Decode an image into orientation-corrected, alpha-inclusive RGBA pixels.</p>
+    <p class="muted"><code>src/features/recognition/application/normalizeImageRgbaAsync.ts:8:1</code></p>
+    <p>Decode an image into orientation-corrected, alpha-inclusive RGBA pixels and return lossless PNG
+bytes of the same corrected image, so OCR on the bytes and graph coordinates share one system.</p>
 </article>
     </section>
   </section><section id="view-src-features-recognition-application-recoverregionocrobservationsasync-test-ts" class="view" data-view="src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts" hidden>

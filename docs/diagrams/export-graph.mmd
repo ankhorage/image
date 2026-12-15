@@ -35,6 +35,7 @@ graph LR
   module_src_features_processing_domain_selectSmartCrop_ts["src/features/processing/domain/selectSmartCrop.ts"]
   module_src_features_recognition_application_detectContourRegionsAsync_test_ts["src/features/recognition/application/detectContourRegionsAsync.test.ts"]
   module_src_features_recognition_application_detectContourRegionsAsync_ts["src/features/recognition/application/detectContourRegionsAsync.ts"]
+  module_src_features_recognition_application_normalizeImageRgbaAsync_test_ts["src/features/recognition/application/normalizeImageRgbaAsync.test.ts"]
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts["src/features/recognition/application/normalizeImageRgbaAsync.ts"]
   module_src_features_recognition_application_recoverRegionOcrObservationsAsync_test_ts["src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts"]
   module_src_features_recognition_application_recoverRegionOcrObservationsAsync_ts["src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"]
@@ -106,11 +107,13 @@ graph LR
   module_src_types_processing_ts --> export_ImageInfo
   export_ImageRectangle["ImageRectangle"]
   module_src_types_processing_ts --> export_ImageRectangle
+  export_NormalizedEncodedRgbaImage["NormalizedEncodedRgbaImage"]
+  module_src_types_recognition_ts --> export_NormalizedEncodedRgbaImage
   export_NormalizedRgbaImage["NormalizedRgbaImage"]
   module_src_types_recognition_ts --> export_NormalizedRgbaImage
   export_normalizeImageRgbaAsync["normalizeImageRgbaAsync"]
   module_src_features_recognition_application_normalizeImageRgbaAsync_ts --> export_normalizeImageRgbaAsync
-  export_normalizeImageRgbaAsync -.-> export_NormalizedRgbaImage
+  export_normalizeImageRgbaAsync -.-> export_NormalizedEncodedRgbaImage
   export_OcrTextObservation["OcrTextObservation"]
   module_src_types_recognition_ts --> export_OcrTextObservation
   export_OcrTextObservation -.-> export_ImageRectangle

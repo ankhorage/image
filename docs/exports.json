@@ -231,7 +231,7 @@
     "modulePath": "src/types/recognition.ts",
     "sourceLocation": {
       "filePath": "src/types/recognition.ts",
-      "line": 9,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -725,6 +725,57 @@
     "structuredRows": []
   },
   {
+    "name": "NormalizedEncodedRgbaImage",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognition.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "data",
+        "kind": "property",
+        "type": "Uint8Array<ArrayBufferLike>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "encoded",
+        "kind": "property",
+        "type": "Uint8Array<ArrayBufferLike>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "height",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "width",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "NormalizedRgbaImage",
     "title": null,
     "description": null,
@@ -771,7 +822,7 @@
   {
     "name": "normalizeImageRgbaAsync",
     "title": null,
-    "description": "Decode an image into orientation-corrected, alpha-inclusive RGBA pixels.",
+    "description": "Decode an image into orientation-corrected, alpha-inclusive RGBA pixels and return lossless PNG\nbytes of the same corrected image, so OCR on the bytes and graph coordinates share one system.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -779,18 +830,18 @@
     "modulePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
-      "line": 5,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
-      "NormalizedRgbaImage"
+      "NormalizedEncodedRgbaImage"
     ],
     "signatures": [
       {
-        "label": "(input: string | Uint8Array<ArrayBufferLike>) => Promise<NormalizedRgbaImage>",
+        "label": "(input: string | Uint8Array<ArrayBufferLike>) => Promise<NormalizedEncodedRgbaImage>",
         "parameters": [
           {
             "name": "input",
@@ -799,7 +850,7 @@
             "description": null
           }
         ],
-        "returnType": "Promise<NormalizedRgbaImage>",
+        "returnType": "Promise<NormalizedEncodedRgbaImage>",
         "returnDescription": null
       }
     ],
@@ -817,7 +868,7 @@
     "modulePath": "src/types/recognition.ts",
     "sourceLocation": {
       "filePath": "src/types/recognition.ts",
-      "line": 30,
+      "line": 35,
       "column": 1
     },
     "exportPaths": [
@@ -952,7 +1003,7 @@
     "modulePath": "src/types/recognition.ts",
     "sourceLocation": {
       "filePath": "src/types/recognition.ts",
-      "line": 46,
+      "line": 51,
       "column": 1
     },
     "exportPaths": [
@@ -996,7 +1047,7 @@
     "modulePath": "src/types/recognition.ts",
     "sourceLocation": {
       "filePath": "src/types/recognition.ts",
-      "line": 40,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -1082,7 +1133,7 @@
     "modulePath": "src/types/recognition.ts",
     "sourceLocation": {
       "filePath": "src/types/recognition.ts",
-      "line": 52,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
@@ -1122,7 +1173,7 @@
     "modulePath": "src/types/recognition.ts",
     "sourceLocation": {
       "filePath": "src/types/recognition.ts",
-      "line": 36,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -1501,7 +1552,7 @@
     "modulePath": "src/types/recognition.ts",
     "sourceLocation": {
       "filePath": "src/types/recognition.ts",
-      "line": 13,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -1523,7 +1574,7 @@
     "modulePath": "src/types/recognition.ts",
     "sourceLocation": {
       "filePath": "src/types/recognition.ts",
-      "line": 24,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -1569,7 +1620,7 @@
     "modulePath": "src/types/recognition.ts",
     "sourceLocation": {
       "filePath": "src/types/recognition.ts",
-      "line": 15,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [

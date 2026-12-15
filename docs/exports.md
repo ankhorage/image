@@ -65,7 +65,7 @@ Source: `src/types/processing.ts:97:1`
 
 Kind: `type`
 Module: `src/types/recognition.ts`
-Source: `src/types/recognition.ts:9:1`
+Source: `src/types/recognition.ts:14:1`
 
 ### Members
 
@@ -217,6 +217,21 @@ Source: `src/types/processing.ts:1:1`
 | x | property | `number` | yes |  |
 | y | property | `number` | yes |  |
 
+## NormalizedEncodedRgbaImage
+
+Kind: `type`
+Module: `src/types/recognition.ts`
+Source: `src/types/recognition.ts:10:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| data | property | `Uint8Array<ArrayBufferLike>` | yes |  |
+| encoded | property | `Uint8Array<ArrayBufferLike>` | yes |  |
+| height | property | `number` | yes |  |
+| width | property | `number` | yes |  |
+
 ## NormalizedRgbaImage
 
 Kind: `type`
@@ -235,21 +250,22 @@ Source: `src/types/recognition.ts:3:1`
 
 Kind: `function`
 Module: `src/features/recognition/application/normalizeImageRgbaAsync.ts`
-Source: `src/features/recognition/application/normalizeImageRgbaAsync.ts:5:1`
+Source: `src/features/recognition/application/normalizeImageRgbaAsync.ts:8:1`
 
-Decode an image into orientation-corrected, alpha-inclusive RGBA pixels.
+Decode an image into orientation-corrected, alpha-inclusive RGBA pixels and return lossless PNG
+bytes of the same corrected image, so OCR on the bytes and graph coordinates share one system.
 
 ### Signatures
 
-- `(input: string | Uint8Array<ArrayBufferLike>) => Promise<NormalizedRgbaImage>`
+- `(input: string | Uint8Array<ArrayBufferLike>) => Promise<NormalizedEncodedRgbaImage>`
   - input: `string | Uint8Array<ArrayBufferLike>`
-  - returns: `Promise<NormalizedRgbaImage>`
+  - returns: `Promise<NormalizedEncodedRgbaImage>`
 
 ## OcrTextObservation
 
 Kind: `type`
 Module: `src/types/recognition.ts`
-Source: `src/types/recognition.ts:30:1`
+Source: `src/types/recognition.ts:35:1`
 
 ### Members
 
@@ -292,7 +308,7 @@ Source: `src/types/processing.ts:73:1`
 
 Kind: `type`
 Module: `src/types/recognition.ts`
-Source: `src/types/recognition.ts:46:1`
+Source: `src/types/recognition.ts:51:1`
 
 ### Members
 
@@ -306,7 +322,7 @@ Source: `src/types/recognition.ts:46:1`
 
 Kind: `type`
 Module: `src/types/recognition.ts`
-Source: `src/types/recognition.ts:40:1`
+Source: `src/types/recognition.ts:45:1`
 
 ### Members
 
@@ -334,7 +350,7 @@ Recover text from meaningful textless regions with deterministic local OCR crops
 
 Kind: `type`
 Module: `src/types/recognition.ts`
-Source: `src/types/recognition.ts:52:1`
+Source: `src/types/recognition.ts:57:1`
 
 ### Members
 
@@ -347,7 +363,7 @@ Source: `src/types/recognition.ts:52:1`
 
 Kind: `type`
 Module: `src/types/recognition.ts`
-Source: `src/types/recognition.ts:36:1`
+Source: `src/types/recognition.ts:41:1`
 
 ### Members
 
@@ -478,13 +494,13 @@ Source: `src/types/processing.ts:80:1`
 
 Kind: `unknown`
 Module: `src/types/recognition.ts`
-Source: `src/types/recognition.ts:13:1`
+Source: `src/types/recognition.ts:18:1`
 
 ## VisualGraph
 
 Kind: `type`
 Module: `src/types/recognition.ts`
-Source: `src/types/recognition.ts:24:1`
+Source: `src/types/recognition.ts:29:1`
 
 ### Members
 
@@ -498,7 +514,7 @@ Source: `src/types/recognition.ts:24:1`
 
 Kind: `type`
 Module: `src/types/recognition.ts`
-Source: `src/types/recognition.ts:15:1`
+Source: `src/types/recognition.ts:20:1`
 
 ### Members
 
