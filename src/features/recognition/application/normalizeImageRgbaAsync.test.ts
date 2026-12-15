@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import sharp from 'sharp';
 
 import { normalizeImageRgbaAsync } from '../../../recognition.js';
