@@ -1,6 +1,7 @@
 import type { CV } from '@techstark/opencv-js';
 
 import type { ContourRegion, NormalizedRgbaImage } from '../../../types/recognition.js';
+import { consolidateContourRegions } from '../domain/consolidateContourRegions.js';
 import { rectanglesNearlyEqual } from '../utils/rectanglesNearlyEqual.js';
 
 const MAX_REGION_AREA_RATIO = 0.96;
@@ -35,7 +36,11 @@ export async function detectContourRegionsAsync(
       readCvConstant(cv.RETR_LIST, 'RETR_LIST'),
       readCvConstant(cv.CHAIN_APPROX_SIMPLE, 'CHAIN_APPROX_SIMPLE'),
     );
-    return collectContourRegions(cv, contours, pixels.width, pixels.height);
+    return consolidateContourRegions(
+      collectContourRegions(cv, contours, pixels.width, pixels.height),
+      pixels.width,
+      pixels.height,
+    );
   } finally {
     hierarchy.delete();
     contours.delete();

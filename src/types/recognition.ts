@@ -32,3 +32,24 @@ export interface OcrTextObservation {
   readonly bounds?: ImageRectangle;
   readonly confidence?: number;
 }
+
+export interface RegionOcr {
+  readonly recognizeAsync: (image: Uint8Array) => Promise<readonly OcrTextObservation[]>;
+}
+
+export interface RecoverRegionOcrInput {
+  readonly graph: VisualGraph;
+  readonly image: Uint8Array;
+  readonly ocr: RegionOcr;
+}
+
+export interface RecognitionDiagnostic {
+  readonly kind: 'ocr';
+  readonly message: string;
+  readonly nodeId: string;
+}
+
+export interface RecoverRegionOcrResult {
+  readonly diagnostics: readonly RecognitionDiagnostic[];
+  readonly observations: readonly OcrTextObservation[];
+}

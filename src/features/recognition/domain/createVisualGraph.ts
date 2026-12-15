@@ -4,7 +4,7 @@ import type {
   VisualGraph,
   VisualGraphNode,
 } from '../../../types/recognition.js';
-import { rectanglesNearlyEqual } from '../utils/rectanglesNearlyEqual.js';
+import { strictlyContainsRectangle } from '../utils/strictlyContainsRectangle.js';
 
 const RECT_EPSILON = 3;
 const SIZE_SIMILARITY = 0.12;
@@ -114,14 +114,7 @@ function hasRepeatedGeometry(children: readonly VisualGraphNode[]): boolean {
 
 /*** Determine whether one region strictly contains another. */
 function strictlyContains(parent: ContourRegion, child: ContourRegion): boolean {
-  const parentBounds = parent.bounds;
-  const childBounds = child.bounds;
-  const contains =
-    childBounds.x >= parentBounds.x &&
-    childBounds.y >= parentBounds.y &&
-    childBounds.x + childBounds.width <= parentBounds.x + parentBounds.width &&
-    childBounds.y + childBounds.height <= parentBounds.y + parentBounds.height;
-  return contains && !rectanglesNearlyEqual(parentBounds, childBounds);
+  return strictlyContainsRectangle(parent.bounds, child.bounds);
 }
 
 /*** Compare regions by position and then area to make generated IDs stable. */

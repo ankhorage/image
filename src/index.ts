@@ -29,11 +29,16 @@ export {
   createVisualGraph,
   detectContourRegionsAsync,
   normalizeImageRgbaAsync,
+  recoverRegionOcrObservationsAsync,
 } from './recognition.js';
 export type {
   ContourRegion,
   NormalizedRgbaImage,
   OcrTextObservation,
+  RecognitionDiagnostic,
+  RecoverRegionOcrInput,
+  RecoverRegionOcrResult,
+  RegionOcr,
   VisualArrangement,
   VisualGraph,
   VisualGraphNode,
