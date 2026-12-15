@@ -1,7 +1,7 @@
 import { pipeline } from '@huggingface/transformers';
-import sharp from 'sharp';
 
 import type { SegmentImageInput, SegmentImageResult } from '../../../types/segmentation.js';
+import { loadSharpAsync } from '../../../utils/loadSharpAsync.js';
 
 // Xenova/segformer-b2-finetuned-ade-512-512: SegFormer-B2 on ADE20K (150 general scene classes),
 // Apache 2.0 License. Replaces Xenova/segformer-b2-clothes which was restricted to clothing.
@@ -18,6 +18,7 @@ let segmenter: Awaited<ReturnType<typeof pipeline>> | undefined;
  * Model: Xenova/segformer-b2-finetuned-ade-512-512 (SegFormer-B2 on ADE20K), License: Apache 2.0.
  */
 export async function segmentImageAsync(input: SegmentImageInput): Promise<SegmentImageResult> {
+  const sharp = await loadSharpAsync();
   segmenter ??= await pipeline('image-segmentation', SEGMENTATION_MODEL);
   const { width, height } = await sharp(input.input).metadata();
   if (!width || !height) throw new Error('IMAGE_METADATA_UNAVAILABLE');
@@ -27,8 +28,8 @@ export async function segmentImageAsync(input: SegmentImageInput): Promise<Segme
     items.map(
       async (item: {
         label: string;
+        mask: { channels: number; data: ArrayBufferLike; height: number; width: number };
         score: number;
-        mask: { data: ArrayBufferLike; width: number; height: number; channels: number };
       }) => {
         const { label, score, mask } = item;
         const maskBuffer = await sharp(Buffer.from(mask.data), {

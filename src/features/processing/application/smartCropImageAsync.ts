@@ -1,11 +1,10 @@
-import sharp from 'sharp';
-
 import type { OcrResult } from '../../../types/ocr.js';
 import type {
   ContentAwareCropInput,
   ContentAwareCropResult,
   ImageRectangle,
 } from '../../../types/processing.js';
+import { loadSharpAsync } from '../../../utils/loadSharpAsync.js';
 import {
   boundsIntersect,
   classifyProductText,
@@ -25,6 +24,7 @@ import { selectSmartCrop } from '../domain/selectSmartCrop.js';
 export async function smartCropImageAsync(
   input: ContentAwareCropInput,
 ): Promise<ContentAwareCropResult> {
+  const sharp = await loadSharpAsync();
   const { detectObjectsAsync } = await import('../../detection/application/detectObjectsAsync.js');
   const { recognizeTextAsync } = await import('../../ocr/application/recognizeTextAsync.js');
 
@@ -81,6 +81,7 @@ export async function smartCropImageAsync(
 
 /*** Decode segmentation masks into single-channel grayscale pixel data. */
 async function decodeMasks(segments: readonly { mask: Buffer }[]): Promise<readonly SubjectMask[]> {
+  const sharp = await loadSharpAsync();
   return Promise.all(
     segments.map(async ({ mask }) => {
       const { data, info } = await sharp(mask)
@@ -102,7 +103,7 @@ async function classifyProductTextAsync(
   input: string,
   ocr: OcrResult,
   subject: ImageRectangle,
-  { imageWidth, imageHeight }: { imageWidth: number; imageHeight: number },
+  { imageWidth, imageHeight }: { imageHeight: number; imageWidth: number },
 ): Promise<readonly ImageRectangle[]> {
   if (!ocr.words.some((w) => boundsIntersect(w.bounds, subject))) return [];
   const { segmentImageAsync } = await import('../../segmentation/application/segmentImageAsync.js');

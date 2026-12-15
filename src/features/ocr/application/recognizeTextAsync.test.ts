@@ -13,10 +13,10 @@ const recognize = mock(() =>
                 {
                   text: 'Hi there',
                   confidence: 91,
-                  bbox: { x0: 10, y0: 20, x1: 110, y1: 40 },
+                  bbox: { x0: 10, x1: 110, y0: 20, y1: 40 },
                   words: [
-                    { text: 'Hi', confidence: 95, bbox: { x0: 10, y0: 20, x1: 30, y1: 40 } },
-                    { text: 'there', confidence: 88, bbox: { x0: 50, y0: 20, x1: 110, y1: 40 } },
+                    { text: 'Hi', confidence: 95, bbox: { x0: 10, x1: 30, y0: 20, y1: 40 } },
+                    { text: 'there', confidence: 88, bbox: { x0: 50, x1: 110, y0: 20, y1: 40 } },
                   ],
                 },
               ],

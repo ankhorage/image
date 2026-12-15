@@ -1,12 +1,13 @@
 import { expect, test } from 'bun:test';
 
 import { selectSmartCrop } from '../../../processing.js';
+
 import { classifyProductText, selectSubjectMask, type SubjectMask } from './classifyProductText.js';
 
-const subject = { x: 30, y: 30, width: 40, height: 40 };
+const subject = { height: 40, width: 40, x: 30, y: 30 };
 
 /** 100x100 mask whose foreground is the given rectangle. */
-function maskOf(rect: { x: number; y: number; width: number; height: number }): SubjectMask {
+function maskOf(rect: { height: number; width: number; x: number; y: number }): SubjectMask {
   const data = new Uint8Array(100 * 100);
   const { x: left, y: top, width, height } = rect;
   for (let y = top; y < top + height; y++) {
@@ -16,7 +17,7 @@ function maskOf(rect: { x: number; y: number; width: number; height: number }): 
 }
 
 const subjectMask = maskOf(subject);
-const onProduct = { confidence: 95, bounds: { x: 40, y: 40, width: 20, height: 10 } };
+const onProduct = { confidence: 95, bounds: { height: 10, width: 20, x: 40, y: 40 } };
 
 test('selects the segment that matches the detected subject and rejects poor matches', () => {
   const background = maskOf({ x: 0, y: 0, width: 100, height: 100 });
@@ -31,7 +32,7 @@ test('classifies confident words on the subject mask as product lettering', () =
 });
 
 test('does not classify a word inside the subject box but off the subject mask', () => {
-  const sign = { confidence: 95, bounds: { x: 30, y: 30, width: 10, height: 10 } };
+  const sign = { confidence: 95, bounds: { height: 10, width: 10, x: 30, y: 30 } };
   const lShape = maskOf({ x: 45, y: 30, width: 25, height: 40 });
   expect(classifyProductText([sign], subject, lShape, 100, 100)).toEqual([]);
 });
@@ -43,7 +44,7 @@ test('does not classify low-confidence words or classify without a subject mask'
 });
 
 test('preserves product lettering in the crop and reports ambiguity for unverified text', () => {
-  const external = { x: 5, y: 5, width: 10, height: 10 };
+  const external = { height: 10, width: 10, x: 5, y: 5 };
   const verified = selectSmartCrop({
     imageWidth: 100,
     imageHeight: 100,

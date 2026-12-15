@@ -1,9 +1,41 @@
 {
-  "type": "module",
-  "sideEffects": false,
-  "files": [
-    "dist"
+  "name": "@ankhorage/image",
+  "version": "0.1.0",
+  "description": "Image processing, OCR, object detection, segmentation, background removal, and smart cropping for the Ankhorage ecosystem.",
+  "keywords": [
+    "ankhorage",
+    "background-removal",
+    "image",
+    "image-conversion",
+    "image-processing",
+    "object-detection",
+    "ocr",
+    "optimization",
+    "resize",
+    "segmentation",
+    "smart-crop",
+    "typescript"
   ],
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/image#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/image.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ankhorage/image/issues"
+  },
+  "private": false,
+  "type": "module",
+  "engines": {
+    "node": ">=24",
+    "bun": ">=1.4.5"
+  },
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -39,56 +71,9 @@
       "types": "./dist/cli/index.d.ts"
     }
   },
-  "bugs": {
-    "url": "https://github.com/ankhorage/image/issues"
-  },
-  "description": "Image processing, OCR, object detection, segmentation, background removal, and smart cropping for the Ankhorage ecosystem.",
-  "homepage": "https://github.com/ankhorage/image#readme",
-  "keywords": [
-    "image",
-    "image-processing",
-    "ocr",
-    "object-detection",
-    "segmentation",
-    "smart-crop",
-    "background-removal",
-    "resize",
-    "image-conversion",
-    "optimization",
-    "typescript",
-    "ankhorage"
+  "files": [
+    "dist"
   ],
-  "license": "MIT",
-  "name": "@ankhorage/image",
-  "private": false,
-  "publishConfig": {
-    "access": "public"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ankhorage/image.git"
-  },
-  "version": "0.1.0",
-  "engines": {
-    "node": ">=24",
-    "bun": ">=1.4.5"
-  },
-  "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "docs": "paradox",
-    "test": "bun test",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "doctor": "bunx @ankhorage/doctor@0.15.29 validate . --enforce-repository-metadata",
-    "status": "ankhorage-repository package status",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "knip:check": "ankhorage-knip",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
-    "version-packages": "ankhorage-changeset version"
-  },
   "ankh": {
     "category": "image",
     "provider": "./dist/cli/index.js",
@@ -245,19 +230,35 @@
       }
     ]
   },
-  "devDependencies": {
-    "typescript": "~6.0.3",
-    "@ankhorage/ankh": "^0.13.5",
-    "@ankhorage/contracts": "^26.7.0",
-    "@ankhorage/paradox": "^0.7.2",
-    "@types/node": "^26.6.11",
-    "@ankhorage/devtools": "^2.16.5",
-    "@types/bun": "^1.4.5"
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
+    "docs": "paradox",
+    "doctor": "bunx @ankhorage/doctor@0.15.29 validate . --enforce-repository-metadata",
+    "status": "ankhorage-repository package status",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
-  "packageManager": "bun@1.4.5",
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
     "sharp": "^0.35.6",
     "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@ankhorage/ankh": "^0.13.5",
+    "@ankhorage/contracts": "^26.7.0",
+    "@ankhorage/devtools": "^3.1.1",
+    "@ankhorage/paradox": "^0.7.2",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.11",
+    "typescript": "~6.0.3"
   }
 }

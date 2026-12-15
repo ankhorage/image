@@ -2,6 +2,7 @@ import type { AnkhRuntimeCommandProvider } from '@ankhorage/ankh';
 
 import packageJson from '../../package.json' with { type: 'json' };
 import { CAPABILITIES } from '../capabilities/index.js';
+
 import { convert } from './commands/convert.js';
 import { crop } from './commands/crop.js';
 import { detect } from './commands/detect.js';
