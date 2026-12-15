@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant participant_average as average
+  participant participant_createVisualGraph as createVisualGraph
+  participant participant_hasRepeatedGeometry as hasRepeatedGeometry
+  participant participant_inferArrangement as inferArrangement
+  participant participant_spread as spread
+  participant_createVisualGraph->>participant_inferArrangement: inferArrangement()
+  participant_inferArrangement->>participant_average: average()
+  participant_average-->>participant_inferArrangement: return
+  participant_inferArrangement->>participant_spread: spread()
+  participant_spread-->>participant_inferArrangement: return
+  participant_inferArrangement->>participant_hasRepeatedGeometry: hasRepeatedGeometry()
+  participant_hasRepeatedGeometry-->>participant_inferArrangement: return
+  participant_inferArrangement-->>participant_createVisualGraph: return
+  participant_createVisualGraph->>participant_hasRepeatedGeometry: hasRepeatedGeometry()
+  participant_hasRepeatedGeometry-->>participant_createVisualGraph: return

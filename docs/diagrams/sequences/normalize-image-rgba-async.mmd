@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant participant_loadSharpAsync as loadSharpAsync
+  participant participant_normalizeImageRgbaAsync as normalizeImageRgbaAsync
+  participant participant_sharp as sharp
+  participant_normalizeImageRgbaAsync->>participant_loadSharpAsync: loadSharpAsync()
+  participant_loadSharpAsync-->>participant_normalizeImageRgbaAsync: return
+  participant_normalizeImageRgbaAsync->>participant_sharp: sharp()
+  participant_sharp-->>participant_normalizeImageRgbaAsync: return

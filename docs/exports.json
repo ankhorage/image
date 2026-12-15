@@ -1,5 +1,50 @@
 [
   {
+    "name": "attachOcrObservations",
+    "title": null,
+    "description": "Attach generic OCR text to the smallest visual region containing each observation center.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/recognition/domain/attachOcrObservations.ts",
+    "sourceLocation": {
+      "filePath": "src/features/recognition/domain/attachOcrObservations.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "OcrTextObservation",
+      "VisualGraph"
+    ],
+    "signatures": [
+      {
+        "label": "(graph: VisualGraph, observations: readonly OcrTextObservation[]) => VisualGraph",
+        "parameters": [
+          {
+            "name": "graph",
+            "type": "VisualGraph",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "observations",
+            "type": "readonly OcrTextObservation[]",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "VisualGraph",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "ContentAwareCropExclude",
     "title": null,
     "description": null,
@@ -176,6 +221,38 @@
     "structuredRows": []
   },
   {
+    "name": "ContourRegion",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognition.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ImageRectangle"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "bounds",
+        "kind": "property",
+        "type": "ImageRectangle",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "convertImageAsync",
     "title": null,
     "description": "Re-encode an image into the requested output format, applying optional quality settings.",
@@ -262,6 +339,57 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "createVisualGraph",
+    "title": null,
+    "description": "Build a deterministic containment and arrangement graph from contour regions.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/recognition/domain/createVisualGraph.ts",
+    "sourceLocation": {
+      "filePath": "src/features/recognition/domain/createVisualGraph.ts",
+      "line": 13,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ContourRegion",
+      "VisualGraph"
+    ],
+    "signatures": [
+      {
+        "label": "(regions: readonly ContourRegion[], width: number, height: number) => VisualGraph",
+        "parameters": [
+          {
+            "name": "height",
+            "type": "number",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "regions",
+            "type": "readonly ContourRegion[]",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "width",
+            "type": "number",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "VisualGraph",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -365,6 +493,45 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "detectContourRegionsAsync",
+    "title": null,
+    "description": "Detect stable rectangular regions from normalized RGBA pixels with OpenCV contours.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ContourRegion",
+      "NormalizedRgbaImage"
+    ],
+    "signatures": [
+      {
+        "label": "(pixels: NormalizedRgbaImage) => Promise<readonly ContourRegion[]>",
+        "parameters": [
+          {
+            "name": "pixels",
+            "type": "NormalizedRgbaImage",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<readonly ContourRegion[]>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -558,6 +725,134 @@
     "structuredRows": []
   },
   {
+    "name": "NormalizedRgbaImage",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognition.ts",
+      "line": 3,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "data",
+        "kind": "property",
+        "type": "Uint8Array<ArrayBufferLike>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "height",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "width",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "normalizeImageRgbaAsync",
+    "title": null,
+    "description": "Decode an image into orientation-corrected, alpha-inclusive RGBA pixels.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NormalizedRgbaImage"
+    ],
+    "signatures": [
+      {
+        "label": "(input: string | Uint8Array<ArrayBufferLike>) => Promise<NormalizedRgbaImage>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "string | Uint8Array<ArrayBufferLike>",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<NormalizedRgbaImage>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "OcrTextObservation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognition.ts",
+      "line": 30,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ImageRectangle"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "bounds",
+        "kind": "property",
+        "type": "ImageRectangle | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "confidence",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "text",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "optimizeImageAsync",
     "title": null,
     "description": "Re-encode an image in the original format with tuned quality settings to minimize file size.",
@@ -641,6 +936,208 @@
         "kind": "property",
         "type": "number | undefined",
         "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RecognitionDiagnostic",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognition.ts",
+      "line": 46,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"ocr\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "message",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "nodeId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RecoverRegionOcrInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognition.ts",
+      "line": 40,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "RegionOcr",
+      "VisualGraph"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "graph",
+        "kind": "property",
+        "type": "VisualGraph",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "image",
+        "kind": "property",
+        "type": "Uint8Array<ArrayBufferLike>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "ocr",
+        "kind": "property",
+        "type": "RegionOcr",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "recoverRegionOcrObservationsAsync",
+    "title": null,
+    "description": "Recover text from meaningful textless regions with deterministic local OCR crops.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "RecoverRegionOcrInput",
+      "RecoverRegionOcrResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: RecoverRegionOcrInput) => Promise<RecoverRegionOcrResult>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "RecoverRegionOcrInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<RecoverRegionOcrResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "RecoverRegionOcrResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognition.ts",
+      "line": 52,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "OcrTextObservation",
+      "RecognitionDiagnostic"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "diagnostics",
+        "kind": "property",
+        "type": "readonly RecognitionDiagnostic[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "observations",
+        "kind": "property",
+        "type": "readonly OcrTextObservation[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RegionOcr",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognition.ts",
+      "line": 36,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "OcrTextObservation"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "recognizeAsync",
+        "kind": "property",
+        "type": "(image: Uint8Array) => Promise<readonly OcrTextObservation[]>",
+        "required": true,
         "description": null
       }
     ],
@@ -988,6 +1485,142 @@
         "kind": "property",
         "type": "string",
         "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "VisualArrangement",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/recognition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognition.ts",
+      "line": 13,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "VisualGraph",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognition.ts",
+      "line": 24,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "VisualGraphNode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "height",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "root",
+        "kind": "property",
+        "type": "VisualGraphNode",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "width",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "VisualGraphNode",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognition.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ImageRectangle",
+      "VisualArrangement"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "arrangement",
+        "kind": "property",
+        "type": "VisualArrangement",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "bounds",
+        "kind": "property",
+        "type": "ImageRectangle",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "children",
+        "kind": "property",
+        "type": "readonly VisualGraphNode[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "repeated",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "text",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
         "description": null
       }
     ],

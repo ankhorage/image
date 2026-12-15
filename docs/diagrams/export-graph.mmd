@@ -33,18 +33,40 @@ graph LR
   module_src_features_processing_domain_classifyProductText_ts["src/features/processing/domain/classifyProductText.ts"]
   module_src_features_processing_domain_selectSmartCrop_test_ts["src/features/processing/domain/selectSmartCrop.test.ts"]
   module_src_features_processing_domain_selectSmartCrop_ts["src/features/processing/domain/selectSmartCrop.ts"]
+  module_src_features_recognition_application_detectContourRegionsAsync_test_ts["src/features/recognition/application/detectContourRegionsAsync.test.ts"]
+  module_src_features_recognition_application_detectContourRegionsAsync_ts["src/features/recognition/application/detectContourRegionsAsync.ts"]
+  module_src_features_recognition_application_normalizeImageRgbaAsync_ts["src/features/recognition/application/normalizeImageRgbaAsync.ts"]
+  module_src_features_recognition_application_recoverRegionOcrObservationsAsync_test_ts["src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts"]
+  module_src_features_recognition_application_recoverRegionOcrObservationsAsync_ts["src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"]
+  module_src_features_recognition_domain_attachOcrObservations_test_ts["src/features/recognition/domain/attachOcrObservations.test.ts"]
+  module_src_features_recognition_domain_attachOcrObservations_ts["src/features/recognition/domain/attachOcrObservations.ts"]
+  module_src_features_recognition_domain_consolidateContourRegions_test_ts["src/features/recognition/domain/consolidateContourRegions.test.ts"]
+  module_src_features_recognition_domain_consolidateContourRegions_ts["src/features/recognition/domain/consolidateContourRegions.ts"]
+  module_src_features_recognition_domain_createVisualGraph_test_ts["src/features/recognition/domain/createVisualGraph.test.ts"]
+  module_src_features_recognition_domain_createVisualGraph_ts["src/features/recognition/domain/createVisualGraph.ts"]
+  module_src_features_recognition_domain_groupOcrObservations_ts["src/features/recognition/domain/groupOcrObservations.ts"]
+  module_src_features_recognition_utils_rectanglesNearlyEqual_ts["src/features/recognition/utils/rectanglesNearlyEqual.ts"]
+  module_src_features_recognition_utils_strictlyContainsRectangle_ts["src/features/recognition/utils/strictlyContainsRectangle.ts"]
+  module_src_features_recognition_utils_unionRectangles_ts["src/features/recognition/utils/unionRectangles.ts"]
+  module_src_features_recognition_utils_verticalRectangleGap_ts["src/features/recognition/utils/verticalRectangleGap.ts"]
   module_src_features_segmentation_application_segmentImageAsync_ts["src/features/segmentation/application/segmentImageAsync.ts"]
   module_src_index_test_ts["src/index.test.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_ocr_ts["src/ocr.ts"]
   module_src_processing_ts["src/processing.ts"]
+  module_src_recognition_ts["src/recognition.ts"]
   module_src_segmentation_ts["src/segmentation.ts"]
   module_src_types_background_ts["src/types/background.ts"]
   module_src_types_detection_ts["src/types/detection.ts"]
   module_src_types_ocr_ts["src/types/ocr.ts"]
   module_src_types_processing_ts["src/types/processing.ts"]
+  module_src_types_recognition_ts["src/types/recognition.ts"]
   module_src_types_segmentation_ts["src/types/segmentation.ts"]
   module_src_utils_loadSharpAsync_ts["src/utils/loadSharpAsync.ts"]
+  export_attachOcrObservations["attachOcrObservations"]
+  module_src_features_recognition_domain_attachOcrObservations_ts --> export_attachOcrObservations
+  export_attachOcrObservations -.-> export_OcrTextObservation
+  export_attachOcrObservations -.-> export_VisualGraph
   export_ContentAwareCropExclude["ContentAwareCropExclude"]
   module_src_types_processing_ts --> export_ContentAwareCropExclude
   export_ContentAwareCropFocus["ContentAwareCropFocus"]
@@ -54,16 +76,27 @@ graph LR
   export_ContentAwareCropResult["ContentAwareCropResult"]
   module_src_types_processing_ts --> export_ContentAwareCropResult
   export_ContentAwareCropResult -.-> export_ImageRectangle
+  export_ContourRegion["ContourRegion"]
+  module_src_types_recognition_ts --> export_ContourRegion
+  export_ContourRegion -.-> export_ImageRectangle
   export_convertImageAsync["convertImageAsync"]
   module_src_features_processing_application_convertImageAsync_ts --> export_convertImageAsync
   export_convertImageAsync -.-> export_ConvertInput
   export_ConvertInput["ConvertInput"]
   module_src_types_processing_ts --> export_ConvertInput
+  export_createVisualGraph["createVisualGraph"]
+  module_src_features_recognition_domain_createVisualGraph_ts --> export_createVisualGraph
+  export_createVisualGraph -.-> export_ContourRegion
+  export_createVisualGraph -.-> export_VisualGraph
   export_cropImageAsync["cropImageAsync"]
   module_src_features_processing_application_cropImageAsync_ts --> export_cropImageAsync
   export_cropImageAsync -.-> export_CropInput
   export_CropInput["CropInput"]
   module_src_types_processing_ts --> export_CropInput
+  export_detectContourRegionsAsync["detectContourRegionsAsync"]
+  module_src_features_recognition_application_detectContourRegionsAsync_ts --> export_detectContourRegionsAsync
+  export_detectContourRegionsAsync -.-> export_ContourRegion
+  export_detectContourRegionsAsync -.-> export_NormalizedRgbaImage
   export_getImageInfoAsync["getImageInfoAsync"]
   module_src_features_processing_application_getImageInfoAsync_ts --> export_getImageInfoAsync
   export_getImageInfoAsync -.-> export_ImageInfo
@@ -73,11 +106,36 @@ graph LR
   module_src_types_processing_ts --> export_ImageInfo
   export_ImageRectangle["ImageRectangle"]
   module_src_types_processing_ts --> export_ImageRectangle
+  export_NormalizedRgbaImage["NormalizedRgbaImage"]
+  module_src_types_recognition_ts --> export_NormalizedRgbaImage
+  export_normalizeImageRgbaAsync["normalizeImageRgbaAsync"]
+  module_src_features_recognition_application_normalizeImageRgbaAsync_ts --> export_normalizeImageRgbaAsync
+  export_normalizeImageRgbaAsync -.-> export_NormalizedRgbaImage
+  export_OcrTextObservation["OcrTextObservation"]
+  module_src_types_recognition_ts --> export_OcrTextObservation
+  export_OcrTextObservation -.-> export_ImageRectangle
   export_optimizeImageAsync["optimizeImageAsync"]
   module_src_features_processing_application_optimizeImageAsync_ts --> export_optimizeImageAsync
   export_optimizeImageAsync -.-> export_OptimizeInput
   export_OptimizeInput["OptimizeInput"]
   module_src_types_processing_ts --> export_OptimizeInput
+  export_RecognitionDiagnostic["RecognitionDiagnostic"]
+  module_src_types_recognition_ts --> export_RecognitionDiagnostic
+  export_RecoverRegionOcrInput["RecoverRegionOcrInput"]
+  module_src_types_recognition_ts --> export_RecoverRegionOcrInput
+  export_RecoverRegionOcrInput -.-> export_RegionOcr
+  export_RecoverRegionOcrInput -.-> export_VisualGraph
+  export_recoverRegionOcrObservationsAsync["recoverRegionOcrObservationsAsync"]
+  module_src_features_recognition_application_recoverRegionOcrObservationsAsync_ts --> export_recoverRegionOcrObservationsAsync
+  export_recoverRegionOcrObservationsAsync -.-> export_RecoverRegionOcrInput
+  export_recoverRegionOcrObservationsAsync -.-> export_RecoverRegionOcrResult
+  export_RecoverRegionOcrResult["RecoverRegionOcrResult"]
+  module_src_types_recognition_ts --> export_RecoverRegionOcrResult
+  export_RecoverRegionOcrResult -.-> export_OcrTextObservation
+  export_RecoverRegionOcrResult -.-> export_RecognitionDiagnostic
+  export_RegionOcr["RegionOcr"]
+  module_src_types_recognition_ts --> export_RegionOcr
+  export_RegionOcr -.-> export_OcrTextObservation
   export_resizeImageAsync["resizeImageAsync"]
   module_src_features_processing_application_resizeImageAsync_ts --> export_resizeImageAsync
   export_resizeImageAsync -.-> export_ResizeInput
@@ -102,3 +160,12 @@ graph LR
   export_trimImageAsync -.-> export_TrimInput
   export_TrimInput["TrimInput"]
   module_src_types_processing_ts --> export_TrimInput
+  export_VisualArrangement["VisualArrangement"]
+  module_src_types_recognition_ts --> export_VisualArrangement
+  export_VisualGraph["VisualGraph"]
+  module_src_types_recognition_ts --> export_VisualGraph
+  export_VisualGraph -.-> export_VisualGraphNode
+  export_VisualGraphNode["VisualGraphNode"]
+  module_src_types_recognition_ts --> export_VisualGraphNode
+  export_VisualGraphNode -.-> export_ImageRectangle
+  export_VisualGraphNode -.-> export_VisualArrangement

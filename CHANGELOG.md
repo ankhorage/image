@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+### Minor Changes
+
+- 5f39161: Add deterministic RGBA, contour-region, visual-graph, and OCR attachment recognition primitives.
+
 ## 0.2.0
 
 ### Minor Changes

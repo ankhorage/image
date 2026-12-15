@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.2.0",
+      "value": "v0.3.0",
       "color": "cb3837"
     },
     {
@@ -442,6 +442,168 @@
       ]
     },
     {
+      "path": "src/features/recognition/application/detectContourRegionsAsync.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/recognition.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/recognition/application/detectContourRegionsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/domain/consolidateContourRegions.ts",
+        "src/features/recognition/utils/rectanglesNearlyEqual.ts",
+        "src/types/recognition.ts"
+      ],
+      "exports": [
+        "detectContourRegionsAsync"
+      ]
+    },
+    {
+      "path": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/recognition.ts",
+        "src/utils/loadSharpAsync.ts"
+      ],
+      "exports": [
+        "normalizeImageRgbaAsync"
+      ]
+    },
+    {
+      "path": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/recognition.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/recognition.ts",
+        "src/utils/loadSharpAsync.ts"
+      ],
+      "exports": [
+        "recoverRegionOcrObservationsAsync"
+      ]
+    },
+    {
+      "path": "src/features/recognition/domain/attachOcrObservations.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/recognition.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/recognition/domain/attachOcrObservations.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/domain/groupOcrObservations.ts",
+        "src/types/recognition.ts"
+      ],
+      "exports": [
+        "attachOcrObservations"
+      ]
+    },
+    {
+      "path": "src/features/recognition/domain/consolidateContourRegions.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/domain/consolidateContourRegions.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/recognition/domain/consolidateContourRegions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/utils/strictlyContainsRectangle.ts",
+        "src/features/recognition/utils/unionRectangles.ts",
+        "src/features/recognition/utils/verticalRectangleGap.ts",
+        "src/types/recognition.ts"
+      ],
+      "exports": [
+        "consolidateContourRegions"
+      ]
+    },
+    {
+      "path": "src/features/recognition/domain/createVisualGraph.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/recognition.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/recognition/domain/createVisualGraph.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/utils/strictlyContainsRectangle.ts",
+        "src/types/recognition.ts"
+      ],
+      "exports": [
+        "createVisualGraph"
+      ]
+    },
+    {
+      "path": "src/features/recognition/domain/groupOcrObservations.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/utils/unionRectangles.ts",
+        "src/features/recognition/utils/verticalRectangleGap.ts",
+        "src/types/recognition.ts"
+      ],
+      "exports": [
+        "groupOcrObservations"
+      ]
+    },
+    {
+      "path": "src/features/recognition/utils/rectanglesNearlyEqual.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts"
+      ],
+      "exports": [
+        "rectanglesNearlyEqual"
+      ]
+    },
+    {
+      "path": "src/features/recognition/utils/strictlyContainsRectangle.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition/utils/rectanglesNearlyEqual.ts",
+        "src/types/processing.ts"
+      ],
+      "exports": [
+        "strictlyContainsRectangle"
+      ]
+    },
+    {
+      "path": "src/features/recognition/utils/unionRectangles.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts"
+      ],
+      "exports": [
+        "unionRectangles"
+      ]
+    },
+    {
+      "path": "src/features/recognition/utils/verticalRectangleGap.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts"
+      ],
+      "exports": [
+        "verticalRectangleGap"
+      ]
+    },
+    {
       "path": "src/features/segmentation/application/segmentImageAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -465,20 +627,32 @@
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
+        "attachOcrObservations",
         "ContentAwareCropExclude",
         "ContentAwareCropFocus",
         "ContentAwareCropInput",
         "ContentAwareCropResult",
+        "ContourRegion",
         "convertImageAsync",
         "ConvertInput",
+        "createVisualGraph",
         "cropImageAsync",
         "CropInput",
+        "detectContourRegionsAsync",
         "getImageInfoAsync",
         "ImageFit",
         "ImageInfo",
         "ImageRectangle",
+        "NormalizedRgbaImage",
+        "normalizeImageRgbaAsync",
+        "OcrTextObservation",
         "optimizeImageAsync",
         "OptimizeInput",
+        "RecognitionDiagnostic",
+        "RecoverRegionOcrInput",
+        "recoverRegionOcrObservationsAsync",
+        "RecoverRegionOcrResult",
+        "RegionOcr",
         "resizeImageAsync",
         "ResizeInput",
         "selectSmartCrop",
@@ -486,7 +660,10 @@
         "SmartCropInput",
         "SmartCropSelection",
         "trimImageAsync",
-        "TrimInput"
+        "TrimInput",
+        "VisualArrangement",
+        "VisualGraph",
+        "VisualGraphNode"
       ]
     },
     {
@@ -528,6 +705,28 @@
         "SmartCropSelection",
         "trimImageAsync",
         "TrimInput"
+      ]
+    },
+    {
+      "path": "src/recognition.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "attachOcrObservations",
+        "ContourRegion",
+        "createVisualGraph",
+        "detectContourRegionsAsync",
+        "NormalizedRgbaImage",
+        "normalizeImageRgbaAsync",
+        "OcrTextObservation",
+        "RecognitionDiagnostic",
+        "RecoverRegionOcrInput",
+        "recoverRegionOcrObservationsAsync",
+        "RecoverRegionOcrResult",
+        "RegionOcr",
+        "VisualArrangement",
+        "VisualGraph",
+        "VisualGraphNode"
       ]
     },
     {
@@ -597,6 +796,25 @@
       ]
     },
     {
+      "path": "src/types/recognition.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/processing.ts"
+      ],
+      "exports": [
+        "ContourRegion",
+        "NormalizedRgbaImage",
+        "OcrTextObservation",
+        "RecognitionDiagnostic",
+        "RecoverRegionOcrInput",
+        "RecoverRegionOcrResult",
+        "RegionOcr",
+        "VisualArrangement",
+        "VisualGraph",
+        "VisualGraphNode"
+      ]
+    },
+    {
       "path": "src/types/segmentation.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -618,6 +836,51 @@
     }
   ],
   "exports": [
+    {
+      "name": "attachOcrObservations",
+      "title": null,
+      "description": "Attach generic OCR text to the smallest visual region containing each observation center.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/recognition/domain/attachOcrObservations.ts",
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/attachOcrObservations.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "OcrTextObservation",
+        "VisualGraph"
+      ],
+      "signatures": [
+        {
+          "label": "(graph: VisualGraph, observations: readonly OcrTextObservation[]) => VisualGraph",
+          "parameters": [
+            {
+              "name": "graph",
+              "type": "VisualGraph",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "observations",
+              "type": "readonly OcrTextObservation[]",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "VisualGraph",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
     {
       "name": "ContentAwareCropExclude",
       "title": null,
@@ -795,6 +1058,38 @@
       "structuredRows": []
     },
     {
+      "name": "ContourRegion",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognition.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognition.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ImageRectangle"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "bounds",
+          "kind": "property",
+          "type": "ImageRectangle",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "convertImageAsync",
       "title": null,
       "description": "Re-encode an image into the requested output format, applying optional quality settings.",
@@ -881,6 +1176,57 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "createVisualGraph",
+      "title": null,
+      "description": "Build a deterministic containment and arrangement graph from contour regions.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/recognition/domain/createVisualGraph.ts",
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/createVisualGraph.ts",
+        "line": 13,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ContourRegion",
+        "VisualGraph"
+      ],
+      "signatures": [
+        {
+          "label": "(regions: readonly ContourRegion[], width: number, height: number) => VisualGraph",
+          "parameters": [
+            {
+              "name": "height",
+              "type": "number",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "regions",
+              "type": "readonly ContourRegion[]",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "width",
+              "type": "number",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "VisualGraph",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -984,6 +1330,45 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "detectContourRegionsAsync",
+      "title": null,
+      "description": "Detect stable rectangular regions from normalized RGBA pixels with OpenCV contours.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ContourRegion",
+        "NormalizedRgbaImage"
+      ],
+      "signatures": [
+        {
+          "label": "(pixels: NormalizedRgbaImage) => Promise<readonly ContourRegion[]>",
+          "parameters": [
+            {
+              "name": "pixels",
+              "type": "NormalizedRgbaImage",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<readonly ContourRegion[]>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -1177,6 +1562,134 @@
       "structuredRows": []
     },
     {
+      "name": "NormalizedRgbaImage",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognition.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognition.ts",
+        "line": 3,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "data",
+          "kind": "property",
+          "type": "Uint8Array<ArrayBufferLike>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "height",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "width",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "normalizeImageRgbaAsync",
+      "title": null,
+      "description": "Decode an image into orientation-corrected, alpha-inclusive RGBA pixels.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NormalizedRgbaImage"
+      ],
+      "signatures": [
+        {
+          "label": "(input: string | Uint8Array<ArrayBufferLike>) => Promise<NormalizedRgbaImage>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "string | Uint8Array<ArrayBufferLike>",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<NormalizedRgbaImage>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "OcrTextObservation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognition.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognition.ts",
+        "line": 30,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ImageRectangle"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "bounds",
+          "kind": "property",
+          "type": "ImageRectangle | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "confidence",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "text",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "optimizeImageAsync",
       "title": null,
       "description": "Re-encode an image in the original format with tuned quality settings to minimize file size.",
@@ -1260,6 +1773,208 @@
           "kind": "property",
           "type": "number | undefined",
           "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "RecognitionDiagnostic",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognition.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognition.ts",
+        "line": 46,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"ocr\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "message",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "nodeId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "RecoverRegionOcrInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognition.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognition.ts",
+        "line": 40,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "RegionOcr",
+        "VisualGraph"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "graph",
+          "kind": "property",
+          "type": "VisualGraph",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "image",
+          "kind": "property",
+          "type": "Uint8Array<ArrayBufferLike>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "ocr",
+          "kind": "property",
+          "type": "RegionOcr",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "recoverRegionOcrObservationsAsync",
+      "title": null,
+      "description": "Recover text from meaningful textless regions with deterministic local OCR crops.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "RecoverRegionOcrInput",
+        "RecoverRegionOcrResult"
+      ],
+      "signatures": [
+        {
+          "label": "(input: RecoverRegionOcrInput) => Promise<RecoverRegionOcrResult>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "RecoverRegionOcrInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<RecoverRegionOcrResult>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "RecoverRegionOcrResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognition.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognition.ts",
+        "line": 52,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "OcrTextObservation",
+        "RecognitionDiagnostic"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "diagnostics",
+          "kind": "property",
+          "type": "readonly RecognitionDiagnostic[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "observations",
+          "kind": "property",
+          "type": "readonly OcrTextObservation[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "RegionOcr",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognition.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognition.ts",
+        "line": 36,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "OcrTextObservation"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "recognizeAsync",
+          "kind": "property",
+          "type": "(image: Uint8Array) => Promise<readonly OcrTextObservation[]>",
+          "required": true,
           "description": null
         }
       ],
@@ -1607,6 +2322,142 @@
           "kind": "property",
           "type": "string",
           "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "VisualArrangement",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/recognition.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognition.ts",
+        "line": 13,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "VisualGraph",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognition.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognition.ts",
+        "line": 24,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "VisualGraphNode"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "height",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "root",
+          "kind": "property",
+          "type": "VisualGraphNode",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "width",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "VisualGraphNode",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognition.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognition.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ImageRectangle",
+        "VisualArrangement"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "arrangement",
+          "kind": "property",
+          "type": "VisualArrangement",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "bounds",
+          "kind": "property",
+          "type": "ImageRectangle",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "children",
+          "kind": "property",
+          "type": "readonly VisualGraphNode[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "repeated",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "text",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
           "description": null
         }
       ],
@@ -2111,6 +2962,754 @@
       }
     },
     {
+      "name": "createFixturePixels",
+      "description": "Produce deterministic white RGBA pixels with black rectangular contours.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/detectContourRegionsAsync.test.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "detectContourRegionsAsync",
+      "description": "Detect stable rectangular regions from normalized RGBA pixels with OpenCV contours.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "loadOpenCvAsync",
+      "description": "Load OpenCV only for operations that require its contour engine.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "isOpenCvModule",
+      "description": "Validate the OpenCV module shape at its dynamically loaded boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "readCvConstant",
+      "description": "Validate an OpenCV numeric constant at the dynamically loaded boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectContourRegions",
+      "description": "Convert OpenCV contours to de-duplicated regions while discarding visual noise.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeImageRgbaAsync",
+      "description": "Decode an image into orientation-corrected, alpha-inclusive RGBA pixels.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "createFixtureAsync",
+      "description": "Create a deterministic encoded image fixture for crop preprocessing assertions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "recoverRegionOcrObservationsAsync",
+      "description": "Recover text from meaningful textless regions with deterministic local OCR crops.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectRegionCandidates",
+      "description": "Collect leaf regions worth probing while avoiding text already owned by an ancestor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectRegionCandidatesFromNode",
+      "description": "Traverse detected regions and return meaningful textless leaves in screen-tree order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasTextEvidence",
+      "description": "Detect existing OCR evidence anywhere in one visual subtree.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectTextEvidenceNodes",
+      "description": "Collect visual nodes that already own non-empty OCR evidence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "overlapsTextCenter",
+      "description": "Detect a candidate and text node whose centers overlap the other's visual bounds.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 86,
+        "column": 1
+      }
+    },
+    {
+      "name": "containsRectCenter",
+      "description": "Determine whether one visual node contains another node's center.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMeaningfulDetectedRegion",
+      "description": "Restrict fallback OCR to substantial contour regions rather than noise or large imagery.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRegionOcrImageAsync",
+      "description": "Crop, upscale, grayscale, and normalize one UI region before local OCR.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 115,
+        "column": 1
+      }
+    },
+    {
+      "name": "isUsableRegionObservation",
+      "description": "Keep non-empty local OCR evidence unless its known normalized confidence is too low.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 134,
+        "column": 1
+      }
+    },
+    {
+      "name": "translateRegionObservation",
+      "description": "Translate one upscaled crop-local OCR observation into full-image coordinates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 144,
+        "column": 1
+      }
+    },
+    {
+      "name": "clampRect",
+      "description": "Clamp a detected rectangle to integer pixel coordinates within the image.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 160,
+        "column": 1
+      }
+    },
+    {
+      "name": "clampRectToParent",
+      "description": "Clamp translated OCR bounds to the source crop that produced them.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 173,
+        "column": 1
+      }
+    },
+    {
+      "name": "errorMessage",
+      "description": "Convert an unknown thrown value into a stable diagnostic message.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "line": 185,
+        "column": 1
+      }
+    },
+    {
+      "name": "attachOcrObservations",
+      "description": "Attach generic OCR text to the smallest visual region containing each observation center.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/attachOcrObservations.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTextEvidenceNodes",
+      "description": "Create deterministic visual children for bounded OCR that no detected region contains.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/attachOcrObservations.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectNodeIds",
+      "description": "Collect existing visual node identifiers before allocating synthetic OCR node IDs.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/attachOcrObservations.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "formatTextEvidenceId",
+      "description": "Format one stable synthetic OCR evidence node identifier.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/attachOcrObservations.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "applyAssignments",
+      "description": "Apply collected text evidence immutably across one visual subtree.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/attachOcrObservations.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareVisualNodes",
+      "description": "Compare visual nodes by screen position while preserving stable IDs for exact ties.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/attachOcrObservations.ts",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "findSmallestContainingNode",
+      "description": "Locate the smallest node containing an OCR observation's center point.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/attachOcrObservations.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "containsPoint",
+      "description": "Determine whether a visual node contains a point.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/attachOcrObservations.ts",
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "consolidateContourRegions",
+      "description": "Consolidate compatible top-level contour fragments into stable visual regions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "findRootRegions",
+      "description": "Return contour regions that are not strictly contained by another detected region.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "isFragment",
+      "description": "Restrict consolidation to small visual fragments rather than complete controls or panels.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "sharesVisualRow",
+      "description": "Determine whether two fragments plausibly belong to the same visual row.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "mergeAdjacentRows",
+      "description": "Merge adjacent fragment rows when their bounds form one tight multiline visual block.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "sharesVisualBlock",
+      "description": "Determine whether two consolidated rows plausibly form one multiline visual block.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRegionGroup",
+      "description": "Build one consolidated region group from indexed contour members.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "findDroppedIndexes",
+      "description": "Return original contours represented by consolidated top-level fragment blocks.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
+      "name": "clusterItems",
+      "description": "Cluster values by the transitive closure of one symmetric compatibility relation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 130,
+        "column": 1
+      }
+    },
+    {
+      "name": "strictlyContains",
+      "description": "Determine whether one region strictly contains another within contour tolerance.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 158,
+        "column": 1
+      }
+    },
+    {
+      "name": "verticalOverlapRatio",
+      "description": "Return normalized vertical overlap relative to the smaller rectangle height.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 163,
+        "column": 1
+      }
+    },
+    {
+      "name": "centerOffsetY",
+      "description": "Return absolute vertical center distance between two rectangles.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 173,
+        "column": 1
+      }
+    },
+    {
+      "name": "horizontalGap",
+      "description": "Return horizontal separation between two rectangles, or zero when they overlap.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 180,
+        "column": 1
+      }
+    },
+    {
+      "name": "horizontalOverlapRatio",
+      "description": "Return normalized horizontal overlap relative to the smaller rectangle width.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 191,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDefined",
+      "description": "Narrow an optional indexed value after array access.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "line": 203,
+        "column": 1
+      }
+    },
+    {
+      "name": "createVisualGraph",
+      "description": "Build a deterministic containment and arrangement graph from contour regions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/createVisualGraph.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "createVisualNode",
+      "description": "Create one region node and its direct descendants in stable screen order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/createVisualGraph.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "findParentIndex",
+      "description": "Find the smallest contour region that strictly contains a child region.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/createVisualGraph.ts",
+        "line": 67,
+        "column": 1
+      }
+    },
+    {
+      "name": "getRegion",
+      "description": "Read one graph region while preserving the invariant that generated indexes resolve.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/createVisualGraph.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "inferArrangement",
+      "description": "Infer the direct children's coarse horizontal, vertical, or grid arrangement.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/createVisualGraph.ts",
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasRepeatedGeometry",
+      "description": "Detect whether two children have approximately equal dimensions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/createVisualGraph.ts",
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "strictlyContains",
+      "description": "Determine whether one region strictly contains another.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/createVisualGraph.ts",
+        "line": 116,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareRegions",
+      "description": "Compare regions by position and then area to make generated IDs stable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/createVisualGraph.ts",
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "area",
+      "description": "Calculate a region's rectangular area.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/createVisualGraph.ts",
+        "line": 128,
+        "column": 1
+      }
+    },
+    {
+      "name": "average",
+      "description": "Calculate the arithmetic mean of a numeric list.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/createVisualGraph.ts",
+        "line": 133,
+        "column": 1
+      }
+    },
+    {
+      "name": "spread",
+      "description": "Calculate the spread of a numeric list.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/createVisualGraph.ts",
+        "line": 138,
+        "column": 1
+      }
+    },
+    {
+      "name": "groupOcrObservations",
+      "description": "Group geometrically adjacent OCR lines into stable text-block observations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/groupOcrObservations.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectConnectedObservations",
+      "description": "Collect one connected multiline block and remove it from the pending indexes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/groupOcrObservations.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "sharesTextBlock",
+      "description": "Determine whether two OCR lines have geometry consistent with one text block.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/groupOcrObservations.ts",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGroupedObservation",
+      "description": "Merge one ordered observation group while preserving its weakest known confidence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/groupOcrObservations.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasBounds",
+      "description": "Narrow one OCR observation to the bounded form required for visual evidence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/groupOcrObservations.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareObservations",
+      "description": "Compare OCR observations by screen position for deterministic grouping and text order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/groupOcrObservations.ts",
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "horizontalOverlapRatio",
+      "description": "Return normalized horizontal overlap relative to the narrower OCR rectangle.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/groupOcrObservations.ts",
+        "line": 101,
+        "column": 1
+      }
+    },
+    {
+      "name": "horizontalCenterOffset",
+      "description": "Return the horizontal center distance between two OCR rectangles.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/domain/groupOcrObservations.ts",
+        "line": 112,
+        "column": 1
+      }
+    },
+    {
+      "name": "rectanglesNearlyEqual",
+      "description": "Determine whether two rectangles represent the same boundary within pixel tolerance.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/utils/rectanglesNearlyEqual.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "strictlyContainsRectangle",
+      "description": "Determine whether one rectangle strictly contains another within contour tolerance.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/utils/strictlyContainsRectangle.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "unionRectangles",
+      "description": "Return the smallest rectangle containing both input rectangles.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/utils/unionRectangles.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "verticalRectangleGap",
+      "description": "Return vertical separation between two rectangles, or zero when they overlap.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition/utils/verticalRectangleGap.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "segmentImageAsync",
       "description": "Run semantic image segmentation on a file and return per-segment masks, labels, and bounding\nboxes. The model is loaded lazily on the first call; output masks are written as PNG buffers.\nUses ADE20K semantic segmentation (150 general categories) rather than clothing-specific classes.\n\nModel: Xenova/segformer-b2-finetuned-ade-512-512 (SegFormer-B2 on ADE20K), License: Apache 2.0.",
       "see": [],
@@ -2136,10 +3735,26 @@
   "sequenceScenarios": [
     {
       "kind": "export",
+      "name": "attachOcrObservations",
+      "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts",
+      "symbolName": "attachOcrObservations",
+      "description": "Attach generic OCR text to the smallest visual region containing each observation center.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "convertImageAsync",
       "sourcePath": "src/features/processing/application/convertImageAsync.ts",
       "symbolName": "convertImageAsync",
       "description": "Re-encode an image into the requested output format, applying optional quality settings.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createVisualGraph",
+      "sourcePath": "src/features/recognition/domain/createVisualGraph.ts",
+      "symbolName": "createVisualGraph",
+      "description": "Build a deterministic containment and arrangement graph from contour regions.",
       "isReadme": false
     },
     {
@@ -2152,6 +3767,14 @@
     },
     {
       "kind": "export",
+      "name": "detectContourRegionsAsync",
+      "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+      "symbolName": "detectContourRegionsAsync",
+      "description": "Detect stable rectangular regions from normalized RGBA pixels with OpenCV contours.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "getImageInfoAsync",
       "sourcePath": "src/features/processing/application/getImageInfoAsync.ts",
       "symbolName": "getImageInfoAsync",
@@ -2160,10 +3783,26 @@
     },
     {
       "kind": "export",
+      "name": "normalizeImageRgbaAsync",
+      "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
+      "symbolName": "normalizeImageRgbaAsync",
+      "description": "Decode an image into orientation-corrected, alpha-inclusive RGBA pixels.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "optimizeImageAsync",
       "sourcePath": "src/features/processing/application/optimizeImageAsync.ts",
       "symbolName": "optimizeImageAsync",
       "description": "Re-encode an image in the original format with tuned quality settings to minimize file size.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "recoverRegionOcrObservationsAsync",
+      "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+      "symbolName": "recoverRegionOcrObservationsAsync",
+      "description": "Recover text from meaningful textless regions with deterministic local OCR crops.",
       "isReadme": false
     },
     {
@@ -2232,6 +3871,11 @@
         "sourcePath": "src/index.ts"
       },
       {
+        "fromPath": "src/index.ts",
+        "toPath": "src/recognition.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
         "fromPath": "src/ocr.ts",
         "toPath": "src/features/ocr/application/recognizeTextAsync.ts",
         "sourcePath": "src/ocr.ts"
@@ -2285,6 +3929,36 @@
         "fromPath": "src/processing.ts",
         "toPath": "src/types/processing.ts",
         "sourcePath": "src/processing.ts"
+      },
+      {
+        "fromPath": "src/recognition.ts",
+        "toPath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+        "sourcePath": "src/recognition.ts"
+      },
+      {
+        "fromPath": "src/recognition.ts",
+        "toPath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
+        "sourcePath": "src/recognition.ts"
+      },
+      {
+        "fromPath": "src/recognition.ts",
+        "toPath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "sourcePath": "src/recognition.ts"
+      },
+      {
+        "fromPath": "src/recognition.ts",
+        "toPath": "src/features/recognition/domain/attachOcrObservations.ts",
+        "sourcePath": "src/recognition.ts"
+      },
+      {
+        "fromPath": "src/recognition.ts",
+        "toPath": "src/features/recognition/domain/createVisualGraph.ts",
+        "sourcePath": "src/recognition.ts"
+      },
+      {
+        "fromPath": "src/recognition.ts",
+        "toPath": "src/types/recognition.ts",
+        "sourcePath": "src/recognition.ts"
       },
       {
         "fromPath": "src/segmentation.ts",
@@ -2365,6 +4039,11 @@
         "fromPath": "src/types/ocr.ts",
         "toPath": "src/types/processing.ts",
         "sourcePath": "src/types/ocr.ts"
+      },
+      {
+        "fromPath": "src/types/recognition.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/types/recognition.ts"
       },
       {
         "fromPath": "src/types/segmentation.ts",
@@ -2640,6 +4319,146 @@
         "fromPath": "src/features/processing/domain/selectSmartCrop.ts",
         "toPath": "src/types/processing.ts",
         "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/application/detectContourRegionsAsync.test.ts",
+        "toPath": "src/recognition.ts",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.test.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+        "toPath": "src/types/recognition.ts",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+        "toPath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/application/detectContourRegionsAsync.ts",
+        "toPath": "src/features/recognition/utils/rectanglesNearlyEqual.ts",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
+        "toPath": "src/types/recognition.ts",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/application/normalizeImageRgbaAsync.ts",
+        "toPath": "src/utils/loadSharpAsync.ts",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts",
+        "toPath": "src/recognition.ts",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "toPath": "src/types/recognition.ts",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "toPath": "src/utils/loadSharpAsync.ts",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/attachOcrObservations.test.ts",
+        "toPath": "src/recognition.ts",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.test.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/attachOcrObservations.ts",
+        "toPath": "src/types/recognition.ts",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/attachOcrObservations.ts",
+        "toPath": "src/features/recognition/domain/groupOcrObservations.ts",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/consolidateContourRegions.test.ts",
+        "toPath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.test.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "toPath": "src/types/recognition.ts",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "toPath": "src/features/recognition/utils/strictlyContainsRectangle.ts",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "toPath": "src/features/recognition/utils/unionRectangles.ts",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "toPath": "src/features/recognition/utils/verticalRectangleGap.ts",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/createVisualGraph.test.ts",
+        "toPath": "src/recognition.ts",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.test.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/createVisualGraph.ts",
+        "toPath": "src/types/recognition.ts",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/createVisualGraph.ts",
+        "toPath": "src/features/recognition/utils/strictlyContainsRectangle.ts",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/groupOcrObservations.ts",
+        "toPath": "src/types/recognition.ts",
+        "sourcePath": "src/features/recognition/domain/groupOcrObservations.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/groupOcrObservations.ts",
+        "toPath": "src/features/recognition/utils/unionRectangles.ts",
+        "sourcePath": "src/features/recognition/domain/groupOcrObservations.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/domain/groupOcrObservations.ts",
+        "toPath": "src/features/recognition/utils/verticalRectangleGap.ts",
+        "sourcePath": "src/features/recognition/domain/groupOcrObservations.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/utils/rectanglesNearlyEqual.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/features/recognition/utils/rectanglesNearlyEqual.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/utils/strictlyContainsRectangle.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/features/recognition/utils/strictlyContainsRectangle.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/utils/strictlyContainsRectangle.ts",
+        "toPath": "src/features/recognition/utils/rectanglesNearlyEqual.ts",
+        "sourcePath": "src/features/recognition/utils/strictlyContainsRectangle.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/utils/unionRectangles.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/features/recognition/utils/unionRectangles.ts"
+      },
+      {
+        "fromPath": "src/features/recognition/utils/verticalRectangleGap.ts",
+        "toPath": "src/types/processing.ts",
+        "sourcePath": "src/features/recognition/utils/verticalRectangleGap.ts"
       },
       {
         "fromPath": "src/features/segmentation/application/segmentImageAsync.ts",
@@ -3428,6 +5247,552 @@
         "sourcePath": "src/features/processing/domain/selectSmartCrop.ts"
       },
       {
+        "fromSymbol": "src/features/recognition/application/detectContourRegionsAsync.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/detectContourRegionsAsync.test.ts",
+        "toSymbol": "detectContourRegionsAsync",
+        "callExpression": "detectContourRegionsAsync",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/detectContourRegionsAsync.test.ts",
+        "toSymbol": "createFixturePixels",
+        "callExpression": "createFixturePixels",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/detectContourRegionsAsync.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "detectContourRegionsAsync",
+        "toSymbol": "loadOpenCvAsync",
+        "callExpression": "loadOpenCvAsync",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts"
+      },
+      {
+        "fromSymbol": "detectContourRegionsAsync",
+        "toSymbol": "readCvConstant",
+        "callExpression": "readCvConstant",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts"
+      },
+      {
+        "fromSymbol": "detectContourRegionsAsync",
+        "toSymbol": "consolidateContourRegions",
+        "callExpression": "consolidateContourRegions",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts"
+      },
+      {
+        "fromSymbol": "detectContourRegionsAsync",
+        "toSymbol": "collectContourRegions",
+        "callExpression": "collectContourRegions",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts"
+      },
+      {
+        "fromSymbol": "loadOpenCvAsync",
+        "toSymbol": "isOpenCvModule",
+        "callExpression": "isOpenCvModule",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/detectContourRegionsAsync.ts",
+        "toSymbol": "rectanglesNearlyEqual",
+        "callExpression": "rectanglesNearlyEqual",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts"
+      },
+      {
+        "fromSymbol": "normalizeImageRgbaAsync",
+        "toSymbol": "loadSharpAsync",
+        "callExpression": "loadSharpAsync",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts"
+      },
+      {
+        "fromSymbol": "normalizeImageRgbaAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts"
+      },
+      {
+        "fromSymbol": "createFixtureAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts",
+        "toSymbol": "recoverRegionOcrObservationsAsync",
+        "callExpression": "recoverRegionOcrObservationsAsync",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts",
+        "toSymbol": "createFixtureAsync",
+        "callExpression": "createFixtureAsync",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "recognizeAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "recoverRegionOcrObservationsAsync",
+        "toSymbol": "collectRegionCandidates",
+        "callExpression": "collectRegionCandidates",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "recoverRegionOcrObservationsAsync",
+        "toSymbol": "clampRect",
+        "callExpression": "clampRect",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "recoverRegionOcrObservationsAsync",
+        "toSymbol": "createRegionOcrImageAsync",
+        "callExpression": "createRegionOcrImageAsync",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "recoverRegionOcrObservationsAsync",
+        "toSymbol": "recognizeAsync",
+        "callExpression": "input.ocr.recognizeAsync",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "toSymbol": "translateRegionObservation",
+        "callExpression": "translateRegionObservation",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "recoverRegionOcrObservationsAsync",
+        "toSymbol": "errorMessage",
+        "callExpression": "errorMessage",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectRegionCandidates",
+        "toSymbol": "collectRegionCandidatesFromNode",
+        "callExpression": "collectRegionCandidatesFromNode",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectRegionCandidates",
+        "toSymbol": "collectTextEvidenceNodes",
+        "callExpression": "collectTextEvidenceNodes",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "toSymbol": "overlapsTextCenter",
+        "callExpression": "overlapsTextCenter",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts",
+        "toSymbol": "collectRegionCandidatesFromNode",
+        "callExpression": "collectRegionCandidatesFromNode",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectRegionCandidatesFromNode",
+        "toSymbol": "isMeaningfulDetectedRegion",
+        "callExpression": "isMeaningfulDetectedRegion",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "overlapsTextCenter",
+        "toSymbol": "containsRectCenter",
+        "callExpression": "containsRectCenter",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "createRegionOcrImageAsync",
+        "toSymbol": "loadSharpAsync",
+        "callExpression": "loadSharpAsync",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "createRegionOcrImageAsync",
+        "toSymbol": "sharp",
+        "callExpression": "sharp",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "translateRegionObservation",
+        "toSymbol": "clampRectToParent",
+        "callExpression": "clampRectToParent",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/attachOcrObservations.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/attachOcrObservations.test.ts",
+        "toSymbol": "createVisualGraph",
+        "callExpression": "createVisualGraph",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/attachOcrObservations.test.ts",
+        "toSymbol": "attachOcrObservations",
+        "callExpression": "attachOcrObservations",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/attachOcrObservations.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/attachOcrObservations.ts",
+        "toSymbol": "findSmallestContainingNode",
+        "callExpression": "findSmallestContainingNode",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "attachOcrObservations",
+        "toSymbol": "createTextEvidenceNodes",
+        "callExpression": "createTextEvidenceNodes",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "attachOcrObservations",
+        "toSymbol": "applyAssignments",
+        "callExpression": "applyAssignments",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "createTextEvidenceNodes",
+        "toSymbol": "collectNodeIds",
+        "callExpression": "collectNodeIds",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "createTextEvidenceNodes",
+        "toSymbol": "groupOcrObservations",
+        "callExpression": "groupOcrObservations",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/attachOcrObservations.ts",
+        "toSymbol": "formatTextEvidenceId",
+        "callExpression": "formatTextEvidenceId",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/attachOcrObservations.ts",
+        "toSymbol": "applyAssignments",
+        "callExpression": "applyAssignments",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/attachOcrObservations.ts",
+        "toSymbol": "containsPoint",
+        "callExpression": "containsPoint",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "findSmallestContainingNode",
+        "toSymbol": "findSmallestContainingNode",
+        "callExpression": "findSmallestContainingNode",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/consolidateContourRegions.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/consolidateContourRegions.test.ts",
+        "toSymbol": "consolidateContourRegions",
+        "callExpression": "consolidateContourRegions",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/consolidateContourRegions.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.test.ts"
+      },
+      {
+        "fromSymbol": "consolidateContourRegions",
+        "toSymbol": "findRootRegions",
+        "callExpression": "findRootRegions",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "toSymbol": "isFragment",
+        "callExpression": "isFragment",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "consolidateContourRegions",
+        "toSymbol": "clusterItems",
+        "callExpression": "clusterItems",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "consolidateContourRegions",
+        "toSymbol": "mergeAdjacentRows",
+        "callExpression": "mergeAdjacentRows",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "consolidateContourRegions",
+        "toSymbol": "findDroppedIndexes",
+        "callExpression": "findDroppedIndexes",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "toSymbol": "strictlyContains",
+        "callExpression": "strictlyContains",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "sharesVisualRow",
+        "toSymbol": "verticalOverlapRatio",
+        "callExpression": "verticalOverlapRatio",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "sharesVisualRow",
+        "toSymbol": "centerOffsetY",
+        "callExpression": "centerOffsetY",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "sharesVisualRow",
+        "toSymbol": "horizontalGap",
+        "callExpression": "horizontalGap",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "mergeAdjacentRows",
+        "toSymbol": "clusterItems",
+        "callExpression": "clusterItems",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "toSymbol": "createRegionGroup",
+        "callExpression": "createRegionGroup",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "sharesVisualBlock",
+        "toSymbol": "horizontalOverlapRatio",
+        "callExpression": "horizontalOverlapRatio",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "sharesVisualBlock",
+        "toSymbol": "verticalRectangleGap",
+        "callExpression": "verticalRectangleGap",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/consolidateContourRegions.ts",
+        "toSymbol": "unionRectangles",
+        "callExpression": "unionRectangles",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "clusterItems",
+        "toSymbol": "related",
+        "callExpression": "related",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "strictlyContains",
+        "toSymbol": "strictlyContainsRectangle",
+        "callExpression": "strictlyContainsRectangle",
+        "sourcePath": "src/features/recognition/domain/consolidateContourRegions.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/createVisualGraph.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/createVisualGraph.test.ts",
+        "toSymbol": "createVisualGraph",
+        "callExpression": "createVisualGraph",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/createVisualGraph.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/createVisualGraph.ts",
+        "toSymbol": "findParentIndex",
+        "callExpression": "findParentIndex",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/createVisualGraph.ts",
+        "toSymbol": "createVisualNode",
+        "callExpression": "createVisualNode",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "createVisualGraph",
+        "toSymbol": "inferArrangement",
+        "callExpression": "inferArrangement",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "createVisualGraph",
+        "toSymbol": "hasRepeatedGeometry",
+        "callExpression": "hasRepeatedGeometry",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/createVisualGraph.ts",
+        "toSymbol": "compareRegions",
+        "callExpression": "compareRegions",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/createVisualGraph.ts",
+        "toSymbol": "getRegion",
+        "callExpression": "getRegion",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "createVisualNode",
+        "toSymbol": "getRegion",
+        "callExpression": "getRegion",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "createVisualNode",
+        "toSymbol": "inferArrangement",
+        "callExpression": "inferArrangement",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "createVisualNode",
+        "toSymbol": "hasRepeatedGeometry",
+        "callExpression": "hasRepeatedGeometry",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/createVisualGraph.ts",
+        "toSymbol": "strictlyContains",
+        "callExpression": "strictlyContains",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/createVisualGraph.ts",
+        "toSymbol": "area",
+        "callExpression": "area",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "inferArrangement",
+        "toSymbol": "average",
+        "callExpression": "average",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "inferArrangement",
+        "toSymbol": "spread",
+        "callExpression": "spread",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "inferArrangement",
+        "toSymbol": "hasRepeatedGeometry",
+        "callExpression": "hasRepeatedGeometry",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "strictlyContains",
+        "toSymbol": "strictlyContainsRectangle",
+        "callExpression": "strictlyContainsRectangle",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "compareRegions",
+        "toSymbol": "area",
+        "callExpression": "area",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "groupOcrObservations",
+        "toSymbol": "collectConnectedObservations",
+        "callExpression": "collectConnectedObservations",
+        "sourcePath": "src/features/recognition/domain/groupOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "collectConnectedObservations",
+        "toSymbol": "sharesTextBlock",
+        "callExpression": "sharesTextBlock",
+        "sourcePath": "src/features/recognition/domain/groupOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "sharesTextBlock",
+        "toSymbol": "verticalRectangleGap",
+        "callExpression": "verticalRectangleGap",
+        "sourcePath": "src/features/recognition/domain/groupOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "sharesTextBlock",
+        "toSymbol": "horizontalOverlapRatio",
+        "callExpression": "horizontalOverlapRatio",
+        "sourcePath": "src/features/recognition/domain/groupOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "sharesTextBlock",
+        "toSymbol": "horizontalCenterOffset",
+        "callExpression": "horizontalCenterOffset",
+        "sourcePath": "src/features/recognition/domain/groupOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition/domain/groupOcrObservations.ts",
+        "toSymbol": "unionRectangles",
+        "callExpression": "unionRectangles",
+        "sourcePath": "src/features/recognition/domain/groupOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "strictlyContainsRectangle",
+        "toSymbol": "rectanglesNearlyEqual",
+        "callExpression": "rectanglesNearlyEqual",
+        "sourcePath": "src/features/recognition/utils/strictlyContainsRectangle.ts"
+      },
+      {
         "fromSymbol": "segmentImageAsync",
         "toSymbol": "loadSharpAsync",
         "callExpression": "loadSharpAsync",
@@ -3528,6 +5893,136 @@
         "fromSymbol": "trimImageAsync",
         "toType": "TrimInput",
         "sourcePath": "src/features/processing/application/trimImageAsync.ts"
+      },
+      {
+        "fromSymbol": "attachOcrObservations",
+        "toType": "OcrTextObservation",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "attachOcrObservations",
+        "toType": "VisualGraph",
+        "sourcePath": "src/features/recognition/domain/attachOcrObservations.ts"
+      },
+      {
+        "fromSymbol": "createVisualGraph",
+        "toType": "ContourRegion",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "createVisualGraph",
+        "toType": "VisualGraph",
+        "sourcePath": "src/features/recognition/domain/createVisualGraph.ts"
+      },
+      {
+        "fromSymbol": "detectContourRegionsAsync",
+        "toType": "ContourRegion",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts"
+      },
+      {
+        "fromSymbol": "detectContourRegionsAsync",
+        "toType": "NormalizedRgbaImage",
+        "sourcePath": "src/features/recognition/application/detectContourRegionsAsync.ts"
+      },
+      {
+        "fromSymbol": "normalizeImageRgbaAsync",
+        "toType": "ArrayBufferLike",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts"
+      },
+      {
+        "fromSymbol": "normalizeImageRgbaAsync",
+        "toType": "NormalizedRgbaImage",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts"
+      },
+      {
+        "fromSymbol": "normalizeImageRgbaAsync",
+        "toType": "Uint8Array",
+        "sourcePath": "src/features/recognition/application/normalizeImageRgbaAsync.ts"
+      },
+      {
+        "fromSymbol": "recoverRegionOcrObservationsAsync",
+        "toType": "RecoverRegionOcrInput",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "recoverRegionOcrObservationsAsync",
+        "toType": "RecoverRegionOcrResult",
+        "sourcePath": "src/features/recognition/application/recoverRegionOcrObservationsAsync.ts"
+      },
+      {
+        "fromSymbol": "ContourRegion",
+        "toType": "ImageRectangle",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "NormalizedRgbaImage",
+        "toType": "ArrayBufferLike",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "NormalizedRgbaImage",
+        "toType": "Uint8Array",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "OcrTextObservation",
+        "toType": "ImageRectangle",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "RecoverRegionOcrInput",
+        "toType": "ArrayBufferLike",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "RecoverRegionOcrInput",
+        "toType": "RegionOcr",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "RecoverRegionOcrInput",
+        "toType": "Uint8Array",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "RecoverRegionOcrInput",
+        "toType": "VisualGraph",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "RecoverRegionOcrResult",
+        "toType": "OcrTextObservation",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "RecoverRegionOcrResult",
+        "toType": "RecognitionDiagnostic",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "RegionOcr",
+        "toType": "OcrTextObservation",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "RegionOcr",
+        "toType": "Uint8Array",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "VisualGraph",
+        "toType": "VisualGraphNode",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "VisualGraphNode",
+        "toType": "ImageRectangle",
+        "sourcePath": "src/types/recognition.ts"
+      },
+      {
+        "fromSymbol": "VisualGraphNode",
+        "toType": "VisualArrangement",
+        "sourcePath": "src/types/recognition.ts"
       }
     ],
     "componentComposition": []

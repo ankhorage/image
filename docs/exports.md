@@ -1,5 +1,20 @@
 # Public API
 
+## attachOcrObservations
+
+Kind: `function`
+Module: `src/features/recognition/domain/attachOcrObservations.ts`
+Source: `src/features/recognition/domain/attachOcrObservations.ts:10:1`
+
+Attach generic OCR text to the smallest visual region containing each observation center.
+
+### Signatures
+
+- `(graph: VisualGraph, observations: readonly OcrTextObservation[]) => VisualGraph`
+  - graph: `VisualGraph`
+  - observations: `readonly OcrTextObservation[]`
+  - returns: `VisualGraph`
+
 ## ContentAwareCropExclude
 
 Kind: `unknown`
@@ -46,6 +61,18 @@ Source: `src/types/processing.ts:97:1`
 | status | property | `"selected" \| "uncertain"` | yes |  |
 | subject | property | `ImageRectangle \| undefined` | no |  |
 
+## ContourRegion
+
+Kind: `type`
+Module: `src/types/recognition.ts`
+Source: `src/types/recognition.ts:9:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| bounds | property | `ImageRectangle` | yes |  |
+
 ## convertImageAsync
 
 Kind: `function`
@@ -74,6 +101,22 @@ Source: `src/types/processing.ts:66:1`
 | input | property | `string` | yes |  |
 | output | property | `string` | yes |  |
 | quality | property | `number \| undefined` | no |  |
+
+## createVisualGraph
+
+Kind: `function`
+Module: `src/features/recognition/domain/createVisualGraph.ts`
+Source: `src/features/recognition/domain/createVisualGraph.ts:13:1`
+
+Build a deterministic containment and arrangement graph from contour regions.
+
+### Signatures
+
+- `(regions: readonly ContourRegion[], width: number, height: number) => VisualGraph`
+  - height: `number`
+  - regions: `readonly ContourRegion[]`
+  - width: `number`
+  - returns: `VisualGraph`
 
 ## cropImageAsync
 
@@ -105,6 +148,20 @@ Source: `src/types/processing.ts:57:1`
 | width | property | `number` | yes |  |
 | x | property | `number` | yes |  |
 | y | property | `number` | yes |  |
+
+## detectContourRegionsAsync
+
+Kind: `function`
+Module: `src/features/recognition/application/detectContourRegionsAsync.ts`
+Source: `src/features/recognition/application/detectContourRegionsAsync.ts:15:1`
+
+Detect stable rectangular regions from normalized RGBA pixels with OpenCV contours.
+
+### Signatures
+
+- `(pixels: NormalizedRgbaImage) => Promise<readonly ContourRegion[]>`
+  - pixels: `NormalizedRgbaImage`
+  - returns: `Promise<readonly ContourRegion[]>`
 
 ## getImageInfoAsync
 
@@ -160,6 +217,48 @@ Source: `src/types/processing.ts:1:1`
 | x | property | `number` | yes |  |
 | y | property | `number` | yes |  |
 
+## NormalizedRgbaImage
+
+Kind: `type`
+Module: `src/types/recognition.ts`
+Source: `src/types/recognition.ts:3:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| data | property | `Uint8Array<ArrayBufferLike>` | yes |  |
+| height | property | `number` | yes |  |
+| width | property | `number` | yes |  |
+
+## normalizeImageRgbaAsync
+
+Kind: `function`
+Module: `src/features/recognition/application/normalizeImageRgbaAsync.ts`
+Source: `src/features/recognition/application/normalizeImageRgbaAsync.ts:5:1`
+
+Decode an image into orientation-corrected, alpha-inclusive RGBA pixels.
+
+### Signatures
+
+- `(input: string | Uint8Array<ArrayBufferLike>) => Promise<NormalizedRgbaImage>`
+  - input: `string | Uint8Array<ArrayBufferLike>`
+  - returns: `Promise<NormalizedRgbaImage>`
+
+## OcrTextObservation
+
+Kind: `type`
+Module: `src/types/recognition.ts`
+Source: `src/types/recognition.ts:30:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| bounds | property | `ImageRectangle \| undefined` | no |  |
+| confidence | property | `number \| undefined` | no |  |
+| text | property | `string` | yes |  |
+
 ## optimizeImageAsync
 
 Kind: `function`
@@ -188,6 +287,73 @@ Source: `src/types/processing.ts:73:1`
 | lossless | property | `boolean \| undefined` | no |  |
 | output | property | `string` | yes |  |
 | quality | property | `number \| undefined` | no |  |
+
+## RecognitionDiagnostic
+
+Kind: `type`
+Module: `src/types/recognition.ts`
+Source: `src/types/recognition.ts:46:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| kind | property | `"ocr"` | yes |  |
+| message | property | `string` | yes |  |
+| nodeId | property | `string` | yes |  |
+
+## RecoverRegionOcrInput
+
+Kind: `type`
+Module: `src/types/recognition.ts`
+Source: `src/types/recognition.ts:40:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| graph | property | `VisualGraph` | yes |  |
+| image | property | `Uint8Array<ArrayBufferLike>` | yes |  |
+| ocr | property | `RegionOcr` | yes |  |
+
+## recoverRegionOcrObservationsAsync
+
+Kind: `function`
+Module: `src/features/recognition/application/recoverRegionOcrObservationsAsync.ts`
+Source: `src/features/recognition/application/recoverRegionOcrObservationsAsync.ts:15:1`
+
+Recover text from meaningful textless regions with deterministic local OCR crops.
+
+### Signatures
+
+- `(input: RecoverRegionOcrInput) => Promise<RecoverRegionOcrResult>`
+  - input: `RecoverRegionOcrInput`
+  - returns: `Promise<RecoverRegionOcrResult>`
+
+## RecoverRegionOcrResult
+
+Kind: `type`
+Module: `src/types/recognition.ts`
+Source: `src/types/recognition.ts:52:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| diagnostics | property | `readonly RecognitionDiagnostic[]` | yes |  |
+| observations | property | `readonly OcrTextObservation[]` | yes |  |
+
+## RegionOcr
+
+Kind: `type`
+Module: `src/types/recognition.ts`
+Source: `src/types/recognition.ts:36:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| recognizeAsync | property | `(image: Uint8Array) => Promise<readonly OcrTextObservation[]>` | yes |  |
 
 ## resizeImageAsync
 
@@ -307,3 +473,40 @@ Source: `src/types/processing.ts:80:1`
 | --- | --- | --- | --- | --- |
 | input | property | `string` | yes |  |
 | output | property | `string` | yes |  |
+
+## VisualArrangement
+
+Kind: `unknown`
+Module: `src/types/recognition.ts`
+Source: `src/types/recognition.ts:13:1`
+
+## VisualGraph
+
+Kind: `type`
+Module: `src/types/recognition.ts`
+Source: `src/types/recognition.ts:24:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| height | property | `number` | yes |  |
+| root | property | `VisualGraphNode` | yes |  |
+| width | property | `number` | yes |  |
+
+## VisualGraphNode
+
+Kind: `type`
+Module: `src/types/recognition.ts`
+Source: `src/types/recognition.ts:15:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| arrangement | property | `VisualArrangement` | yes |  |
+| bounds | property | `ImageRectangle` | yes |  |
+| children | property | `readonly VisualGraphNode[]` | yes |  |
+| id | property | `string` | yes |  |
+| repeated | property | `boolean` | yes |  |
+| text | property | `string \| undefined` | no |  |
