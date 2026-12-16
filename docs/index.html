@@ -200,7 +200,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/ocr/application/recognizeTextAsync.ts">
       src/features/ocr/application/recognizeTextAsync.ts
-      <small>3 functions</small>
+      <small>5 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/processing/application/convertImageAsync.ts">
@@ -3542,17 +3542,26 @@ Bounding boxes are returned in the original image&#39;s pixel coordinates.</p>
       <h2>src/features/ocr/application/recognizeTextAsync.ts</h2>
       <article class="item" data-search="recognizeTextAsync src/features/ocr/application/recognizeTextAsync.ts Run Tesseract OCR on an image file or in-memory encoded image bytes and return the recognized text with per-word bounding boxes&#10;and confidence scores. An explicit `langPath` loads trained data from that local directory instead of the default source, and `mode`&#10;selects whole-image (`auto`, the default) or single-line page segmentation. Explicitly requests structured block output so line and word boxes are populated. The worker is created and terminated per call to release resources correctly.">
     <h3>recognizeTextAsync</h3>
-    <p class="muted"><code>src/features/ocr/application/recognizeTextAsync.ts:10:1</code></p>
+    <p class="muted"><code>src/features/ocr/application/recognizeTextAsync.ts:13:1</code></p>
     <p>Run Tesseract OCR on an image file or in-memory encoded image bytes and return the recognized text with per-word bounding boxes
 and confidence scores. An explicit `langPath` loads trained data from that local directory instead of the default source, and `mode`
 selects whole-image (`auto`, the default) or single-line page segmentation. Explicitly requests structured block output so line and word boxes are populated. The worker is created and terminated per call to release resources correctly.</p>
-</article><article class="item" data-search="createWorkerAsync src/features/ocr/application/recognizeTextAsync.ts Create a Tesseract worker, loading trained data from an explicit local directory when requested.">
+</article><article class="item" data-search="createWorkerAsync src/features/ocr/application/recognizeTextAsync.ts Create a Tesseract worker, loading trained data from an explicit local directory when requested. Unavailable local trained data&#10;rejects the returned promise instead of failing inside the worker thread, and never falls back to a remote source.">
     <h3>createWorkerAsync</h3>
-    <p class="muted"><code>src/features/ocr/application/recognizeTextAsync.ts:43:1</code></p>
-    <p>Create a Tesseract worker, loading trained data from an explicit local directory when requested.</p>
+    <p class="muted"><code>src/features/ocr/application/recognizeTextAsync.ts:49:1</code></p>
+    <p>Create a Tesseract worker, loading trained data from an explicit local directory when requested. Unavailable local trained data
+rejects the returned promise instead of failing inside the worker thread, and never falls back to a remote source.</p>
+</article><article class="item" data-search="assertLocalTrainedDataAvailableAsync src/features/ocr/application/recognizeTextAsync.ts Reject before any worker exists when a requested language has no readable gzip trained-data file in the local directory.">
+    <h3>assertLocalTrainedDataAvailableAsync</h3>
+    <p class="muted"><code>src/features/ocr/application/recognizeTextAsync.ts:69:1</code></p>
+    <p>Reject before any worker exists when a requested language has no readable gzip trained-data file in the local directory.</p>
+</article><article class="item" data-search="toError src/features/ocr/application/recognizeTextAsync.ts Normalize the value Tesseract reports for a failed worker job into an Error.">
+    <h3>toError</h3>
+    <p class="muted"><code>src/features/ocr/application/recognizeTextAsync.ts:83:1</code></p>
+    <p>Normalize the value Tesseract reports for a failed worker job into an Error.</p>
 </article><article class="item" data-search="toOcrWord src/features/ocr/application/recognizeTextAsync.ts Convert Tesseract&#39;s word geometry into the package&#39;s public OCR word value.">
     <h3>toOcrWord</h3>
-    <p class="muted"><code>src/features/ocr/application/recognizeTextAsync.ts:53:1</code></p>
+    <p class="muted"><code>src/features/ocr/application/recognizeTextAsync.ts:88:1</code></p>
     <p>Convert Tesseract&#39;s word geometry into the package&#39;s public OCR word value.</p>
 </article>
     </section>

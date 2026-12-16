@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+### Patch Changes
+
+- 50c28db: Fix `recognizeTextAsync` so unavailable local OCR trained data rejects the returned promise instead of raising an uncaught Tesseract worker error.
+
 ## 0.4.0
 
 ### Minor Changes

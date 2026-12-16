@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/image",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Image processing, OCR, object detection, segmentation, background removal, and smart cropping for the Ankhorage ecosystem.",
   "keywords": [
     "ankhorage",
