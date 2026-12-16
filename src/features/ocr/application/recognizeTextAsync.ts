@@ -1,3 +1,6 @@
+import { access, constants } from 'node:fs/promises';
+import { join } from 'node:path';
+
 import Tesseract from 'tesseract.js';
 
 import type { OcrResult, OcrWord, RecognizeTextInput } from '../../../types/ocr.js';
@@ -39,14 +42,46 @@ export async function recognizeTextAsync(input: RecognizeTextInput): Promise<Ocr
   }
 }
 
-/*** Create a Tesseract worker, loading trained data from an explicit local directory when requested. */
+/***
+ * Create a Tesseract worker, loading trained data from an explicit local directory when requested. Unavailable local trained data
+ * rejects the returned promise instead of failing inside the worker thread, and never falls back to a remote source.
+ */
 async function createWorkerAsync(input: RecognizeTextInput): Promise<Tesseract.Worker> {
   const lang = input.lang ?? 'eng';
   if (input.langPath === undefined) return Tesseract.createWorker(lang);
-  if (!input.langPath.trim()) {
+  const { langPath } = input;
+  if (!langPath.trim()) {
     throw new Error('OCR requires a non-empty local langPath.');
   }
-  return Tesseract.createWorker(lang, Tesseract.OEM.LSTM_ONLY, { langPath: input.langPath });
+  await assertLocalTrainedDataAvailableAsync(lang, langPath);
+  // Without an `errorHandler` Tesseract rethrows worker failures from a message callback, which no caller can catch.
+  return new Promise<Tesseract.Worker>((resolve, reject) => {
+    Tesseract.createWorker(lang, Tesseract.OEM.LSTM_ONLY, {
+      langPath,
+      errorHandler: (error: unknown) => {
+        reject(toError(error));
+      },
+    }).then(resolve, reject);
+  });
+}
+
+/*** Reject before any worker exists when a requested language has no readable gzip trained-data file in the local directory. */
+async function assertLocalTrainedDataAvailableAsync(lang: string, langPath: string): Promise<void> {
+  await Promise.all(
+    lang.split('+').map(async (code) => {
+      const file = join(langPath, `${code}.traineddata.gz`);
+      try {
+        await access(file, constants.R_OK);
+      } catch {
+        throw new Error(`OCR trained data is unavailable: ${file} is missing or unreadable.`);
+      }
+    }),
+  );
+}
+
+/*** Normalize the value Tesseract reports for a failed worker job into an Error. */
+function toError(error: unknown): Error {
+  return error instanceof Error ? error : new Error(String(error));
 }
 
 /*** Convert Tesseract's word geometry into the package's public OCR word value. */

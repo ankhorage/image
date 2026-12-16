@@ -1,4 +1,7 @@
-import { expect, mock, test } from 'bun:test';
+import { afterAll, expect, mock, test } from 'bun:test';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const recognize = mock(() =>
   Promise.resolve({
@@ -73,10 +76,51 @@ test('defaults to whole-image auto segmentation with the default worker', async 
   expect(setParameters).toHaveBeenCalledWith({ tessedit_pageseg_mode: '3' });
 });
 
+const trainedDataDir = await mkdtemp(join(tmpdir(), 'ocr-tessdata-'));
+await writeFile(join(trainedDataDir, 'eng.traineddata.gz'), 'data');
+afterAll(() => rm(trainedDataDir, { recursive: true, force: true }));
+
 test('loads trained data from an explicit local langPath', async () => {
   createWorker.mockClear();
-  await recognizeTextAsync({ input: 'image.png', langPath: '/models/tessdata' });
-  expect(createWorker).toHaveBeenCalledWith('eng', 1, { langPath: '/models/tessdata' });
+  await recognizeTextAsync({ input: 'image.png', langPath: trainedDataDir });
+  expect(createWorker).toHaveBeenCalledWith('eng', 1, {
+    langPath: trainedDataDir,
+    errorHandler: expect.any(Function) as unknown,
+  });
+});
+
+test('rejects recoverably without creating a worker when local trained data is missing', async () => {
+  createWorker.mockClear();
+  const error = await recognizeTextAsync({
+    input: 'image.png',
+    langPath: join(trainedDataDir, 'missing'),
+  }).catch((e: unknown) => e);
+  expect(error).toBeInstanceOf(Error);
+  expect((error as Error).message).toContain('OCR trained data is unavailable');
+  expect(createWorker).not.toHaveBeenCalled();
+});
+
+test('rejects when any requested language lacks local trained data', async () => {
+  createWorker.mockClear();
+  const error = await recognizeTextAsync({
+    input: 'image.png',
+    lang: 'eng+deu',
+    langPath: trainedDataDir,
+  }).catch((e: unknown) => e);
+  expect((error as Error).message).toContain('deu.traineddata.gz');
+  expect(createWorker).not.toHaveBeenCalled();
+});
+
+test('turns a worker error reported through the error handler into a rejection', async () => {
+  createWorker.mockImplementationOnce((...args: unknown[]) => {
+    const options = args[2] as { errorHandler: (error: unknown) => void };
+    options.errorHandler('Error: corrupt trained data');
+    return new Promise(() => undefined);
+  });
+  const error = await recognizeTextAsync({ input: 'image.png', langPath: trainedDataDir }).catch(
+    (e: unknown) => e,
+  );
+  expect(error).toEqual(new Error('Error: corrupt trained data'));
 });
 
 test('rejects a blank langPath before creating a worker', async () => {
