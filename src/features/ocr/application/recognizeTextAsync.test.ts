@@ -1,8 +1,7 @@
+import { afterAll, expect, mock, test } from 'bun:test';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-
-import { afterAll, expect, mock, test } from 'bun:test';
 
 const recognize = mock(() =>
   Promise.resolve({
